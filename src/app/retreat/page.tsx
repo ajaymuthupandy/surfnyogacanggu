@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { MotionController } from "@/components/motion/MotionController";
-import { Photo } from "@/components/media/Photo";
 import { Gallery } from "@/components/media/Gallery";
 import { ButtonLink } from "@/components/ui/Button";
-import { ClosingCta, Eyebrow, PageHero } from "@/components/ui/Blocks";
+import { Intro, PageHero, ReadyCta, RelatedTiles, RowText, SectionTitle, SplitRow } from "@/components/ui/Blocks";
+import { RoomTabs, type Room } from "@/components/retreat/RoomTabs";
 import { images, type Img } from "@/content/images";
 import { booking } from "@/content/site";
 
@@ -15,212 +15,136 @@ export const metadata: Metadata = {
   openGraph: { images: [{ url: "/og/retreat.jpg", width: 1200, height: 630 }] },
 };
 
-type Room = { id: string; name: string; count: string; body: string; images: [Img, Img]; details: string[] };
-
 const roomList: Room[] = [
   {
-    id: "private-double",
-    name: "Private Double",
+    id: "shared-twin",
+    name: "Shared Twin Room",
     count: "3 rooms",
-    body: "A peaceful double room for you alone or with a companion, with a queen-size bed and an en-suite bathroom with an open-air shower.",
-    images: [images.roomDouble, images.roomDoubleAlt],
-    details: ["Queen-size bed", "En-suite, open-air shower", "Single occupancy: +20% on package price"],
+    body: "Feel at home in our cosy twin room, with two comfortable single beds and an en-suite bathroom with an open-air shower. If you are a solo traveller, you may be sharing with a fellow retreater.",
+    image: images.roomTwin,
+    details: ["Two single beds", "En-suite bathroom with open-air shower", "Great for solo travellers"],
   },
   {
-    id: "shared-twin",
-    name: "Shared Twin",
+    id: "private-double",
+    name: "Private Double Room",
     count: "3 rooms",
-    body: "Two comfortable single beds and an en-suite bathroom with an open-air shower. If you’re travelling solo, you may share with a fellow retreater.",
-    images: [images.roomTwin, images.bathroom],
-    details: ["Two single beds", "En-suite, open-air shower", "Great for solo travellers"],
+    body: "A peaceful double room for you alone or with a companion, with a queen-size bed and an en-suite bathroom with an open-air shower.",
+    image: images.roomDouble,
+    details: ["Queen-size bed", "En-suite bathroom with open-air shower", "Single occupancy: +20% on the package price"],
   },
   {
     id: "quadruple",
-    name: "Quadruple",
+    name: "Quadruple Room",
     count: "1 room",
-    body: "Our spacious friends-and-family room, with one bunk bed and two single beds, opening straight onto the pool deck. The block sits slightly apart from the main retreat, looking across to the shala.",
-    images: [images.roomQuad, images.roomQuadAlt],
-    details: ["One bunk bed + two singles", "Opens onto the pool deck", "Views of the shala"],
+    body: "Our spacious friends-and-family room, with one bunk bed and two single beds, opening straight onto the pool deck. It sits slightly apart from the main retreat, looking across to the shala.",
+    image: images.roomQuad,
+    details: ["One bunk bed and two single beds", "Opens onto the pool deck", "Views of the shala"],
   },
 ];
 
-// Photos not used elsewhere on this page (or as another page's hero), cropped to one ratio in a uniform grid.
-const gallery: Img[] = [
-  images.readingWall,
-  images.ganesha,
-  images.roomTwinAlt,
-  images.stoneStatue,
-  images.diningDetail,
-  images.roomDoubleDetail,
-];
+const gallery: Img[] = [images.readingWall, images.roomTwinAlt, images.towel, images.ganesha, images.diningDetail];
 
 export default function RetreatPage() {
   return (
     <>
       <PageHero
-        eyebrow="The retreat"
-        title={
-          <>
-            Balance, connection, <span className="italic text-jungle">and time to slow down.</span>
-          </>
-        }
-        intro="A peaceful surf and yoga camp designed for slowing down between ocean sessions and mindful practice. A caring place where you feel supported, relaxed and at home."
+        title="The Surf & Yoga camp"
+        intro="Come to our peaceful surf and yoga camp in Bali, designed for balance and connection. Surf, move, breathe and slow down between ocean sessions and mindful practice. A caring place where you feel supported, relaxed and at home."
         image={images.poolBuddha}
+        position="50% 45%"
       >
-        <ButtonLink href={booking.home}>Book your stay</ButtonLink>
+        <ButtonLink href={booking.home}>Book your stay now</ButtonLink>
       </PageHero>
 
-      {/* Story */}
-      <section className="section-y" aria-labelledby="story">
-        <div className="container-x grid gap-14 md:grid-cols-12 md:items-center md:gap-6">
-          <div className="md:col-span-6 lg:col-span-5">
-            <Eyebrow>The Holy Camp</Eyebrow>
-            <h2 id="story" className="t-h2 mt-5 text-ocean" data-reveal>
-              Still a secret spot in Bali.
-            </h2>
-            <div className="prose-body mt-6 text-ink-soft" data-reveal>
+      <section id="rooms" className="section-y scroll-mt-[var(--header-h)]" aria-labelledby="rooms-title">
+        <div className="container-x">
+          <div data-reveal="up">
+            <SectionTitle id="rooms-title">The rooms</SectionTitle>
+            <Intro>
               <p>
-                The owner was a sacred healer who created this space for yoga retreats. Everywhere you’ll find spiritual
-                statues, water fountains, tall trees, colourful flowers and a pond with happy fish.
+                Get cosy in our bright guest rooms. Experience your open-top shower, the comfortable beds and the common
+                lounge area. You deserve to feel at home in your new home.
               </p>
-              <p>
-                The architecture blends traditional Balinese and clean Western design: cosy rooms, white walls, elegant
-                stone floors and spacious bathrooms with open-air showers. Days pass in pure relaxation, with birds
-                singing around you.
-              </p>
-            </div>
+            </Intro>
           </div>
-          {/* Overlapping pair: the shrine leads, the Buddha by the pool crosses its lower corner. */}
-          <div className="photo-overlap md:col-span-6 lg:col-span-5 lg:col-start-8" data-clip-group>
-            <Photo image={images.templeShrine} ratio="4/5" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 38vw, 75vw" effect="clip" />
-            <Photo image={images.buddhaPool} ratio="4/5" sizes="(min-width: 1024px) 20vw, (min-width: 768px) 25vw, 50vw" effect="clip" />
+          <div className="mt-12" data-reveal="up">
+            <RoomTabs rooms={roomList} />
           </div>
         </div>
       </section>
 
-      {/* Rooms */}
-      <section id="rooms" className="section-y scroll-mt-[var(--header-h)] border-t border-line bg-paper" aria-labelledby="rooms-title">
-        <div className="container-x">
-          <div className="grid gap-6 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <Eyebrow>The rooms</Eyebrow>
-              <h2 id="rooms-title" className="t-h2 mt-5 text-ocean">
-                Bright rooms, comfortable beds, the sky above your shower.
-              </h2>
-            </div>
-            <p className="text-ink-soft md:col-span-5 md:col-start-8 md:self-end">
-              Seven rooms in three types, plus a common lounge area. You deserve to feel at home in your new home.
+      <section className="container-x" aria-label="Around the retreat">
+        <SplitRow image={images.buddhaPool} reverse position="50% 40%">
+          <SectionTitle align="left" size="row">
+            The Holy Camp
+          </SectionTitle>
+          <RowText>
+            <p>
+              The magical retreat is still a secret spot in Bali. The owner was a sacred healer who created this space for
+              yoga retreats. Everywhere you’ll find spiritual statues, water fountains, tall trees, the most colourful
+              flowers and a pond with happy fish.
             </p>
-          </div>
-
-          <div className="mt-16 space-y-20 md:space-y-28">
-            {roomList.map((room, i) => (
-              <article key={room.id} id={room.id} className="grid scroll-mt-[calc(var(--header-h)+2rem)] gap-8 lg:grid-cols-12 lg:gap-6" aria-labelledby={`${room.id}-h`}>
-                {/* Two equal-height photos (room + bathroom/second angle), large enough to read.
-                    Photos and copy sit side by side from lg; on tablets the photos run full width above. */}
-                <div className={`frame-gap grid grid-cols-5 self-start lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`} data-clip-group>
-                  <Photo image={room.images[0]} ratio="4/3" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 60vw, 100vw" className="col-span-5 sm:col-span-3" effect="clip" zoom />
-                  <Photo image={room.images[1]} ratio="auto" sizes="(min-width: 1024px) 22vw, 40vw" className="hidden sm:col-span-2 sm:block" frameClassName="h-full" effect="clip" />
-                </div>
-                <div className={`max-w-2xl lg:col-span-4 lg:self-start ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
-                  <p className="font-serif text-sm italic text-jungle">{room.count}</p>
-                  <h3 id={`${room.id}-h`} className="t-h3 mt-2 text-ocean">
-                    {room.name}
-                  </h3>
-                  <p className="mt-4 text-ink-soft">{room.body}</p>
-                  <ul className="mt-6 divide-y divide-line border-y border-line text-[0.9375rem]">
-                    {room.details.map((d) => (
-                      <li key={d} className="py-3">
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+            <p>
+              With seven guest rooms we keep it intimate. The architecture blends traditional Balinese and clean Western
+              design: cosy rooms, white walls, elegant stone floors and spacious bathrooms with open-air showers. Here you
+              spend the day in pure relaxation, with birds singing around you.
+            </p>
+          </RowText>
+        </SplitRow>
+        <SplitRow image={images.shalaTriangle}>
+          <SectionTitle align="left" size="row">
+            The shala
+          </SectionTitle>
+          <RowText>
+            <p>
+              The 60 m² bamboo shala gives you plenty of space for your daily yoga practice and workshops. Built from
+              natural materials, with a green tree view, it lets you take in the beauty of nature while holding your
+              postures.
+            </p>
+            <p>
+              On the first floor of the shala is a lounging area. Relax on a sunbed by the pool, read a book in the shade,
+              meet your new family, or listen to the meditative sound of the wind in the palm trees.
+            </p>
+          </RowText>
+        </SplitRow>
+        <SplitRow image={images.poolDeck} reverse position="50% 60%">
+          <SectionTitle align="left" size="row">
+            The pool
+          </SectionTitle>
+          <RowText>
+            <p>
+              Who wouldn’t want a dip in our 12-metre pool, with refreshing water after an intense yoga class? You’ll enjoy
+              everything about it, including the view across the garden.
+            </p>
+          </RowText>
+        </SplitRow>
+        <SplitRow image={images.breakfast}>
+          <SectionTitle align="left" size="row">
+            The food
+          </SectionTitle>
+          <RowText>
+            <p>
+              At Surf &amp; Yoga Canggu you’ll experience many different veggie menus, freshly cooked in our kitchen with a
+              lot of love. Breakfast and dinner are included in every package.
+            </p>
+            <p>Feel lighter, more energised and younger. Stay hydrated, too: drinking water is free all day long.</p>
+          </RowText>
+        </SplitRow>
       </section>
 
-      {/* Shala + pool: dark band */}
-      <section className="on-dark bg-ocean-deep text-ivory" aria-labelledby="shala-pool">
-        <div className="container-x section-y">
-          <h2 id="shala-pool" className="sr-only">
-            The shala and the pool
-          </h2>
-          {/* Two matching cards, equal weight, aligned to the same top edge. */}
-          <div className="grid gap-14 md:grid-cols-2 md:gap-10 lg:gap-16">
-            <div>
-              <Photo image={images.shalaStanding} ratio="4/3" sizes="(min-width: 768px) 46vw, 100vw" effect="clip" />
-              <Eyebrow tone="lagoon" className="mt-8">
-                The shala
-              </Eyebrow>
-              <h3 className="t-h2 mt-4" data-reveal>
-                60 m² of bamboo, with a lounge upstairs.
-              </h3>
-              <p className="mt-5 text-ivory/80" data-reveal>
-                The shala has room for your daily practice and workshops, built from natural materials with a green tree
-                view. On the first floor is a lounging area: relax on a sunbed by the pool, read in the shade, meet your
-                new family, or listen to the wind in the palms.
-              </p>
-            </div>
-            <div>
-              <Photo image={images.poolDeck} ratio="4/3" sizes="(min-width: 768px) 46vw, 100vw" effect="clip" position="50% 60%" />
-              <Eyebrow tone="lagoon" className="mt-8">
-                The pool
-              </Eyebrow>
-              <h3 className="t-h2 mt-4" data-reveal>
-                Twelve metres of cool water after class.
-              </h3>
-              <p className="mt-5 text-ivory/80" data-reveal>
-                Who wouldn’t want a dip after yoga? You’ll enjoy everything about the pool, including its view across the
-                garden.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Food */}
-      <section className="section-y" aria-labelledby="food">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="lg:col-span-7">
-            <Photo image={images.diningSet} ratio="3/2" sizes="(min-width: 1024px) 56vw, 100vw" effect="clip" />
-          </div>
-          {/* Tablet: copy and the breakfast detail share a row under the table photo. */}
-          <div className="grid gap-8 md:grid-cols-2 md:items-end md:gap-6 lg:col-span-4 lg:col-start-9 lg:block">
-            <div>
-              <Eyebrow>The food</Eyebrow>
-              <h2 id="food" className="t-h2 mt-5 text-ocean" data-reveal>
-                Cooked here, with a lot of love.
-              </h2>
-              <p className="mt-6 text-ink-soft" data-reveal>
-                Expect many different veggie menus, freshly cooked in our kitchen. Breakfast and dinner are included in
-                every package, and drinking water is free all day.
-              </p>
-            </div>
-            <Photo image={images.breakfast} ratio="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw" className="lg:mt-8" effect="clip" />
-          </div>
-        </div>
-      </section>
-
-      {/* Gallery */}
-      <section className="section-y border-t border-line" aria-labelledby="gallery">
+      <section className="section-y" aria-labelledby="gallery">
         <div className="container-x">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <Eyebrow>Gallery</Eyebrow>
-              <h2 id="gallery" className="t-h2 mt-5 text-ocean">
-                Around the retreat
-              </h2>
-            </div>
-            <p className="t-meta">Select a photo to enlarge it.</p>
+          <div data-reveal="up">
+            <SectionTitle id="gallery">Gallery</SectionTitle>
           </div>
-          <Gallery items={gallery} />
+          <div className="mx-auto mt-10 max-w-[60rem]">
+            <Gallery items={gallery} />
+          </div>
         </div>
       </section>
 
-      <ClosingCta image={images.shalaLounge} title="Come and stay a while." />
+      <ReadyCta />
+      <RelatedTiles keys={["location", "team", "packages"]} />
       <MotionController />
     </>
   );

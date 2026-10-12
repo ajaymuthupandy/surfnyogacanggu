@@ -162,7 +162,7 @@ test.describe("interactions", () => {
     await expect(page).toHaveURL(/\/surf$/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Learn to surf");
     await page.goForward();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Unroll your mat");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Yoga retreat");
   });
 
   test("reduced motion shows all content without animation", async ({ browser }) => {

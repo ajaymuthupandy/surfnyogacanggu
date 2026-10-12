@@ -3,6 +3,9 @@
  * See docs/REDESIGN_AUDIT.md for sources and the conflicts that were resolved.
  */
 
+import { images } from "./images";
+import type { Tile } from "@/components/ui/Blocks";
+
 export const site = {
   name: "Surf & Yoga Canggu",
   legalName: "Surf & Yoga Retreat Bali",
@@ -37,20 +40,21 @@ export const socials = [
 
 export type NavItem = { label: string; href: string };
 
+/** Header order follows the original: Home, Surf, Yoga, The Retreat, Packages, More Info ▾, Contact. */
 export const primaryNav: NavItem[] = [
   { label: "Surf", href: "/surf" },
   { label: "Yoga", href: "/yoga" },
   { label: "The Retreat", href: "/retreat" },
   { label: "Packages", href: "/packages" },
-  { label: "Location", href: "/location" },
 ];
 
+/** The "More Info" dropdown. */
 export const secondaryNav: NavItem[] = [
+  { label: "Location", href: "/location" },
   { label: "Team", href: "/team" },
   { label: "FAQs", href: "/faqs" },
-  { label: "Partners", href: "/our-partners" },
-  { label: "Green season", href: "/green-season-in-bali" },
-  { label: "Contact", href: "/contact" },
+  { label: "Our Partners", href: "/our-partners" },
+  { label: "Green Season in Bali", href: "/green-season-in-bali" },
 ];
 
 /** Sister camps, as linked in the live site's footer. */
@@ -66,6 +70,56 @@ export const sisterCamps = [
   { label: "Nicaragua", href: "https://surfnyoganicaragua.com" },
   { label: "Brazil", href: "https://surfnyogabrazil.com" },
 ] as const;
+
+/** Photo tiles linking between pages (copy adapted from the original's tiles). */
+export type TileKey = "surf" | "yoga" | "retreat" | "packages" | "location" | "team" | "faqs";
+
+export const pageTiles: Record<TileKey, Tile> = {
+  surf: {
+    title: "Surf",
+    href: "/surf",
+    image: images.surfBoard,
+    position: "40% 30%",
+    text: "Our surf programmes include plenty of time in the water, plus video analysis, feedback and surf theory classes, delivered by our coaches over the week.",
+  },
+  yoga: {
+    title: "Yoga",
+    href: "/yoga",
+    image: images.shalaStanding,
+    text: "Roll out the mat and get ready for our wide variety of yoga classes. Here you’ll learn a lot about your body, spirit and philosophy.",
+  },
+  retreat: {
+    title: "The Retreat",
+    href: "/retreat",
+    image: images.poolAerial,
+    text: "The spacious Surf & Yoga retreat is hidden between rice fields and family houses. Easy to reach, and a short scooter ride from the surf breaks.",
+  },
+  packages: {
+    title: "Packages",
+    href: "/packages",
+    image: images.gazebo,
+    text: "Check out our wide selection of surf and yoga packages to find the one that suits all your needs.",
+  },
+  location: {
+    title: "Location",
+    href: "/location",
+    image: images.templeShrine,
+    text: "Padonan in Canggu is a quiet area between rice fields, minutes from the beaches. Perfect for surfing, relaxing and sunset adventures.",
+  },
+  team: {
+    title: "Team",
+    href: "/team",
+    image: images.kitchenTeam,
+    position: "50% 30%",
+    text: "Our team comes from different nationalities and many walks of life, which makes the camp vibe the most colourful one.",
+  },
+  faqs: {
+    title: "FAQs",
+    href: "/faqs",
+    image: images.loungeStatues,
+    text: "Have some questions about our surf camp, surfing and yoga, or Bali in general? Check out our FAQs for some helpful info.",
+  },
+};
 
 /**
  * Offers from the live site's announcement bar (Oct 2026).

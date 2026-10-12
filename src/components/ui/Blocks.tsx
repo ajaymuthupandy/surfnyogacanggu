@@ -1,114 +1,307 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowRight, Quote, type LucideIcon } from "lucide-react";
 import { ButtonLink } from "./Button";
 import { Photo } from "@/components/media/Photo";
 import type { Img } from "@/content/images";
-import { booking } from "@/content/site";
+import { pageTiles, type TileKey } from "@/content/site";
 
-/** Small uppercase label with a short rule; used sparingly to orient, not to decorate. */
-export function Eyebrow({ children, tone = "jungle", className = "" }: { children: ReactNode; tone?: "jungle" | "lagoon" | "ink"; className?: string }) {
-  const color = tone === "lagoon" ? "text-lagoon" : tone === "ink" ? "text-ink-soft" : "text-jungle";
+/** The small wave mark the original sets under every section title. */
+export function Wave({ className = "" }: { className?: string }) {
   return (
-    <p className={`t-eyebrow flex items-center gap-3 ${color} ${className}`}>
-      <span aria-hidden className="h-px w-6 bg-current opacity-60" />
-      {children}
-    </p>
+    <svg aria-hidden viewBox="0 0 36 8" width="36" height="8" fill="none" className={className}>
+      <path
+        d="M1 4.5c2.8-3.2 5.2-3.2 8 0s5.2 3.2 8 0 5.2-3.2 8 0 5.2 3.2 8 0"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
-/** Interior page opening: big serif title left, a quiet standfirst offset right, then an optional wide photo. */
+/** Uppercase teal title with the wave underneath. */
+export function SectionTitle({
+  children,
+  id,
+  as: H = "h2",
+  align = "center",
+  size = "section",
+  tone = "teal",
+  className = "",
+}: {
+  children: ReactNode;
+  id?: string;
+  as?: "h1" | "h2" | "h3";
+  align?: "center" | "left" | "right";
+  size?: "section" | "row";
+  tone?: "teal" | "white";
+  className?: string;
+}) {
+  const color = tone === "white" ? "text-white" : "text-teal";
+  const alignCls = align === "center" ? "text-center items-center" : align === "right" ? "text-right items-end" : "text-left items-start";
+  return (
+    <div className={`flex flex-col ${alignCls} ${className}`}>
+      <H id={id} className={`t-title ${size === "row" ? "t-row" : "t-section"} ${color}`}>
+        {children}
+      </H>
+      <Wave className={`mt-3 ${tone === "white" ? "text-white" : "text-lagoon"}`} />
+    </div>
+  );
+}
+
+/** Centred introduction paragraph(s) under a section title. */
+export function Intro({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`prose-body mx-auto mt-6 max-w-[46rem] text-center ${className}`}>{children}</div>;
+}
+
+/** Full-width photo hero with the teal wash and a centred uppercase title (every page opens this way). */
 export function PageHero({
-  eyebrow,
   title,
   intro,
   image,
-  imageRatio = "21/9",
+  position,
+  tall = false,
+  introUpper = false,
   children,
 }: {
-  eyebrow: string;
   title: ReactNode;
-  intro: ReactNode;
-  image?: Img;
-  imageRatio?: string;
+  intro?: ReactNode;
+  image: Img;
+  position?: string;
+  tall?: boolean;
+  introUpper?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-      <div className="container-x">
-        <div className="grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7 lg:col-span-7">
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="t-h1 mt-5 text-ocean">{title}</h1>
-          </div>
-          <div className="md:col-span-5 md:pb-2 lg:col-span-4 lg:col-start-9">
-            <div className="t-lead">{intro}</div>
-            {children && <div className="mt-7 flex flex-wrap gap-3">{children}</div>}
-          </div>
-        </div>
+    <section
+      className={`on-dark relative isolate flex items-center overflow-hidden bg-ink text-white ${
+        tall ? "min-h-[34rem] lg:min-h-[88svh]" : "min-h-[24rem] md:min-h-[30rem] lg:min-h-[34rem]"
+      }`}
+    >
+      <div className="absolute inset-0 -z-10" data-parallax-hero>
+        <Photo image={image} ratio="auto" sizes="100vw" priority position={position} className="h-full" frameClassName="h-full" />
       </div>
-      {image && (
-        <div className="container-x mt-12 md:mt-16">
-          <Photo image={image} ratio={{ base: "4/3", md: imageRatio }} sizes="(min-width: 1440px) 1344px, 100vw" priority />
-        </div>
-      )}
+      <div aria-hidden className="hero-wash absolute inset-0 -z-10" />
+      <div className="container-x pb-16 pt-[calc(var(--header-h)+3rem)] text-center lg:pt-[calc(var(--header-h)+5rem)]">
+        <h1 className="t-hero hero-down mx-auto max-w-[56rem]">{title}</h1>
+        {intro && (
+          <div
+            className={`hero-up mx-auto mt-5 max-w-[48rem] text-white/95 ${
+              introUpper ? "text-[0.875rem] font-medium uppercase leading-relaxed tracking-[0.04em] md:text-[0.9375rem]" : "text-[0.9375rem] leading-relaxed md:text-[1.0625rem]"
+            }`}
+          >
+            {intro}
+          </div>
+        )}
+        {children && <div className="hero-up mt-8 flex flex-wrap justify-center gap-3">{children}</div>}
+      </div>
     </section>
   );
 }
 
-/** Closing invitation used at the end of most pages. */
-export function ClosingCta({
-  title = "Ready for a week of surf, yoga and slow evenings?",
-  body = "Choose a package and book online in a few steps, or message us first. We usually reply within 24 hours.",
+/** Row of bordered boxes with a line icon and an uppercase label (under the Surf, Yoga and Packages heroes). */
+export function IconStrip({ items }: { items: { icon: LucideIcon; label: string }[] }) {
+  const cols = items.length === 6 ? "lg:grid-cols-6" : "lg:grid-cols-5";
+  return (
+    <div className="container-x">
+      <ul className={`grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 ${cols}`}>
+        {items.map(({ icon: Icon, label }) => (
+          <li key={label} className="flex flex-col items-center gap-3 border-b border-r border-line px-3 py-7 text-center lg:py-9">
+            <span data-reveal="bounce" className="inline-flex">
+              <Icon aria-hidden className="size-9 text-teal" strokeWidth={1.1} />
+            </span>
+            <span className="t-label max-w-[12rem] text-heading">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * One half photo, one half text in a bordered white box. Rows stack edge to edge and
+ * alternate sides, the way the original lays out its feature pages.
+ */
+export function SplitRow({
   image,
-  actions,
+  position,
+  reverse = false,
+  children,
+  id,
 }: {
-  title?: string;
-  body?: string;
   image: Img;
-  actions?: ReactNode;
+  position?: string;
+  reverse?: boolean;
+  children: ReactNode;
+  id?: string;
 }) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-ocean-deep text-ivory">
-      {/* Phones: the photo is a clear strip above the text. From md: it fills the right side, with the
-          text side kept solid so the copy never sits on a busy image. */}
-      <div className="relative aspect-[16/9] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:aspect-auto md:w-[62%]" aria-hidden>
-        <Photo image={image} ratio="auto" sizes="(min-width: 768px) 62vw, 100vw" className="h-full" frameClassName="h-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep via-transparent to-transparent md:bg-gradient-to-r md:from-ocean-deep md:via-ocean-deep/40 md:to-transparent" />
+    <div id={id} className="grid scroll-mt-[calc(var(--header-h)+1rem)] lg:grid-cols-2">
+      <div className={`overflow-hidden ${reverse ? "lg:order-2" : ""}`} data-reveal={reverse ? "right" : "left"}>
+        <Photo
+          image={image}
+          ratio={{ base: "4/3", md: "16/9", lg: "auto" }}
+          sizes="(min-width: 1024px) 570px, 100vw"
+          position={position}
+          className="h-full"
+          frameClassName="lg:h-full lg:min-h-[24rem]"
+        />
       </div>
-      <div className="container-x grid gap-10 pb-14 pt-8 md:grid-cols-12 md:pb-24 md:pt-28">
-        <div className="md:col-span-6 lg:col-span-5" data-reveal>
-          <Eyebrow tone="lagoon">Book your stay</Eyebrow>
-          <h2 className="t-h2 mt-5">{title}</h2>
-          <p className="mt-6 max-w-md text-ivory/85">{body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {actions ?? (
-              <>
-                <ButtonLink href={booking.home} variant="light">
-                  Check availability
-                </ButtonLink>
-                <ButtonLink href="/packages" variant="outline-light">
-                  Compare packages
-                </ButtonLink>
-              </>
-            )}
-          </div>
+      <div className={`flex flex-col justify-center border border-line bg-white px-6 py-10 sm:px-10 lg:px-12 lg:py-14 ${reverse ? "lg:order-1" : ""}`}>
+        <div data-reveal="fade">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Body copy inside a split row. */
+export function RowText({ children }: { children: ReactNode }) {
+  return <div className="t-small prose-body mt-6">{children}</div>;
+}
+
+/** The original's arrow list. */
+export function ArrowList({ items, className = "" }: { items: ReactNode[]; className?: string }) {
+  return (
+    <ul className={`t-small space-y-2.5 ${className}`}>
+      {items.map((it, i) => (
+        <li key={i} className="flex gap-3">
+          <ArrowRight aria-hidden className="mt-[0.35em] size-4 shrink-0 text-teal" strokeWidth={2} />
+          <span>{it}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export type Tile = { title: string; text: string; href: string; image: Img; position?: string };
+
+/** Photo tiles with a dark wash, a centred uppercase title, a short rule and a line of copy. */
+export function Tiles({ tiles, size = "small", className = "" }: { tiles: Tile[]; size?: "large" | "small"; className?: string }) {
+  const cols =
+    tiles.length === 2 ? "sm:grid-cols-2" : tiles.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2 lg:grid-cols-3";
+  return (
+    <ul className={`grid gap-2.5 ${cols} ${className}`}>
+      {tiles.map((t, i) => (
+        <li key={t.href + t.title} data-reveal="up" data-delay={i * 0.12}>
+          <Link
+            href={t.href}
+            className={`tile on-dark relative isolate flex h-full flex-col items-center overflow-hidden px-6 pb-9 text-center text-white ${
+              size === "large" ? "min-h-[24rem] pt-[12rem] lg:min-h-[28rem] lg:pt-[15rem]" : "min-h-[22rem] pt-[11rem] lg:min-h-[24rem] lg:pt-[12rem]"
+            }`}
+          >
+            <div className="absolute inset-0 -z-10">
+              <Photo
+                image={t.image}
+                ratio="auto"
+                sizes={size === "large" ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                position={t.position}
+                className="h-full"
+                frameClassName="h-full"
+              />
+            </div>
+            <div aria-hidden className="tile-wash absolute inset-0 -z-10" />
+            <h3 className={`t-title text-white ${size === "large" ? "text-[1.5rem]" : "text-[1.3rem]"}`}>{t.title}</h3>
+            <span aria-hidden className="my-4 block h-0.5 w-10 bg-white" />
+            <p className="max-w-[26rem] text-[0.875rem] leading-relaxed text-white">{t.text}</p>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Three related-page tiles before the footer. */
+export function RelatedTiles({ keys }: { keys: [TileKey, TileKey, TileKey] }) {
+  return (
+    <section aria-label="More to explore" className="container-x pb-[var(--section-y)]">
+      <Tiles tiles={keys.map((k) => pageTiles[k])} />
+    </section>
+  );
+}
+
+/** Full-width photo band with a dark wash (quotes, the team invitation). */
+export function PhotoBand({ image, position, children, label }: { image: Img; position?: string; children: ReactNode; label?: string }) {
+  return (
+    <section aria-label={label} className="on-dark relative isolate overflow-hidden bg-charcoal text-white">
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <Photo image={image} ratio="auto" sizes="100vw" position={position} effect="parallax" className="h-full" frameClassName="h-full" />
+      </div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-black/50" />
+      <div className="container-x py-24 text-center md:py-32 lg:py-40">{children}</div>
+    </section>
+  );
+}
+
+export function QuoteBand({ quote, cite, image, position }: { quote: string; cite?: string; image: Img; position?: string }) {
+  return (
+    <PhotoBand image={image} position={position} label="Quote">
+      <figure className="mx-auto max-w-[46rem]" data-reveal="up">
+        <Quote aria-hidden className="mx-auto size-11 rotate-180 text-white" strokeWidth={1} />
+        <blockquote className="t-title mt-6 text-[1.125rem] leading-snug text-white md:text-[1.5rem]">“{quote}”</blockquote>
+        {cite && <figcaption className="mt-6 text-sm text-white/90">– {cite}</figcaption>}
+      </figure>
+    </PhotoBand>
+  );
+}
+
+/** "Ready for your trip of a lifetime?" — the closing line on every inner page of the original. */
+export function ReadyCta({
+  title = "Ready for your trip of a lifetime?",
+  href = "/packages",
+  label = "Take me there",
+  children,
+}: {
+  title?: string;
+  href?: string;
+  label?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="section-y text-center">
+      <div className="container-x" data-reveal="up">
+        <h2 className="text-[1.5rem] font-normal text-heading md:text-[1.875rem]">{title}</h2>
+        {children && <div className="mx-auto mt-4 max-w-[40rem]">{children}</div>}
+        <div className="mt-7">
+          <ButtonLink href={href}>{label}</ButtonLink>
         </div>
       </div>
     </section>
   );
 }
 
-/** Numbered list of short facts; reads as an index rather than a grid of icon cards. */
-export function FactIndex({ items, tone = "light" }: { items: { title: string; body: string }[]; tone?: "light" | "dark" }) {
-  const line = tone === "dark" ? "border-line-dark" : "border-line";
+/** Centred icon columns (phone, email, Instagram; getting here). */
+export function InfoColumns({
+  items,
+}: {
+  items: { icon: LucideIcon; label: string; value: ReactNode; href?: string; note?: string }[];
+}) {
   return (
-    <ol className={`border-t ${line}`}>
-      {items.map((it, i) => (
-        <li key={it.title} className={`grid grid-cols-[2.5rem_1fr] gap-x-4 border-b py-6 md:grid-cols-[3.5rem_14rem_1fr] md:gap-x-8 ${line}`} data-reveal>
-          <span className={`font-serif text-sm italic ${tone === "dark" ? "text-lagoon" : "text-jungle"}`}>{String(i + 1).padStart(2, "0")}</span>
-          <h3 className="t-h4">{it.title}</h3>
-          <p className={`col-start-2 mt-1 md:col-start-3 md:mt-0 ${tone === "dark" ? "text-ivory/75" : "text-ink-soft"}`}>{it.body}</p>
-        </li>
-      ))}
-    </ol>
+    <ul className={`grid gap-10 text-center ${items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      {items.map(({ icon: Icon, label, value, href, note }, i) => {
+        const external = href?.startsWith("http");
+        return (
+          <li key={label} data-reveal="up" data-delay={i * 0.12}>
+            <Icon aria-hidden className="mx-auto size-6 text-teal" strokeWidth={1.5} />
+            <h3 className="t-label mt-4 text-deep">{label}</h3>
+            <p className="mt-2 text-[0.9375rem]">
+              {href ? (
+                <a
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                  className="inline-flex min-h-11 items-center text-deep hover:underline"
+                >
+                  {value}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
+              ) : (
+                value
+              )}
+            </p>
+            {note && <p className="mx-auto max-w-[18rem] text-sm text-muted">{note}</p>}
+          </li>
+        );
+      })}
+    </ul>
   );
 }

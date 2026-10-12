@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Award, ShieldCheck, Target, TrendingUp, UserRound } from "lucide-react";
 import { MotionController } from "@/components/motion/MotionController";
-import { Photo } from "@/components/media/Photo";
-import { ButtonLink, TextLink } from "@/components/ui/Button";
-import { ClosingCta, Eyebrow, FactIndex, PageHero } from "@/components/ui/Blocks";
+import { Gallery } from "@/components/media/Gallery";
+import { ButtonLink } from "@/components/ui/Button";
+import { ArrowList, IconStrip, Intro, PageHero, QuoteBand, ReadyCta, RelatedTiles, RowText, SectionTitle, SplitRow } from "@/components/ui/Blocks";
 import { Accordion } from "@/components/ui/Accordion";
 import { LevelFinder } from "@/components/surf/LevelFinder";
 import { images } from "@/content/images";
@@ -18,17 +19,9 @@ export const metadata: Metadata = {
   openGraph: { images: [{ url: "/og/surf.jpg", width: 1200, height: 630 }] },
 };
 
-const approach = [
-  { title: "Private 1:1 sessions", body: "You get an instructor just for yourself, so you never wait for others to keep up or feel left behind." },
-  { title: "Certified coaches", body: "Coaching follows the ISA method, delivered by certified surf coaches." },
-  { title: "Progressive and goal-oriented", body: "Each session builds on the last. Afterwards your coach talks through the new skill and how you progressed." },
-  { title: "Top-range equipment", body: "Soft-tops to start, hard boards when your coach decides you're ready. Rash vest and zinc included." },
-  { title: "Beginner to advanced", body: "Tailor-made programmes for learners and guided sessions for more experienced surfers." },
-];
-
 const included = [
   "Surf coaching with an ISA-certified coach",
-  "Transfers to and from the beach by car or scooter",
+  "Transfers to and from the camp by car or scooter",
   "All surf equipment and a rash vest",
   "Surfboard insurance",
   "Video analysis and surf theory",
@@ -39,188 +32,167 @@ export default function SurfPage() {
   return (
     <>
       <PageHero
-        eyebrow="Surf"
-        title={
+        title="Learn to surf in Canggu"
+        intro={
           <>
-            Learn to surf in Bali, <span className="italic text-jungle">one-to-one.</span>
+            Are you looking for the perfect place to learn to surf in Bali? We offer tailor-made programmes for surf
+            learners and guiding sessions for more advanced surfers. Only 1:1 sessions, so you can progress really fast.
           </>
         }
-        intro="Tailor-made programmes for surf learners and guiding sessions for more advanced surfers. Only private sessions, so you progress fast."
-        image={images.surfPopup}
-      >
-        <ButtonLink href="/packages#surf">Surf packages</ButtonLink>
-        <ButtonLink href="#levels" variant="secondary" arrow={false}>
-          Find your level
-        </ButtonLink>
-      </PageHero>
+        image={images.surfWhitewater}
+        position="45% 55%"
+      />
 
-      <section className="section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Eyebrow>The approach</Eyebrow>
-            <h2 className="t-h2 mt-5 text-ocean" data-reveal>
-              Plenty of time in the water, and a coach who’s watching.
-            </h2>
-            <p className="mt-6 text-ink-soft" data-reveal>
-              Our programmes include video analysis, feedback and surf theory classes across the week. We’re careful
-              never to mix ability levels.
-            </p>
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6">
-            <FactIndex items={approach} />
-          </div>
-        </div>
-      </section>
+      <div className="pt-[var(--section-y)]">
+        <IconStrip
+          items={[
+            { icon: UserRound, label: "Private 1:1 lessons" },
+            { icon: Award, label: "Certified surf coaches" },
+            { icon: Target, label: "Personalised teaching" },
+            { icon: ShieldCheck, label: "Top of the range equipment" },
+            { icon: TrendingUp, label: "Beginner to advanced" },
+          ]}
+        />
+      </div>
 
-      {/* Surf check: full-bleed editorial strip */}
-      <section className="on-dark bg-ocean-deep text-ivory" aria-labelledby="surf-check">
-        <div className="grid lg:grid-cols-2">
-          {/* Below lg a 4/5 portrait filled a whole tablet screen; a landscape crop keeps the copy in reach. */}
-          <Photo image={images.surfFirstWave} ratio={{ base: "3/2", lg: "auto" }} sizes="(min-width: 1024px) 50vw, 100vw" effect="parallax" position="50% 30%" frameClassName="lg:h-full lg:min-h-[36rem]" />
-          <div className="container-x flex flex-col justify-center py-20 lg:max-w-[44rem] lg:px-16 xl:px-20">
-            <Eyebrow tone="lagoon">Location &amp; surf check</Eyebrow>
-            <h2 id="surf-check" className="t-h2 mt-5" data-reveal>
-              Most breaks are ten minutes away. We pick one every morning.
-            </h2>
-            <p className="mt-6 text-ivory/80" data-reveal>
-              Bali’s south coast is a wave paradise. Each morning we check the surf online and with our local surfing
-              friends, then choose the beach that suits your level and the swell, so the odds are high you’ll have ideal
-              conditions whatever level you surf.
-            </p>
-            <p className="mt-4 text-ivory/80" data-reveal>
-              Lesson times are set the night before. Sessions usually start after the morning yoga class and last about
-              four hours, including the drive.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* First lesson as a sequence */}
-      <section className="section-y" aria-labelledby="first-lesson">
+      <section className="section-y" aria-label="Our surf programmes">
         <div className="container-x">
-          <div className="grid gap-8 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <Eyebrow>Your first lesson</Eyebrow>
-              <h2 id="first-lesson" className="t-h2 mt-5 text-ocean">
-                Everyone, without exception, enjoys their first day.
-              </h2>
-            </div>
-            <p className="text-ink-soft md:col-span-5 md:col-start-8 md:self-end" data-reveal>
-              Some people are instantly confident in the waves; others are intimidated by the ocean. Your first lesson
-              happens at one of the best beginner beaches in Canggu or Kuta: warm water, sandy bottoms, shallow water and
-              no dangerous sea life or rip currents.
+          <Intro className="mt-0">
+            <p data-reveal="up">
+              Our surf programmes include plenty of time in the water, plus video analysis, feedback and surf theory
+              classes, delivered by our team over the surfing week. Each session is progressive and goal-oriented, and at
+              the end of it your coach talks you through how you progressed with the new skill taught on the beach.
             </p>
-          </div>
-
-          <ol className="mt-[var(--stack-y)] grid gap-10 md:grid-cols-3 md:gap-6" data-clip-group>
-            {[
-              {
-                img: images.surfDryLand,
-                step: "On the sand",
-                body: "A warm-up, an introduction to the break and your beginner board, then lying in the right position, paddling and the pop-up (or a four-step method if that suits you better).",
-              },
-              {
-                img: images.surfBoard,
-                step: "Safety first",
-                body: "Before you head in, you learn the safety techniques: protecting yourself, your board and others in the water.",
-              },
-              {
-                img: images.surfWhitewater,
-                step: "Into the water",
-                body: "Then the fun starts. The day ends with a summary of the skills you’ll cover this week. Within five days, most guests aim to catch waves on their own.",
-              },
-            ].map((s, i) => (
-              <li key={s.step}>
-                <Photo image={s.img} ratio="3/4" sizes="(min-width: 768px) 31vw, 100vw" effect="clip" position={s.img === images.surfWhitewater ? "40% 55%" : undefined} />
-                <p className="mt-5 font-serif text-sm italic text-jungle">Step {i + 1}</p>
-                <h3 className="t-h4 mt-1">{s.step}</h3>
-                <p className="mt-2 text-[0.9375rem] text-ink-soft">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+            <p data-reveal="up">
+              We are careful not to mix ability levels: you get your own instructor just for yourself, so you never have
+              to wait for others to keep up or feel left behind.
+            </p>
+          </Intro>
         </div>
       </section>
 
-      {/* Video analysis */}
-      <section className="section-y border-y border-line bg-paper" aria-labelledby="video">
-        <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6">
-          <div className="max-w-2xl lg:col-span-5">
-            <Eyebrow>Video analysis &amp; surf theory</Eyebrow>
-            <h2 id="video" className="t-h2 mt-5 text-ocean" data-reveal>
-              The difference between practising and progressing.
-            </h2>
-            <p className="mt-6 text-ink-soft" data-reveal>
-              After each session you get theory and video analysis. Your coach reviews your surfing, going through your
-              strengths and where to improve next. The footage is shared with you free of charge.
-            </p>
-            <p className="t-meta mt-4" data-reveal>
-              Video analysis runs day after day, except Saturdays.
-            </p>
+      <section className="container-x" aria-label="The surf week">
+        <SplitRow image={images.surfBoard} position="40% 35%">
+          <SectionTitle align="left" size="row">
+            What’s included?
+          </SectionTitle>
+          <ArrowList className="mt-6" items={included} />
+          <div className="mt-8">
+            <ButtonLink href={booking.surf}>Book now</ButtonLink>
           </div>
-          {/* Equal-height pair: the rack photo fills the height set by the training photo. */}
-          <div className="frame-gap grid grid-cols-5 lg:col-span-6 lg:col-start-7" data-clip-group>
-            <Photo image={images.balanceBoard} ratio="4/5" sizes="(min-width: 1024px) 28vw, 60vw" className="col-span-3" effect="clip" position="40% 40%" />
-            <Photo image={images.surfRack} ratio="auto" sizes="(min-width: 1024px) 18vw, 40vw" className="col-span-2" frameClassName="h-full" effect="clip" />
-          </div>
-        </div>
+        </SplitRow>
+        <SplitRow image={images.surfRack} reverse>
+          <SectionTitle align="left" size="row">
+            Location &amp; surf check
+          </SectionTitle>
+          <RowText>
+            <p>
+              Bali’s south coast is a wave paradise, with fantastic surf spots within easy reach of the camp. Most of the
+              breaks are within 10 minutes.
+            </p>
+            <p>
+              Every morning we check the surf online and with our local surfing friends, and decide which beach to head
+              to. That depends on the ability level of each guest and the swell, so the chances are high that you’ll have
+              ideal conditions whatever level you surf. Sessions usually start after the morning yoga class.
+            </p>
+          </RowText>
+        </SplitRow>
+        <SplitRow image={images.surfPopup}>
+          <SectionTitle align="left" size="row">
+            Your first surf lesson
+          </SectionTitle>
+          <RowText>
+            <p>
+              Some people are instantly confident in the waves, while others are intimidated by the ocean. Everyone,
+              without exception, enjoys their first day of surfing.
+            </p>
+            <p>
+              Your first lesson takes place at one of the best beginner beaches in Canggu or Kuta: warm water, sandy
+              bottoms, shallow water and no dangerous sea life or rip currents.
+            </p>
+          </RowText>
+        </SplitRow>
+        <SplitRow image={images.surfDryLand} reverse>
+          <SectionTitle align="left" size="row">
+            On the sand, then in the water
+          </SectionTitle>
+          <RowText>
+            <p>
+              The lesson starts on the beach with a warm-up, an introduction to the break and your beginner board, then
+              lying in the right position, paddling and the pop-up (or a four-step method if that suits you better).
+            </p>
+            <p>
+              Before you head in, you learn the safety techniques: protecting yourself, your board and others in the
+              water. Then the fun starts. Within a few days, most guests aim to catch waves on their own.
+            </p>
+          </RowText>
+        </SplitRow>
+        <SplitRow image={images.balanceBoard} position="45% 40%">
+          <SectionTitle align="left" size="row">
+            Video analysis &amp; surf theory
+          </SectionTitle>
+          <RowText>
+            <p>
+              After each session there is theory and video analysis. Your coach reviews your surfing with you, going
+              through your strengths and the areas to improve next. The footage is shared with you free of charge.
+            </p>
+            <p>Video analysis runs every day except Saturday.</p>
+          </RowText>
+        </SplitRow>
       </section>
 
-      {/* Levels */}
-      <section id="levels" className="on-dark section-y scroll-mt-[var(--header-h)] bg-ocean text-ivory" aria-labelledby="levels-title">
+      <section id="levels" className="section-y mt-[var(--section-y)] scroll-mt-[var(--header-h)] bg-mist" aria-labelledby="levels-title">
         <div className="container-x">
-          <div className="mb-14 grid gap-6 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <Eyebrow tone="lagoon">Find your level</Eyebrow>
-              <h2 id="levels-title" className="t-h2 mt-5">
-                Five levels, from first paddle to cutbacks.
-              </h2>
-            </div>
-            <p className="text-ivory/80 md:col-span-5 md:col-start-8 md:self-end md:pb-2">
-              Not sure where you fit? No problem. Your coach assesses your level when you arrive.
-            </p>
+          <div data-reveal="up">
+            <SectionTitle id="levels-title">Find your level</SectionTitle>
           </div>
-          <LevelFinder levels={surfLevels} />
+          <div className="mt-10">
+            <LevelFinder levels={surfLevels} />
+          </div>
+          <p className="t-small mx-auto mt-8 max-w-[40rem] text-center">
+            If you aren’t sure what level you are, no problem. Our instructors will assess your level once you arrive and
+            place you in the right programme.
+          </p>
         </div>
       </section>
 
-      {/* Included + pricing */}
-      <section className="section-y" aria-labelledby="included">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow>What’s included</Eyebrow>
-            <h2 id="included" className="t-h2 mt-5 text-ocean">
-              Everything but the sunscreen.
-            </h2>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
-              {included.map((i) => (
-                <li key={i} className="py-4">
-                  {i}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 bg-sand-soft/70 p-6 md:p-8">
-              <h3 className="t-eyebrow text-jungle">Extra lessons</h3>
-              <p className="mt-3 font-serif text-[2rem] leading-none text-ocean">IDR 950,000</p>
-              <p className="t-meta mt-2">≈ €48 per additional lesson, including video analysis and insurance.</p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={booking.surf}>Book the Surf package</ButtonLink>
-              <TextLink href="/packages" className="text-ocean">
-                Compare packages
-              </TextLink>
-            </div>
+      <QuoteBand
+        image={images.surfWhitewater}
+        position="45% 50%"
+        quote="Surfing soothes me. It’s always been a kind of Zen experience for me. The ocean is so magnificent, peaceful and awesome. The rest of the world disappears for me when I’m on a wave."
+        cite="Paul Walker"
+      />
+
+      <section className="section-y" aria-labelledby="surf-faqs">
+        <div className="container-x">
+          <div data-reveal="up">
+            <SectionTitle id="surf-faqs">Frequently asked questions</SectionTitle>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Eyebrow>Good to know</Eyebrow>
-            <h2 className="t-h2 mt-5 text-ocean">Surf questions.</h2>
-            <div className="mt-8">
-              <Accordion items={surfFaqs} />
-            </div>
+          <div className="mx-auto mt-10 max-w-[50rem]">
+            <Accordion items={surfFaqs} />
           </div>
         </div>
       </section>
 
-      <ClosingCta image={images.surfShaka} title="Ready to paddle out?" />
+      <section className="pb-[var(--section-y)]" aria-labelledby="pricing">
+        <div className="container-x">
+          <div data-reveal="up">
+            <SectionTitle id="pricing">Pricing</SectionTitle>
+            <Intro>
+              <p>
+                Additional surf lessons are <strong className="font-semibold text-deep">IDR 950,000 (≈ €48)</strong>,
+                including video analysis and insurance.
+              </p>
+            </Intro>
+          </div>
+          <div className="mx-auto mt-10 max-w-[60rem]">
+            <Gallery items={[images.readingWall, images.surfShaka, images.surfFirstWave, images.surfWalk, images.scooter]} />
+          </div>
+        </div>
+      </section>
+
+      <ReadyCta />
+      <RelatedTiles keys={["yoga", "retreat", "packages"]} />
       <MotionController />
     </>
   );

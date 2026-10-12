@@ -81,17 +81,17 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
   const sending = status.state === "sending";
 
   const input =
-    "mt-2 block w-full rounded-[var(--radius-md)] border bg-paper px-4 py-3 text-base text-ink transition-colors placeholder:text-ink-soft/60 focus:border-ocean focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ocean aria-[invalid=true]:border-clay";
-  const label = "block text-[0.9375rem] font-semibold";
-  const errText = "mt-2 text-sm font-medium text-clay";
-  const border = (k: keyof ContactInput) => (errors[k] ? "border-clay" : "border-line");
+    "mt-2 block w-full border bg-white px-4 py-3 text-base text-heading transition-colors placeholder:text-muted focus:border-deep focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[invalid=true]:border-alert";
+  const label = "block text-[0.875rem] font-semibold text-white";
+  const errText = "mt-2 inline-block bg-white px-2 py-0.5 text-sm font-medium text-alert";
+  const border = (k: keyof ContactInput) => (errors[k] ? "border-alert" : "border-white");
 
   if (status.state === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border-l-2 border-jungle bg-paper p-8 outline-none">
-        <h2 className="t-h3 text-ocean">Thank you, your message is on its way.</h2>
-        <p className="mt-3 text-ink-soft">We normally reply within 24 hours. Keep an eye on your inbox (and your spam folder, just in case).</p>
-        <button type="button" onClick={() => setStatus({ state: "idle" })} className="link-underline mt-6 inline-flex min-h-11 items-center font-semibold text-ocean">
+      <div ref={statusRef} tabIndex={-1} role="status" className="border-l-4 border-lagoon bg-white p-8 text-left outline-none">
+        <h2 className="t-title t-row text-teal">Thank you, your message is on its way.</h2>
+        <p className="mt-3">We normally reply within 24 hours. Keep an eye on your inbox (and your spam folder, just in case).</p>
+        <button type="button" onClick={() => setStatus({ state: "idle" })} className="mt-6 inline-flex min-h-11 items-center font-semibold text-deep underline underline-offset-4">
           Send another message
         </button>
       </div>
@@ -101,14 +101,14 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
   return (
     <form noValidate onSubmit={onSubmit} aria-describedby="form-note">
       {errorList.length > 0 && (
-        <div ref={summaryRef} tabIndex={-1} role="alert" className="mb-8 border-l-2 border-clay bg-paper p-5 outline-none">
-          <h2 className="font-semibold text-clay">
+        <div ref={summaryRef} tabIndex={-1} role="alert" className="mb-8 border-l-4 border-alert bg-white p-5 text-left text-body outline-none">
+          <h2 className="font-semibold text-alert">
             Please check {errorList.length === 1 ? "one field" : `${errorList.length} fields`}:
           </h2>
           <ul className="mt-2 space-y-1 text-[0.9375rem]">
             {errorList.map((k) => (
               <li key={k}>
-                <a href={`#cf-${k}`} className="link-underline">
+                <a href={`#cf-${k}`} className="underline underline-offset-4">
                   {errors[k]}
                 </a>
               </li>
@@ -118,17 +118,17 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
       )}
 
       {(status.state === "unavailable" || status.state === "error") && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="mb-8 border-l-2 border-clay bg-paper p-5 outline-none">
-          <h2 className="font-semibold text-ink">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="mb-8 border-l-4 border-alert bg-white p-5 text-left text-body outline-none">
+          <h2 className="font-semibold text-heading">
             {status.state === "unavailable" ? "Online messages aren’t switched on yet." : "Sorry, your message couldn’t be sent."}
           </h2>
-          <p className="mt-2 text-[0.9375rem] text-ink-soft">
+          <p className="mt-2 text-[0.9375rem]">
             Nothing was sent. Your message is still in the form below. Please{" "}
-            <a href={status.mailto} className="link-underline font-semibold text-ocean">
+            <a href={status.mailto} className="font-semibold text-deep underline underline-offset-4">
               send it by email
             </a>{" "}
             or{" "}
-            <a href={site.whatsappHref} target="_blank" rel="noopener" className="link-underline font-semibold text-ocean">
+            <a href={site.whatsappHref} target="_blank" rel="noopener" className="font-semibold text-deep underline underline-offset-4">
               message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
             </a>
             .
@@ -139,28 +139,28 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="cf-name" className={label}>
-            Name <span className="font-normal text-ink-soft">(required)</span>
+            Name <span className="font-normal text-white/85">(required)</span>
           </label>
           <input id="cf-name" name="name" autoComplete="name" required value={values.name} onChange={set("name")} onBlur={blur("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "cf-name-err" : undefined} className={`${input} ${border("name")}`} />
           {errors.name && <p id="cf-name-err" className={errText}>{errors.name}</p>}
         </div>
         <div>
           <label htmlFor="cf-email" className={label}>
-            Email <span className="font-normal text-ink-soft">(required)</span>
+            Email <span className="font-normal text-white/85">(required)</span>
           </label>
           <input id="cf-email" name="email" type="email" inputMode="email" autoComplete="email" required value={values.email} onChange={set("email")} onBlur={blur("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? "cf-email-err" : undefined} className={`${input} ${border("email")}`} />
           {errors.email && <p id="cf-email-err" className={errText}>{errors.email}</p>}
         </div>
         <div>
           <label htmlFor="cf-phone" className={label}>
-            Phone or WhatsApp <span className="font-normal text-ink-soft">(optional)</span>
+            Phone or WhatsApp <span className="font-normal text-white/85">(optional)</span>
           </label>
           <input id="cf-phone" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} onBlur={blur("phone")} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "cf-phone-err" : undefined} className={`${input} ${border("phone")}`} />
           {errors.phone && <p id="cf-phone-err" className={errText}>{errors.phone}</p>}
         </div>
         <div>
           <label htmlFor="cf-package" className={label}>
-            Package you’re interested in <span className="font-normal text-ink-soft">(optional)</span>
+            Package you’re interested in <span className="font-normal text-white/85">(optional)</span>
           </label>
           <select id="cf-package" name="package" value={values.package} onChange={set("package")} onBlur={blur("package")} aria-invalid={!!errors.package} className={`${input} ${border("package")} select-chevron`}>
             <option value="">Select a package</option>
@@ -174,14 +174,14 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="cf-dates" className={label}>
-            Dates or length of stay <span className="font-normal text-ink-soft">(optional)</span>
+            Dates or length of stay <span className="font-normal text-white/85">(optional)</span>
           </label>
           <input id="cf-dates" name="dates" placeholder="e.g. 7 nights from 14 November" value={values.dates} onChange={set("dates")} onBlur={blur("dates")} aria-invalid={!!errors.dates} aria-describedby={errors.dates ? "cf-dates-err" : undefined} className={`${input} ${border("dates")}`} />
           {errors.dates && <p id="cf-dates-err" className={errText}>{errors.dates}</p>}
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="cf-message" className={label}>
-            Message <span className="font-normal text-ink-soft">(required)</span>
+            Message <span className="font-normal text-white/85">(required)</span>
           </label>
           <textarea id="cf-message" name="message" rows={6} required value={values.message} onChange={set("message")} onBlur={blur("message")} aria-invalid={!!errors.message} aria-describedby={errors.message ? "cf-message-err" : undefined} className={`${input} ${border("message")} resize-y`} />
           {errors.message && <p id="cf-message-err" className={errText}>{errors.message}</p>}
@@ -198,12 +198,12 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
           type="submit"
           disabled={sending}
           aria-disabled={sending}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-ocean px-7 font-semibold text-ivory transition-colors hover:bg-ocean-deep disabled:opacity-70"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap border-2 border-white px-9 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white hover:text-deep disabled:opacity-70"
         >
           {sending && <Loader2 aria-hidden className="size-4 animate-spin" />}
           {sending ? "Sending…" : "Send message"}
         </button>
-        <p id="form-note" className="t-meta">
+        <p id="form-note" className="text-sm text-white/90">
           Your message goes by email to our team at {site.email}.
         </p>
       </div>

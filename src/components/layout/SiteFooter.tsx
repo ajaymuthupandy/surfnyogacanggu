@@ -1,114 +1,28 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand/Logo";
+import { SocialIcons } from "@/components/brand/SocialIcons";
 import { getCurrentYear } from "@/lib/cached";
-import { primaryNav, secondaryNav, site, sisterCamps, socials, booking } from "@/content/site";
+import { site, sisterCamps } from "@/content/site";
 
+const footerLinks = [
+  { label: "Contact us", href: "/contact" },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Our partners", href: "/our-partners" },
+  { label: "Terms & conditions", href: "/terms-conditions" },
+];
+
+/** Three bands, as on the original: sister camps on lagoon, links on sea teal, copyright on charcoal. */
 export async function SiteFooter() {
   const year = await getCurrentYear();
   return (
-    <footer className="on-dark bg-ocean-deep text-ivory">
-      {/* Most pages end on the dark closing CTA; the hairline marks where the footer begins. */}
-      <div className="container-x" aria-hidden>
-        <div className="border-t border-line-dark" />
-      </div>
-      <div className="container-x pb-10 pt-14 md:pt-20">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Logo tone="light" />
-            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-ivory/75">
-              A seven-room surf camp and yoga retreat between rice fields and family homes in {site.locality},
-              about ten minutes from the beach.
-            </p>
-            <dl className="mt-8 space-y-3 text-[0.9375rem]">
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <dt className="w-24 text-ivory/70">WhatsApp</dt>
-                <dd>
-                  <a href={site.whatsappHref} target="_blank" rel="noopener" className="link-underline inline-block py-1">
-                    {site.phoneDisplay}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <dt className="w-24 text-ivory/70">Email</dt>
-                <dd>
-                  <a href={`mailto:${site.email}`} className="link-underline inline-block py-1">
-                    {site.email}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex flex-wrap items-baseline gap-x-3">
-                <dt className="w-24 text-ivory/70">Find us</dt>
-                <dd>
-                  <a href={site.mapsHref} target="_blank" rel="noopener" className="link-underline inline-block py-1">
-                    {site.locality}, {site.region}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
-            <div>
-              <h2 className="t-eyebrow text-lagoon">Stay</h2>
-              <ul className="mt-4 space-y-1">
-                {primaryNav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="link-underline link-grow inline-flex min-h-10 items-center text-ivory/85 hover:text-ivory">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <a
-                    href={booking.home}
-                    target="_blank"
-                    rel="noopener"
-                    className="link-underline link-grow inline-flex min-h-10 items-center text-ivory/85 hover:text-ivory"
-                  >
-                    Book online<span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h2 className="t-eyebrow text-lagoon">More</h2>
-              <ul className="mt-4 space-y-1">
-                {secondaryNav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="link-underline link-grow inline-flex min-h-10 items-center text-ivory/85 hover:text-ivory">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link href="/terms-conditions" className="link-underline link-grow inline-flex min-h-10 items-center text-ivory/85 hover:text-ivory">
-                    Terms &amp; conditions
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <h2 className="t-eyebrow text-lagoon">Follow</h2>
-              <ul className="mt-4 space-y-1">
-                {socials.map((s) => (
-                  <li key={s.href}>
-                    <a href={s.href} target="_blank" rel="noopener" className="link-underline link-grow inline-flex min-h-10 items-center text-ivory/85 hover:text-ivory">
-                      {s.label}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
-        </div>
-
-        <div className="mt-16 border-t border-line-dark pt-8">
-          <h2 className="t-eyebrow text-ivory/70">Surf &amp; Yoga Retreats elsewhere</h2>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+    <footer className="text-center">
+      <div className="bg-lagoon py-7 text-ink">
+        <div className="container-x">
+          <h2 className="t-title text-[1.0625rem] text-ink md:text-[1.25rem]">Check out our other surf camps</h2>
+          <ul className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[0.8125rem]">
             {sisterCamps.map((c) => (
-              <li key={c.href}>
-                <a href={c.href} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center text-ivory/70 hover:text-ivory">
+              <li key={c.href} className="flex items-center gap-1.5">
+                <span aria-hidden className="size-1.5 rounded-full bg-ink/70" />
+                <a href={c.href} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center hover:underline">
                   {c.label}
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
@@ -116,13 +30,42 @@ export async function SiteFooter() {
             ))}
           </ul>
         </div>
+      </div>
 
-        <p className="mt-10 flex flex-wrap justify-between gap-4 text-sm text-ivory/70">
-          <span>
-            © {year} {site.name}
-          </span>
-          <span>Payments are made in Indonesian Rupiah.</span>
-        </p>
+      <div className="on-dark bg-sea-deep py-8 text-white">
+        <div className="container-x">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap justify-center gap-x-3 text-[0.8125rem] font-medium uppercase tracking-[0.06em]">
+              {footerLinks.map((l, i) => (
+                <li key={l.href} className="flex items-center gap-3">
+                  {i > 0 && <span aria-hidden className="text-white/60">|</span>}
+                  <Link href={l.href} className="inline-flex min-h-9 items-center hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <p className="mt-3 text-[0.875rem]">
+            <a href={site.whatsappHref} target="_blank" rel="noopener" className="inline-flex min-h-9 items-center hover:underline">
+              WhatsApp {site.phoneDisplay}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <span aria-hidden className="mx-3 text-white/60">·</span>
+            <a href={`mailto:${site.email}`} className="inline-flex min-h-9 items-center hover:underline">
+              {site.email}
+            </a>
+          </p>
+          <SocialIcons className="mt-3 justify-center" />
+        </div>
+      </div>
+
+      <div className="on-dark bg-charcoal py-5 text-[0.875rem] text-white">
+        <div className="container-x">
+          <p>
+            Copyright © {year} {site.name}
+          </p>
+        </div>
       </div>
     </footer>
   );

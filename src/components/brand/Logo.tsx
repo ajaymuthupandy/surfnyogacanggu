@@ -1,18 +1,14 @@
 import Link from "next/link";
 
-type Props = { tone?: "ink" | "light"; className?: string };
+type Props = { tone?: "dark" | "light"; className?: string };
 
-/** Brand mark (from the official favicon) recoloured via CSS mask, with a typeset wordmark. */
-export function Logo({ tone = "ink", className = "" }: Props) {
-  const color = tone === "light" ? "text-ivory" : "text-ocean";
+/** Brand mark (from the official favicon) recoloured via CSS mask, with a Montserrat wordmark. */
+export function Logo({ tone = "dark", className = "" }: Props) {
   return (
-    <Link
-      href="/"
-      className={`group inline-flex items-center gap-2.5 ${color} ${className}`}
-    >
+    <Link href="/" className={`inline-flex items-center gap-3 ${tone === "light" ? "text-white" : "text-deep"} ${className}`}>
       <span
         aria-hidden
-        className="block h-9 w-[25px] shrink-0 bg-current transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-rotate-6"
+        className="block h-10 w-[28px] shrink-0 bg-current"
         style={{
           WebkitMaskImage: "url(/images/brand-mark-mono.webp)",
           maskImage: "url(/images/brand-mark-mono.webp)",
@@ -26,12 +22,8 @@ export function Logo({ tone = "ink", className = "" }: Props) {
       />
       <span className="sr-only">Home: </span>
       <span className="flex flex-col leading-none">
-        <span className="font-serif text-[1.3rem] font-[450] tracking-[-0.01em] [font-variation-settings:'opsz'_36]">
-          Surf &amp; Yoga
-        </span>
-        <span className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.3em] opacity-75">
-          Canggu · Bali
-        </span>
+        <span className="text-[1rem] font-bold uppercase tracking-[0.08em]">Surf &amp; Yoga</span>
+        <span className="mt-1 text-[0.6875rem] font-medium uppercase tracking-[0.32em] opacity-90">Canggu Bali</span>
       </span>
     </Link>
   );

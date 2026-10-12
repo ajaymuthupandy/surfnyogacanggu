@@ -43,29 +43,30 @@ export function Gallery({ items }: { items: Img[] }) {
 
   const current = index === null ? null : items[index];
 
-  // One ratio for every tile: mixed spans and row heights left empty cells beside tall tiles.
+  // The original's gallery pattern: two stacked photos, one tall photo, two stacked (repeats every five).
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+      <ul className="grid auto-rows-[11rem] grid-cols-2 gap-2.5 sm:auto-rows-[14rem] md:auto-cols-fr md:grid-flow-col md:grid-cols-none md:grid-rows-[repeat(2,16rem)] lg:grid-rows-[repeat(2,18rem)]">
         {items.map((img, i) => (
-          <li key={img.src} className="aspect-[4/3]">
+          <li key={img.src} className={i % 5 === 2 ? "row-span-2" : ""} data-reveal="fade" data-delay={(i % 5) * 0.08}>
             <button
               ref={(el) => {
                 triggers.current[i] = el;
               }}
               type="button"
               onClick={() => open(i)}
-              className="group img-zoom relative block h-full w-full overflow-hidden bg-sand-soft"
+              className="group relative block h-full w-full overflow-hidden bg-mist"
               aria-label={`Open photo: ${img.alt}`}
             >
               <Image
                 src={img.src}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 31vw, 50vw"
-                className="object-cover"
+                sizes="(min-width: 768px) 33vw, 50vw"
+                className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-out-soft)] group-hover:scale-105"
                 style={{ objectPosition: img.position }}
               />
+              <span aria-hidden className="absolute inset-0 bg-deep/0 transition-colors duration-300 group-hover:bg-deep/20" />
             </button>
           </li>
         ))}
@@ -74,16 +75,16 @@ export function Gallery({ items }: { items: Img[] }) {
       <dialog
         ref={dialog}
         aria-label="Photo viewer"
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ocean-deep/95 p-0 text-ivory backdrop:bg-ocean-deep/80"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-black/95 p-0 text-white backdrop:bg-black/80"
         onClick={(e) => e.target === e.currentTarget && close()}
       >
         {current && (
           <div className="on-dark flex h-full flex-col">
             <div className="flex items-center justify-between px-4 py-3 md:px-6">
-              <p className="text-sm text-ivory/70" aria-live="polite">
+              <p className="text-sm text-white/70" aria-live="polite">
                 {index! + 1} / {items.length}
               </p>
-              <button type="button" onClick={close} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-ivory/10" aria-label="Close photo viewer">
+              <button type="button" onClick={close} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-white/10" aria-label="Close photo viewer">
                 <X className="size-5" strokeWidth={1.5} />
               </button>
             </div>
@@ -91,12 +92,12 @@ export function Gallery({ items }: { items: Img[] }) {
               <div className="relative min-h-0 flex-1">
                 <Image key={current.src} src={current.src} alt={current.alt} fill sizes="90vw" className="object-contain" />
               </div>
-              <figcaption className="t-caption mt-4 text-center text-ivory/75">{current.alt}</figcaption>
+              <figcaption className="mt-4 text-center text-sm text-white/80">{current.alt}</figcaption>
             </figure>
-            <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-ocean-deep/60 hover:bg-ivory/10 md:left-6">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 hover:bg-white/10 md:left-6">
               <ChevronLeft className="size-6" strokeWidth={1.5} />
             </button>
-            <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-ocean-deep/60 hover:bg-ivory/10 md:right-6">
+            <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-2 top-1/2 inline-flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 hover:bg-white/10 md:right-6">
               <ChevronRight className="size-6" strokeWidth={1.5} />
             </button>
           </div>

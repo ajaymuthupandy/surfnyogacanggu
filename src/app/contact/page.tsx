@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { AtSign, Mail, Phone } from "lucide-react";
 import { MotionController } from "@/components/motion/MotionController";
-import { Eyebrow } from "@/components/ui/Blocks";
+import { InfoColumns, PageHero, SectionTitle } from "@/components/ui/Blocks";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { images } from "@/content/images";
 import { booking, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -10,62 +12,56 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const channels = [
-  { label: "WhatsApp", value: site.phoneDisplay, href: site.whatsappHref, note: "Quickest for quick questions" },
-  { label: "Email", value: site.email, href: `mailto:${site.email}`, note: "Reply within 24 hours" },
-  { label: "Instagram", value: site.instagramHandle, href: "https://www.instagram.com/surfnyogaretreats/", note: "Daily life at our camps" },
-];
-
 export default function ContactPage() {
   return (
     <>
-      <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow>Get in touch</Eyebrow>
-            <h1 className="t-h1 mt-5 text-ocean">
-              Save your spot, <span className="italic text-jungle">or just say hello.</span>
-            </h1>
-            <p className="t-lead mt-6">Ask us anything about your stay. You’ll hear back within 24 hours.</p>
+      <PageHero
+        title="Get in touch"
+        intro={
+          <>
+            Want to save your spot, or have any questions you’d like to ask?
+            <br className="hidden sm:block" /> Get in touch and receive a reply within 24 hours.
+          </>
+        }
+        image={images.gardenTable}
+        position="45% 50%"
+      />
 
-            <ul className="mt-10 border-t border-line">
-              {channels.map((c) => (
-                <li key={c.label} className="border-b border-line">
-                  <a
-                    href={c.href}
-                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                    className="group grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 py-5"
-                  >
-                    <span className="t-eyebrow text-jungle">{c.label}</span>
-                    <span>
-                      <span className="link-underline link-grow text-lg font-semibold text-ocean">{c.value}</span>
-                      <span className="t-meta mt-1 block">{c.note}</span>
-                    </span>
-                    {c.href.startsWith("http") && <span className="sr-only"> (opens in a new tab)</span>}
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <section className="section-y" aria-label="Contact details">
+        <div className="container-x">
+          <InfoColumns
+            items={[
+              { icon: Phone, label: "WhatsApp", value: site.phoneDisplay, href: site.whatsappHref, note: "Quickest for quick questions" },
+              { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}`, note: "Reply within 24 hours" },
+              { icon: AtSign, label: "Instagram", value: site.instagramHandle, href: "https://www.instagram.com/surfnyogaretreats/", note: "Daily life at our camps" },
+            ]}
+          />
+        </div>
+      </section>
 
-            <p className="t-meta mt-8">
-              Ready to book? Choose dates and rooms directly in our{" "}
-              <a href={booking.home} target="_blank" rel="noopener" className="link-underline inline-block py-1 text-ocean">
-                booking system<span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              .
-            </p>
-          </div>
-
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="bg-sand-soft/60 p-6 sm:p-8 md:p-10">
-              <h2 className="t-h3 text-ocean">Send a message</h2>
-              <p className="t-meta mb-8 mt-2">Fields marked required are needed for us to reply.</p>
-              <ContactForm />
-            </div>
+      <section className="on-dark section-y bg-sea-deep text-white" aria-labelledby="send">
+        <div className="container-x max-w-[48rem]">
+          <SectionTitle id="send" tone="white">
+            Send a message
+          </SectionTitle>
+          <div className="mt-10">
+            <ContactForm />
           </div>
         </div>
       </section>
-      <div className="h-[var(--section-y)]" />
+
+      <section className="section-y text-center" aria-label="Book online">
+        <div className="container-x">
+          <h2 className="text-[1.5rem] font-normal text-heading md:text-[1.875rem]">Ready to book?</h2>
+          <p className="mx-auto mt-3 max-w-[36rem]">
+            Choose your dates and room directly in our{" "}
+            <a href={booking.home} target="_blank" rel="noopener" className="font-semibold text-deep underline underline-offset-4">
+              booking system<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+        </div>
+      </section>
       <MotionController />
     </>
   );

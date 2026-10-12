@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MotionController } from "@/components/motion/MotionController";
-import { TextLink } from "@/components/ui/Button";
-import { ClosingCta, Eyebrow } from "@/components/ui/Blocks";
+import { ButtonLink } from "@/components/ui/Button";
+import { Intro, PageHero, QuoteBand, ReadyCta, RelatedTiles, SectionTitle } from "@/components/ui/Blocks";
 import { images } from "@/content/images";
 
 export const metadata: Metadata = {
@@ -36,51 +36,46 @@ const partners = [
 export default function PartnersPage() {
   return (
     <>
-      <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-        <div className="container-x grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
-            <Eyebrow>Our partners</Eyebrow>
-            <h1 className="t-h1 mt-5 text-ocean">
-              Good people nearby, <span className="italic text-jungle">with offers for our guests.</span>
-            </h1>
-          </div>
-          <p className="t-lead md:col-span-4 md:col-start-9">
-            We collaborate with local partners who share our values, so you can explore more of Canggu with exclusive
-            offers.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Our partners"
+        intro="We collaborate with local partners who share our values, so you can explore more of Canggu with exclusive offers."
+        image={images.readingWall}
+        position="40% 50%"
+      />
 
-      <section className="section-y pt-16">
-        <div className="container-x grid gap-14 lg:grid-cols-12">
-          <ol className="border-t border-line lg:col-span-8">
+      <section className="section-y" aria-labelledby="offers">
+        <div className="container-x">
+          <div data-reveal="up">
+            <SectionTitle id="offers">Exclusive guest offers</SectionTitle>
+            <Intro>
+              <p>Show that you’re staying with us and enjoy these offers during your stay.</p>
+            </Intro>
+          </div>
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {partners.map((p, i) => (
-              <li key={p.name} className="grid gap-4 border-b border-line py-10 md:grid-cols-[3rem_1fr]" data-reveal>
-                <span className="font-serif text-sm italic text-jungle">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h2 className="t-h3 text-ocean">{p.name}</h2>
-                  <p className="mt-3 font-semibold">{p.offer}</p>
-                  <p className="mt-2 text-ink-soft">{p.body}</p>
-                  {p.href && (
-                    <TextLink href={p.href} className="mt-3 text-ocean">
+              <li key={p.name} className="flex flex-col border border-line px-7 py-9 text-center" data-reveal="up" data-delay={i * 0.12}>
+                <SectionTitle as="h3" size="row">
+                  {p.name}
+                </SectionTitle>
+                <p className="mt-5 font-semibold text-heading">{p.offer}</p>
+                <p className="t-small mt-3">{p.body}</p>
+                {p.href && (
+                  <div className="mt-auto pt-7">
+                    <ButtonLink href={p.href} variant="outline">
                       {p.cta}
-                    </TextLink>
-                  )}
-                </div>
+                    </ButtonLink>
+                  </div>
+                )}
               </li>
             ))}
-          </ol>
-          <aside className="lg:col-span-3 lg:col-start-10">
-            <div className="border-l-2 border-jungle bg-paper p-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-              <p className="quote-balance font-serif text-xl italic leading-snug text-ocean">
-                “The best souvenir you’ll take home is a better version of yourself.”
-              </p>
-            </div>
-          </aside>
+          </ul>
         </div>
       </section>
 
-      <ClosingCta image={images.restorative} />
+      <QuoteBand image={images.restorative} position="50% 40%" quote="The best souvenir you’ll take home is a better version of yourself." />
+
+      <ReadyCta />
+      <RelatedTiles keys={["packages", "location", "yoga"]} />
       <MotionController />
     </>
   );

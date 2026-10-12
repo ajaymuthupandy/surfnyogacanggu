@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Eyebrow } from "@/components/ui/Blocks";
+import { PageHero } from "@/components/ui/Blocks";
+import { images } from "@/content/images";
 import terms from "@/content/terms.json";
 
 export const metadata: Metadata = {
@@ -42,31 +43,26 @@ export default function TermsPage() {
 
   return (
     <>
-      <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-        <div className="container-x">
-          <Eyebrow>Legal</Eyebrow>
-          <h1 className="t-h1 mt-5 text-ocean">Terms &amp; conditions</h1>
-        </div>
-      </section>
-      <section className="section-y pt-12">
+      <PageHero title="Terms & conditions" intro="Booking, payment, cancellation and participation terms." image={images.diningSet} />
+      <section className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <nav aria-label="Sections" className="lg:col-span-3">
-            <ul className="space-y-1 text-[0.9375rem] lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+            <ul className="space-y-1 border-l-2 border-lagoon pl-4 text-[0.875rem] lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
               {sections.map((s) => (
                 <li key={s}>
-                  <a href={`#${slug(s)}`} className="inline-flex min-h-9 items-center text-ink-soft hover:text-ocean">
+                  <a href={`#${slug(s)}`} className="inline-flex min-h-9 items-center text-body hover:text-deep">
                     {sentenceCase(s.replace(/^[0-9. ]+/, ""))}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#cancellation" className="inline-flex min-h-9 items-center text-ink-soft hover:text-ocean">
+                <a href="#cancellation" className="inline-flex min-h-9 items-center text-body hover:text-deep">
                   Cancellation refunds
                 </a>
               </li>
             </ul>
           </nav>
-          <div className="max-w-[44rem] text-[1rem] leading-relaxed text-ink-soft lg:col-span-8 lg:col-start-5">
+          <div className="t-small max-w-[44rem] lg:col-span-8 lg:col-start-5">
             {blocks.map((b, i) => {
               if (b.type === "table")
                 return (
@@ -86,19 +82,19 @@ export default function TermsPage() {
                 );
               if (isSection(b))
                 return (
-                  <h2 key={i} id={slug(b.text)} className="t-h4 mb-3 mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-ocean first:mt-0">
+                  <h2 key={i} id={slug(b.text)} className="t-title mb-3 mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-[1.0625rem] text-deep first:mt-0">
                     {sentenceCase(b.text)}
                   </h2>
                 );
               if (b.text.startsWith("Cancellation in days before arrival"))
                 return (
-                  <p key={i} id="cancellation" className="mt-5 scroll-mt-[calc(var(--header-h)+1.5rem)] font-semibold text-ink">
+                  <p key={i} id="cancellation" className="mt-5 scroll-mt-[calc(var(--header-h)+1.5rem)] font-semibold text-heading">
                     {b.text}
                   </p>
                 );
               if (b.type === "li")
                 return (
-                  <p key={i} className="relative mt-2 pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-jungle">
+                  <p key={i} className="relative mt-2 pl-5 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-teal">
                     {b.text}
                   </p>
                 );

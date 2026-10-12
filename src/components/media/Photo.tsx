@@ -18,7 +18,7 @@ type Props = {
   /** Above-the-fold hero image: load eagerly with high priority. */
   priority?: boolean;
   /** Scroll effects handled by the global motion controller. */
-  effect?: "clip" | "parallax" | "none";
+  effect?: "parallax" | "none";
   zoom?: boolean;
   position?: string;
 };
@@ -41,9 +41,8 @@ export function Photo({
   const vars = { "--ar": r.base, "--ar-md": r.md ?? r.base, "--ar-lg": r.lg ?? r.md ?? r.base } as CSSProperties;
   const frame = (
     <div
-      className={`photo-frame relative overflow-hidden bg-sand-soft ${zoom ? "img-zoom" : ""} ${frameClassName}`}
+      className={`photo-frame relative overflow-hidden bg-mist ${frameClassName}`}
       style={vars}
-      data-clip={effect === "clip" ? "" : undefined}
     >
       <div className="absolute inset-0" data-parallax={effect === "parallax" ? "" : undefined}>
         <Image
@@ -54,7 +53,7 @@ export function Photo({
           preload={priority}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
-          className={`object-cover ${effect === "parallax" ? "scale-[1.12]" : ""} ${imgClassName}`}
+          className={`object-cover ${effect === "parallax" ? "scale-[1.16]" : ""} ${zoom ? "transition-transform duration-[1200ms] ease-[var(--ease-out-soft)] group-hover:scale-105" : ""} ${imgClassName}`}
           style={{ objectPosition: position ?? image.position ?? "50% 50%" }}
         />
       </div>
@@ -64,7 +63,7 @@ export function Photo({
   return (
     <figure className={className}>
       {frame}
-      <figcaption className="t-caption mt-3">{caption}</figcaption>
+      <figcaption className="mt-3 text-sm italic text-muted">{caption}</figcaption>
     </figure>
   );
 }
