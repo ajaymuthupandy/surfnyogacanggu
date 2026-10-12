@@ -160,9 +160,9 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
         </div>
         <div>
           <label htmlFor="cf-package" className={label}>
-            Package you’re interested in
+            Package you’re interested in <span className="font-normal text-ink-soft">(optional)</span>
           </label>
-          <select id="cf-package" name="package" value={values.package} onChange={set("package")} onBlur={blur("package")} aria-invalid={!!errors.package} className={`${input} ${border("package")} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 fill=%22none%22><path d=%22M1 1.5l5 5 5-5%22 stroke=%22%23173b46%22 stroke-width=%221.5%22/></svg>')] bg-[right_1rem_center] bg-no-repeat pr-10`}>
+          <select id="cf-package" name="package" value={values.package} onChange={set("package")} onBlur={blur("package")} aria-invalid={!!errors.package} className={`${input} ${border("package")} select-chevron`}>
             <option value="">Select a package</option>
             {packageOptions.map((p) => (
               <option key={p} value={p}>
@@ -198,7 +198,7 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
           type="submit"
           disabled={sending}
           aria-disabled={sending}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-md)] bg-ocean px-7 font-semibold text-ivory transition-colors hover:bg-ocean-deep disabled:opacity-70"
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-ocean px-7 font-semibold text-ivory transition-colors hover:bg-ocean-deep disabled:opacity-70"
         >
           {sending && <Loader2 aria-hidden className="size-4 animate-spin" />}
           {sending ? "Sending…" : "Send message"}

@@ -42,7 +42,7 @@ export function Accordion({
                 onClick={() => setOpen(isOpen ? null : i)}
                 className="group flex w-full items-start justify-between gap-6 py-5 text-left md:py-6"
               >
-                <span className="text-[1.0625rem] font-semibold leading-snug md:text-lg">{item.q}</span>
+                <span className="text-[1.0625rem] font-semibold leading-snug [text-wrap:pretty] md:text-lg">{item.q}</span>
                 <span
                   aria-hidden
                   className={`mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color] duration-500 ease-[var(--ease-out-soft)] ${

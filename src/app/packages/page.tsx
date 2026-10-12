@@ -91,7 +91,24 @@ export default async function PackagesPage() {
               Surf lessons scale with your stay: 2 lessons for 3 nights, 3 for 5, 5 for 7, 7 for 10 and 9 for 13.
             </p>
           </div>
-          <div className="lg:col-span-8">
+          {/* Phones: one block per inclusion, so labels never wrap into three lines beside four columns. */}
+          <ul className="divide-y divide-line border-y border-line md:hidden">
+            {matrix.map((row) => (
+              <li key={row.label} className="py-4">
+                <p className="font-medium">{row.label}</p>
+                <ul className="mt-2 flex gap-5 text-[0.875rem]">
+                  {(["balance", "surf", "yogi"] as const).map((k) => (
+                    <li key={k} className={`flex items-center gap-1.5 ${row[k] ? "text-ink" : "text-ink-soft/70 line-through"}`}>
+                      {row[k] ? <Check aria-hidden className="size-4 text-jungle" strokeWidth={2} /> : <Minus aria-hidden className="size-4" strokeWidth={1.5} />}
+                      <span className="capitalize">{k}</span>
+                      <span className="sr-only">{row[k] ? "included" : "not included"}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <div className="max-md:hidden lg:col-span-8">
             <table className="w-full border-collapse text-left text-[0.9375rem]">
               <caption className="sr-only">Inclusions by package</caption>
               <thead>
@@ -131,15 +148,21 @@ export default async function PackagesPage() {
 
       {/* Rooms reminder */}
       <section className="section-y" aria-labelledby="rooms-note">
-        <div className="container-x grid gap-12 md:grid-cols-12 md:items-center">
-          <div className="grid grid-cols-3 gap-3 md:col-span-7 md:gap-5">
-            <Photo image={images.roomDouble} ratio="3/4" sizes="(min-width: 768px) 19vw, 33vw" effect="clip" position="45% 55%" />
-            <Photo image={images.roomTwin} ratio="3/4" sizes="(min-width: 768px) 19vw, 33vw" effect="clip" className="mt-8" />
-            <Photo image={images.towel} ratio="3/4" sizes="(min-width: 768px) 19vw, 33vw" effect="clip" />
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
+          <ul className="swipe-row lg:col-span-7 lg:!gap-5">
+            {[
+              { img: images.roomDouble, name: "Private Double" },
+              { img: images.roomTwin, name: "Shared Twin" },
+              { img: images.roomQuad, name: "Quadruple" },
+            ].map((r) => (
+              <li key={r.name}>
+                <Photo image={r.img} ratio="3/4" sizes="(min-width: 640px) 20vw, 72vw" effect="clip" caption={r.name} />
+              </li>
+            ))}
+          </ul>
+          <div className="lg:col-span-4 lg:col-start-9">
             <Eyebrow>Your room</Eyebrow>
-            <h2 id="rooms-note" className="t-h3 mt-4 text-ocean">
+            <h2 id="rooms-note" className="t-h2 mt-5 text-ocean">
               Private Double, Shared Twin or Quadruple.
             </h2>
             <p className="mt-4 text-ink-soft">
@@ -176,7 +199,7 @@ export default async function PackagesPage() {
                     <span className="font-semibold">{e.name}</span>
                     {e.note && <span className="mt-1 block text-[0.9375rem] text-ink-soft">{e.note}</span>}
                   </dt>
-                  <dd className="font-serif text-xl tabular-nums text-ocean sm:text-right">{e.price}</dd>
+                  <dd className="font-semibold tabular-nums text-ocean sm:text-right">{e.price}</dd>
                 </div>
               ))}
             </dl>
@@ -185,7 +208,7 @@ export default async function PackagesPage() {
       </section>
 
       <ClosingCta
-        image={images.diningShared}
+        image={images.diningTerrace}
         title="Questions before you book?"
         body="Message us on WhatsApp or by email with your dates and the package you’re considering. We normally reply within 24 hours."
         actions={

@@ -67,18 +67,18 @@ export function ClosingCta({
   actions?: ReactNode;
 }) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-ocean text-ivory">
-      <div className="absolute inset-0 -z-10 opacity-60" aria-hidden>
-        <Photo image={image} ratio="auto" sizes="100vw" className="h-full [&>div]:h-full" effect="parallax" />
+    <section className="on-dark relative isolate overflow-hidden bg-ocean-deep text-ivory">
+      {/* Phones: the photo is a clear strip above the text. From md: it fills the right side, with the
+          text side kept solid so the copy never sits on a busy image. */}
+      <div className="relative aspect-[16/9] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:aspect-auto md:w-[62%]" aria-hidden>
+        <Photo image={image} ratio="auto" sizes="(min-width: 768px) 62vw, 100vw" className="h-full [&>div]:h-full" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep via-transparent to-transparent md:bg-gradient-to-r md:from-ocean-deep md:via-ocean-deep/40 md:to-transparent" />
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-deep via-ocean-deep/80 to-ocean-deep/25" />
-      <div className="container-x grid gap-10 py-24 md:grid-cols-12 md:py-32">
-        <div className="md:col-span-7" data-reveal>
+      <div className="container-x grid gap-10 pb-20 pt-8 md:grid-cols-12 md:py-28">
+        <div className="md:col-span-6 lg:col-span-5" data-reveal>
           <Eyebrow tone="lagoon">Book your stay</Eyebrow>
           <h2 className="t-h2 mt-5">{title}</h2>
-        </div>
-        <div className="flex flex-col justify-end md:col-span-4 md:col-start-9" data-reveal>
-          <p className="text-ivory/80">{body}</p>
+          <p className="mt-6 max-w-md text-ivory/85">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {actions ?? (
               <>

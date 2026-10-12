@@ -28,7 +28,7 @@ const approach = [
 
 const included = [
   "Surf coaching with an ISA-certified coach",
-  "Transfers to and from the camp by car or scooter",
+  "Transfers to and from the beach by car or scooter",
   "All surf equipment and a rash vest",
   "Surfboard insurance",
   "Video analysis and surf theory",
@@ -46,7 +46,7 @@ export default function SurfPage() {
           </>
         }
         intro="Tailor-made programmes for surf learners and guiding sessions for more advanced surfers. Only private sessions, so you progress fast."
-        image={images.surfWhitewater}
+        image={images.surfPopup}
       >
         <ButtonLink href="/packages#surf">Surf packages</ButtonLink>
         <ButtonLink href="#levels" variant="secondary" arrow={false}>
@@ -75,7 +75,7 @@ export default function SurfPage() {
       {/* Surf check: full-bleed editorial strip */}
       <section className="on-dark bg-ocean-deep text-ivory" aria-labelledby="surf-check">
         <div className="grid lg:grid-cols-2">
-          <Photo image={images.surfWalk} ratio="4/5" sizes="(min-width: 1024px) 50vw, 100vw" effect="parallax" className="lg:[&>div]:h-full lg:[&>div]:!aspect-auto" />
+          <Photo image={images.surfFirstWave} ratio="4/5" sizes="(min-width: 1024px) 50vw, 100vw" effect="parallax" position="50% 35%" className="lg:[&>div]:h-full lg:[&>div]:!aspect-auto" />
           <div className="container-x flex flex-col justify-center py-20 lg:max-w-[44rem] lg:px-16 xl:px-20">
             <Eyebrow tone="lagoon">Location &amp; surf check</Eyebrow>
             <h2 id="surf-check" className="t-h2 mt-5" data-reveal>
@@ -124,13 +124,13 @@ export default function SurfPage() {
                 body: "Before you head in, you learn the safety techniques: protecting yourself, your board and others in the water.",
               },
               {
-                img: images.surfFirstWave,
+                img: images.surfWhitewater,
                 step: "Into the water",
                 body: "Then the fun starts. The day ends with a summary of the skills you’ll cover this week. Within five days, most guests aim to catch waves on their own.",
               },
             ].map((s, i) => (
-              <li key={s.step} className={i === 1 ? "md:mt-20" : i === 2 ? "md:mt-40" : ""}>
-                <Photo image={s.img} ratio="3/4" sizes="(min-width: 768px) 31vw, 100vw" effect="clip" />
+              <li key={s.step}>
+                <Photo image={s.img} ratio="3/4" sizes="(min-width: 768px) 31vw, 100vw" effect="clip" position={s.img === images.surfWhitewater ? "40% 55%" : undefined} />
                 <p className="mt-5 font-serif text-sm italic text-jungle">Step {i + 1}</p>
                 <h3 className="t-h4 mt-1">{s.step}</h3>
                 <p className="mt-2 text-[0.9375rem] text-ink-soft">{s.body}</p>
@@ -158,7 +158,7 @@ export default function SurfPage() {
           </div>
           <div className="grid grid-cols-5 gap-4 md:col-span-6 md:col-start-7">
             <Photo image={images.balanceBoard} ratio="4/5" sizes="(min-width: 768px) 28vw, 60vw" className="col-span-3" effect="clip" position="40% 40%" />
-            <Photo image={images.surfRack} ratio="2/3" sizes="(min-width: 768px) 18vw, 40vw" className="col-span-2 mt-16" effect="clip" />
+            <Photo image={images.surfRack} ratio="auto" sizes="(min-width: 768px) 18vw, 40vw" className="col-span-2 [&>div]:h-full" effect="clip" />
           </div>
         </div>
       </section>
@@ -173,7 +173,7 @@ export default function SurfPage() {
                 Five levels, from first paddle to cutbacks.
               </h2>
             </div>
-            <p className="text-ivory/75 md:col-span-5 md:col-start-8 md:self-end">
+            <p className="text-ivory/80 md:col-span-5 md:col-start-8 md:self-end md:pb-2">
               Not sure where you fit? No problem. Your coach assesses your level when you arrive.
             </p>
           </div>
@@ -209,20 +209,14 @@ export default function SurfPage() {
             </div>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <h2 className="t-h3 text-ocean">Surf questions</h2>
-            <div className="mt-6">
+            <Eyebrow>Good to know</Eyebrow>
+            <h2 className="t-h2 mt-5 text-ocean">Surf questions.</h2>
+            <div className="mt-8">
               <Accordion items={surfFaqs} />
             </div>
           </div>
         </div>
       </section>
-
-      <figure className="container-x pb-[var(--section-y)] text-center" data-reveal>
-        <blockquote className="t-h3 mx-auto max-w-3xl italic text-ocean [font-variation-settings:'opsz'_72]">
-          “Surfing soothes me. It’s always been a kind of Zen experience for me. The ocean is so magnificent, peaceful, and awesome. The rest of the world disappears for me when I’m on a wave.”
-        </blockquote>
-        <figcaption className="t-meta mt-4">Paul Walker</figcaption>
-      </figure>
 
       <ClosingCta image={images.surfShaka} title="Ready to paddle out?" />
       <MotionController />

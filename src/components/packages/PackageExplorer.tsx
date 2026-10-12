@@ -11,7 +11,7 @@ export function PackageExplorer() {
 
   return (
     <div>
-      <fieldset className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <fieldset className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <legend className="t-eyebrow mb-3 text-jungle sm:sr-only">Length of stay</legend>
         <div className="grid grid-cols-5 rounded-[var(--radius-md)] border border-ocean/20 bg-paper p-1 sm:inline-grid">
           {durations.map((n) => (
@@ -26,12 +26,12 @@ export function PackageExplorer() {
               />
               <span className="flex min-h-11 flex-col items-center justify-center rounded-[3px] px-3 text-center transition-colors duration-300 peer-checked:bg-ocean peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ocean sm:min-w-24 sm:px-5">
                 <span className="text-[0.9375rem] font-semibold leading-tight">{n}</span>
-                <span className="text-[0.6875rem] leading-tight opacity-75">nights</span>
+                <span className="text-[0.8125rem] leading-tight opacity-80">nights</span>
               </span>
             </label>
           ))}
         </div>
-        <p className="t-meta" aria-live="polite">
+        <p className="text-[0.9375rem] font-semibold text-ocean" aria-live="polite">
           {nights} nights / {nights + 1} days
         </p>
       </fieldset>
@@ -46,7 +46,10 @@ export function PackageExplorer() {
               i === 0 ? "on-dark border-ocean bg-ocean text-ivory" : "border-line bg-paper"
             }`}
           >
-            <p className={`font-serif text-sm italic ${i === 0 ? "text-lagoon" : "text-jungle"}`}>{p.tagline}</p>
+            <div className="flex items-start justify-between gap-3">
+              <p className={`font-serif text-sm italic ${i === 0 ? "text-lagoon" : "text-jungle"}`}>{p.tagline}</p>
+              {i === 0 && <span className="shrink-0 rounded-full bg-lagoon px-2.5 py-0.5 text-[0.8125rem] font-semibold text-ocean-deep">Surf + yoga</span>}
+            </div>
             <h3 id={`pkg-${p.key}`} className="mt-1 font-serif text-[2.5rem] leading-none [font-variation-settings:'opsz'_96]">
               {p.name}
             </h3>
@@ -63,14 +66,14 @@ export function PackageExplorer() {
                     </dt>
                     <dd className="text-right">
                       <span className="block font-semibold tabular-nums">{idr(price.idr)}</span>
-                      <span className={`block text-xs tabular-nums ${i === 0 ? "text-ivory/60" : "text-ink-soft"}`}>{eur(price.eur)}</span>
+                      <span className={`block text-[0.8125rem] tabular-nums ${i === 0 ? "text-ivory/70" : "text-ink-soft"}`}>{eur(price.eur)}</span>
                     </dd>
                   </div>
                 );
               })}
             </dl>
 
-            <h4 className={`t-eyebrow mt-7 ${i === 0 ? "text-ivory/60" : "text-ink-soft"}`}>Included</h4>
+            <h4 className={`t-eyebrow mt-7 ${i === 0 ? "text-ivory/75" : "text-ink-soft"}`}>Included</h4>
             <ul className="mt-3 space-y-2 text-[0.9375rem]">
               {inclusions(p, nights).map((inc) => (
                 <li key={inc} className="flex gap-3">

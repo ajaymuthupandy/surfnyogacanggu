@@ -2,13 +2,14 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Photo } from "@/components/media/Photo";
 import { images } from "@/content/images";
+import { Eyebrow } from "@/components/ui/Blocks";
 
 export default function NotFound() {
   return (
     <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
       <div className="container-x grid gap-12 pb-[var(--section-y)] md:grid-cols-12 md:items-center">
         <div className="md:col-span-6">
-          <p className="t-eyebrow text-jungle">Error 404</p>
+          <Eyebrow>Error 404</Eyebrow>
           <h1 className="t-h1 mt-5 text-ocean">
             This wave <span className="italic text-jungle">closed out.</span>
           </h1>

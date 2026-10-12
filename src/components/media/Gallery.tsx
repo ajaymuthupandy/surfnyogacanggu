@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Img } from "@/content/images";
 
-/** Editorial gallery: varied spans on desktop, two columns on mobile; opens a modal lightbox. */
+/** Gallery grid: three columns on desktop, two on mobile; opens a modal lightbox. */
 export function Gallery({ items }: { items: Img[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
@@ -41,23 +41,14 @@ export function Gallery({ items }: { items: Img[] }) {
     };
   }, [step]);
 
-  // Layout rhythm: a repeating 6-item pattern of spans keeps the grid from feeling mechanical.
-  const pattern = [
-    "md:col-span-7 md:row-span-2",
-    "md:col-span-5",
-    "md:col-span-5",
-    "md:col-span-4",
-    "md:col-span-4 md:row-span-2",
-    "md:col-span-4",
-  ];
-
   const current = index === null ? null : items[index];
 
+  // One ratio for every tile: mixed spans and row heights left empty cells beside tall tiles.
   return (
     <>
-      <ul className="grid auto-rows-[44vw] grid-cols-2 gap-3 md:auto-rows-[18rem] md:grid-cols-12 md:gap-5">
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
         {items.map((img, i) => (
-          <li key={img.src} className={`${pattern[i % pattern.length]} ${i % 5 === 0 ? "col-span-2" : ""}`}>
+          <li key={img.src} className="aspect-[4/3]">
             <button
               ref={(el) => {
                 triggers.current[i] = el;
@@ -71,7 +62,7 @@ export function Gallery({ items }: { items: Img[] }) {
                 src={img.src}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 40vw, 50vw"
+                sizes="(min-width: 768px) 31vw, 50vw"
                 className="object-cover"
                 style={{ objectPosition: img.position }}
               />

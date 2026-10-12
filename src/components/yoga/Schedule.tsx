@@ -8,7 +8,7 @@ function SlotLabel({ slot }: { slot: Slot }) {
       {slot.kind && (
         <span
           aria-hidden
-          className={`mt-[0.45em] size-1.5 shrink-0 rounded-full ${slot.kind === "extra" ? "bg-clay" : "bg-jungle"}`}
+          className={`mt-[0.4em] size-2 shrink-0 rounded-full ${slot.kind === "extra" ? "border-[1.5px] border-clay" : "bg-jungle"}`}
         />
       )}
       <span>
@@ -28,7 +28,7 @@ export function Schedule() {
           <span aria-hidden className="size-2 rounded-full bg-jungle" /> Workshop
         </span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="size-2 rounded-full bg-clay" /> Extra workshop
+          <span aria-hidden className="size-2 rounded-full border-[1.5px] border-clay" /> Extra workshop
         </span>
         <span>Other sessions are yoga and meditation classes.</span>
       </p>

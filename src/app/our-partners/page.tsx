@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { MotionController } from "@/components/motion/MotionController";
-import { Photo } from "@/components/media/Photo";
 import { TextLink } from "@/components/ui/Button";
 import { ClosingCta, Eyebrow } from "@/components/ui/Blocks";
 import { images } from "@/content/images";
@@ -54,7 +53,7 @@ export default function PartnersPage() {
 
       <section className="section-y pt-16">
         <div className="container-x grid gap-14 lg:grid-cols-12">
-          <ol className="border-t border-line lg:col-span-7">
+          <ol className="border-t border-line lg:col-span-8">
             {partners.map((p, i) => (
               <li key={p.name} className="grid gap-4 border-b border-line py-10 md:grid-cols-[3rem_1fr]" data-reveal>
                 <span className="font-serif text-sm italic text-jungle">{String(i + 1).padStart(2, "0")}</span>
@@ -71,15 +70,17 @@ export default function PartnersPage() {
               </li>
             ))}
           </ol>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <Photo image={images.headstand} ratio="3/4" sizes="(min-width: 1024px) 30vw, 100vw" effect="clip" />
-            <p className="t-caption mt-6">“The best souvenir you’ll take home is a better version of yourself.”</p>
-            <p className="t-meta mt-6">More partners coming soon.</p>
-          </div>
+          <aside className="lg:col-span-3 lg:col-start-10">
+            <div className="border-l-2 border-jungle bg-paper p-6 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+              <p className="quote-balance font-serif text-xl italic leading-snug text-ocean">
+                “The best souvenir you’ll take home is a better version of yourself.”
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <ClosingCta image={images.loungeStatues} />
+      <ClosingCta image={images.restorative} />
       <MotionController />
     </>
   );

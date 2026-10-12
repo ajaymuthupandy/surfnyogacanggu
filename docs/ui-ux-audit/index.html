@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI/UX Audit — Surf &amp; Yoga Canggu</title>
+<meta name="description" content="UI/UX audit of the redesigned surfnyogacanggu.com Next.js site: alignment, spacing, image suitability and layout density, page by page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f2e8; --paper:#fffdf8; --ink:#23261f; --ink-soft:#575c52; --line:#ddd8cb;
+  --ocean:#173b46; --accent:#47704c;
+  --crit:#a3261c; --crit-bg:#fbe9e6;
+  --high:#b4531d; --high-bg:#fcefe3;
+  --med:#8a6d0b; --med-bg:#f8f1d8;
+  --low:#3d6470; --low-bg:#e5eff0;
+  --note:#5b5f57; --note-bg:#ecebe6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121a1d; --paper:#182226; --ink:#ebe7dd; --ink-soft:#a9b0a8; --line:#2c393e;
+    --ocean:#9fd3d4; --accent:#8fbf94;
+    --crit:#ff8b7f; --crit-bg:#3a1f1c; --high:#f4a46e; --high-bg:#3a2a1c;
+    --med:#e6c75a; --med-bg:#33301c; --low:#8cc3cf; --low-bg:#1c2f34; --note:#b9bcb4; --note-bg:#252b2c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121a1d; --paper:#182226; --ink:#ebe7dd; --ink-soft:#a9b0a8; --line:#2c393e;
+  --ocean:#9fd3d4; --accent:#8fbf94;
+  --crit:#ff8b7f; --crit-bg:#3a1f1c; --high:#f4a46e; --high-bg:#3a2a1c;
+  --med:#e6c75a; --med-bg:#33301c; --low:#8cc3cf; --low-bg:#1c2f34; --note:#b9bcb4; --note-bg:#252b2c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:72rem;margin:0 auto;padding:0 16px}
+@media(min-width:768px){.wrap{padding:0 32px}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.2rem,1.4rem+3vw,3.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,1.2rem+1.4vw,2.3rem);letter-spacing:-.015em;margin-top:4rem}
+h3{font-size:1.25rem;font-weight:500}
+p{text-wrap:pretty}
+a{color:var(--ocean)}
+code{font:0.85em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--note-bg);padding:.1em .35em;border-radius:3px;word-break:break-word}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+header.top{padding:3.5rem 0 2rem;border-bottom:1px solid var(--line)}
+.lead{font-size:1.15rem;color:var(--ink-soft);max-width:44rem}
+.meta{color:var(--ink-soft);font-size:.875rem}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:.25rem 1.1rem;overflow-x:auto;padding-top:.7rem;padding-bottom:.7rem;font-size:.875rem;white-space:nowrap}
+nav.toc a{text-decoration:none;color:var(--ink-soft)}
+nav.toc a:hover{color:var(--ink)}
+.score{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:2rem 0}
+@media(min-width:768px){.score{grid-template-columns:repeat(5,1fr)}}
+.score div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.score b{display:block;font:500 2rem/1 Fraunces,serif}
+.score span{font-size:.8rem;color:var(--ink-soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:1.5rem 0 0}
+.filters button{font:500 .85rem Inter,sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:.5rem .9rem;border-radius:999px;cursor:pointer;min-height:36px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.callout{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ocean);border-radius:6px;padding:1rem 1.2rem;margin:1.5rem 0}
+.callout p{margin:.3rem 0}
+.issue{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:1.1rem 0;overflow:hidden}
+.issue-h{display:flex;gap:.75rem;align-items:flex-start;padding:1rem 1.2rem .4rem}
+.issue-h h3{flex:1}
+.id{font:600 .75rem ui-monospace,monospace;color:var(--ink-soft);padding-top:.3rem;min-width:2.6rem}
+.sev{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem;border-radius:4px;white-space:nowrap}
+.sev.critical{color:var(--crit);background:var(--crit-bg)}
+.sev.high{color:var(--high);background:var(--high-bg)}
+.sev.medium{color:var(--med);background:var(--med-bg)}
+.sev.low{color:var(--low);background:var(--low-bg)}
+.sev.note{color:var(--note);background:var(--note-bg)}
+.issue-b{padding:0 1.2rem 1.1rem 4.45rem}
+@media(max-width:640px){.issue-b{padding-left:1.2rem}}
+.issue-b p{margin:.45rem 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:.4rem 0}
+.tag{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem;color:var(--ink-soft)}
+.fix{border-top:1px dashed var(--line);margin-top:.7rem;padding-top:.6rem}
+.fix strong{color:var(--accent)}
+figure{margin:.8rem 0 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--note-bg)}
+figure.narrow img{max-width:390px;width:100%}
+figure.pair{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){figure.pair{grid-template-columns:1fr 1fr}}
+figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:.35rem;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0;background:var(--paper)}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.tablewrap table{margin:0}
+ol.plan li{margin:.45rem 0}
+footer{margin:5rem 0 3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.85rem}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">UI/UX audit · 12 October 2026</p>
+    <h1>Surf &amp; Yoga Canggu: what to fix before launch</h1>
+    <p class="lead">A senior UI/UX review of the redesigned Next.js site (commit <code>e04549d</code>). It covers all 12 routes plus the 404 page at desktop (1440×900) and mobile (390×844). The focus is alignment, spacing, image suitability and visual density, with accessibility and interaction issues found along the way.</p>
+    <p class="meta">Method: pages driven in Chrome with Vercel Labs <code>agent-browser</code> 0.38.2, using human-paced scroll walkthroughs, full-page captures, and DOM measurement scripts for overflow, image scaling, tap targets, type sizes and image reuse. Every finding below was checked against a screenshot and, where possible, the source line. Raw captures are in <code>dogfood-output/screenshots/</code>.</p>
+
+    <div class="score" aria-label="Findings by severity">
+      <div><b id="n-all">0</b><span>Findings</span></div>
+      <div><b id="n-high" style="color:var(--high)">0</b><span>High</span></div>
+      <div><b id="n-medium" style="color:var(--med)">0</b><span>Medium</span></div>
+      <div><b id="n-low" style="color:var(--low)">0</b><span>Low</span></div>
+      <div><b>0</b><span>Critical (nothing blocks booking)</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">Summary</a><a href="#systemic">Site-wide</a><a href="#home">Home</a><a href="#surf">Surf</a><a href="#yoga">Yoga</a><a href="#packages">Packages</a><a href="#retreat">Retreat</a><a href="#location">Location</a><a href="#team">Team</a><a href="#contact">Contact</a><a href="#other">Other pages</a><a href="#mobile">Mobile</a><a href="#images">Image review</a><a href="#plan">Fix order</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="summary">
+  <h2>Summary</h2>
+  <p>The redesign has a strong foundation: a calm palette, a good type pairing (Fraunces with a clean sans), honest photography, solid semantics and no broken links or images. What holds it back is <strong>composition, not style</strong>. The same few devices are repeated on every page: staggered image pairs, one-sided two-column sections and 144px section padding. Together they leave the layout ragged and full of dead space. Separately, the photo library is stretched thin: 24 photos appear on more than one page, and several are matched to copy they don't illustrate.</p>
+  <p>The highest-value fixes, in order:</p>
+  <ol>
+    <li>Show the Quadruple room's own photos. The room is currently illustrated by a towel close-up, and the real photos are already in the repo but unused (H1).</li>
+    <li>Retire duplicate photos and swap the unsuited ones (H2, H6, M16).</li>
+    <li>Fix the home hero composition (H3).</li>
+    <li>Normalise the layout system: one grid start line, aligned card baselines, less dead whitespace and tighter section rhythm (M1–M4).</li>
+    <li>Fix the small bugs: the wrapped Send button, the missing select chevron, the clipped mobile level tabs, the gallery holes and the Terms table of contents (H4, H5, H7, M13, M14).</li>
+  </ol>
+
+  <div class="callout">
+    <p><strong>Environment note: not a site defect, but you will hit it.</strong> The <code>next dev</code> server already running on port 3477 serves a stale CSS bundle that stops after the <code>.level-in</code> rule. Every rule after the “Mobile menu” comment in <code>src/app/globals.css</code> is missing, so on phones the full-screen menu is <em>open on every page load</em> and covers the hero. A fresh <code>next build</code> includes those rules and works correctly. Restart the dev server (and clear <code>.next/dev</code>) before anyone reviews on mobile. All mobile findings below come from the production build.</p>
+    <figure class="narrow"><img src="img/mobile-menu-dev.jpg" alt="Mobile home page on the stale dev server with the navigation menu covering the screen on load" loading="lazy" width="390" height="844"><figcaption>Stale dev server at 390px: the menu panel is visible on load.</figcaption></figure>
+  </div>
+  <div class="callout">
+    <p><strong>Checked and ruled out.</strong> The early scan flagged 7–16 “broken images” per page and blank sections in full-page captures. Both come from lazy loading and scroll-triggered reveals. When the page is scrolled at human pace every reveal fires, and with eager loading all images return 200. There are no broken images, no console errors, and no horizontal page overflow at 390px or 1440px.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter findings by severity">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="high" aria-pressed="false">High</button>
+    <button type="button" data-f="medium" aria-pressed="false">Medium</button>
+    <button type="button" data-f="low" aria-pressed="false">Low</button>
+  </div>
+</section>
+
+<!-- ============================ SITE-WIDE ============================ -->
+<section id="systemic">
+  <h2>Site-wide patterns</h2>
+  <p class="meta">These patterns repeat across pages. Fix each once in the shared layout and it clears many page-level symptoms.</p>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H2</span><h3>The same photos are reused across pages, so the site feels smaller than it is</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">Content</span><span class="tag">All pages</span></div>
+      <p>24 photos appear on two or more pages, and 7 appear three or four times. A visitor who browses Home, then Surf, then Retreat sees the same pictures over and over:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Photo</th><th>Uses</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td><code>room-towel-frangipani</code></td><td>4</td><td>Home intro, Home rooms (as “Quadruple”), Packages rooms, Retreat Quadruple</td></tr>
+          <tr><td><code>surf-walk-to-the-water</code></td><td>3</td><td>Home hero, Surf “Location &amp; surf check”, Location CTA background</td></tr>
+          <tr><td><code>beach-sunset-canggu</code></td><td>3</td><td>Home location, Location hero, Green season CTA</td></tr>
+          <tr><td><code>pool-aerial-board</code></td><td>3</td><td>Home hero inset, Retreat gallery (twice in the DOM)</td></tr>
+          <tr><td><code>food-dinner-cheers</code></td><td>3</td><td>Home team strip, Retreat gallery, Team CTA</td></tr>
+          <tr><td><code>room-private-double</code> / <code>room-shared-twin</code></td><td>3 each</td><td>Home, Packages, Retreat</td></tr>
+          <tr><td><code>pool-buddha-yoga</code></td><td>2</td><td>Home retreat band and Retreat hero (both full-width, so the repeat is obvious)</td></tr>
+          <tr><td><code>surf-balance-board-training</code>, <code>yoga-crow-pose-shala</code>, <code>workshop-mala-making</code>, <code>surf-coaching-whitewater</code>, <code>surf-shaka-on-the-shore</code></td><td>2 each</td><td>Home teaser and the matching inner page</td></tr>
+        </tbody>
+      </table></div>
+      <div class="fix"><strong>Fix:</strong> Give each photo one “home” page. Home teasers can stay (that's the job of a teaser), but no photo should be a hero or full-bleed band on two pages. Eight photos are defined in <code>src/content/images.ts</code> but never placed on a page, and can be rotated in: <code>roomQuad</code>, <code>roomQuadAlt</code>, <code>roomDoubleAlt</code>, <code>roomTwinAlt</code>, <code>shalaTriangle</code>, <code>bowPose</code>, <code>workshopCircle</code> and <code>diningTerrace</code>. Add a short shoot list for the photographer: Quadruple room, the shala interior, the rice fields at the gate, the three beaches.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M1</span><h3>Staggered image and card offsets leave ragged, misaligned rows</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Alignment</span><span class="tag">Home · Surf · Yoga · Packages · Retreat · Location</span></div>
+      <p>Almost every multi-image group pushes one item down by 64–160px. Used once it reads as editorial; used on every page it reads as misalignment. Captions and headings no longer share a baseline. On Home “Three ways to stay”, the Shared Twin label sits 64px below Private Double and Quadruple. Surf “Your first lesson” steps descend like a staircase, so Step 3's text starts ~160px lower than Step 1's. Yoga workshops, Packages “Your room”, Retreat “Still a secret spot” and Location collages all repeat the move.</p>
+      <figure class="pair"><img src="img/home-rooms.jpg" alt="Home rooms row with the middle card offset lower than the other two" loading="lazy"><img src="img/surf-steps.jpg" alt="Surf first lesson steps stepping down like a staircase" loading="lazy"></figure>
+      <figcaption>Left: room labels on three baselines. Right: the three Surf steps start at three different heights.</figcaption>
+      <div class="fix"><strong>Fix:</strong> Keep the stagger for one signature moment, such as the Home yoga gallery. Elsewhere, align cards to a shared top edge so that text blocks (step number, title, body) start on the same line. Where a stagger stays, keep the <em>text</em> aligned and offset only the image.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M2</span><h3>Two-column sections leave one column mostly empty</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Spacing</span><span class="tag">Dead space</span></div>
+      <p>Many sections pair a short column with a long one and leave the short side empty for 300–450px:</p>
+      <ul>
+        <li><strong>Home intro:</strong> a 306px towel photo on the left, body copy starting ~140px lower on the right, and a ~430px empty block in the middle.</li>
+        <li><strong>Home retreat band:</strong> the dark text card hangs below the photo and leaves an ~816×300px empty area to its right.</li>
+        <li><strong>Home packages:</strong> the left column ends after “Current offers”, with ~300px of empty dark teal below it.</li>
+        <li><strong>Yoga drop-ins:</strong> the price list sits alone on the right for ~250px before the Id Yani card starts on the left, so the two blocks don't top-align.</li>
+        <li><strong>Retreat shala:</strong> the left column ends ~400px above the pool text on the right.</li>
+        <li><strong>Contact:</strong> the form ends ~450px before the left column's photo does.</li>
+        <li><strong>Location “Getting here”</strong> and <strong>Green season hero</strong>: a heading alone on the left with nothing below it.</li>
+      </ul>
+      <figure class="pair"><img src="img/home-intro.jpg" alt="Home intro section with small towel photo and copy far to the right with a large gap" loading="lazy"><img src="img/yoga-dropin.jpg" alt="Yoga drop-in pricing alone on the right with empty space on the left" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Balance column heights: let images span the full text height (<code>self-stretch</code> with <code>object-cover</code>), or move the short column's content (a quote, a stat, a CTA) into the gap. For the Yoga drop-in section, top-align the teacher card and the price list in one row.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M3</span><h3>Section padding stacks to 288px between sections</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Spacing</span><span class="tag">globals.css</span></div>
+      <p><code>--section-y: clamp(4.5rem, 10vw, 9rem)</code> gives 144px top <em>and</em> bottom at desktop. Two adjacent sections on the same background therefore sit 288px apart, plus whatever empty column space is left above (M2). Home is 11,358px tall at 1440px and Retreat is 10,169px, and much of that height is empty. The Yoga quote block has ~150px of empty space below its attribution, and the Location beaches section ends with ~130px of nothing.</p>
+      <div class="fix"><strong>Fix:</strong> Cap section padding at ~6rem (96px) and drop the top padding when a section follows another with the same background (<code>.section-y + .section-y{padding-top:0}</code> or a background-aware utility). Expect Home to lose ~1,500px of scroll with no content removed.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M4</span><h3>Content blocks are indented off the page's left edge</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Alignment</span><span class="tag">Yoga · Team</span></div>
+      <p>Headings and eyebrows start at the 48px gutter, but some content starts at grid column 2 (~165px). On Yoga, the shala photo starts at 165px directly under a hero image that starts at 48px. On Team, every portrait and bio is indented to 163px while the hero title sits at 48px. The page reads as if it has two left margins.</p>
+      <figure class="pair"><img src="img/yoga-shala.jpg" alt="Yoga shala image indented from the left margin" loading="lazy"><img src="img/team-inset.jpg" alt="Team page portraits indented relative to the heading" loading="lazy"></figure>
+      <p class="meta">Source: <code>src/app/yoga/page.tsx:44</code> (<code>md:col-start-2</code>), <code>src/app/team/page.tsx:38-41</code>.</p>
+      <div class="fix"><strong>Fix:</strong> Start content at column 1 like everything else. Use the gutter between image and text for breathing room instead of an outer indent.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M5</span><h3>Heading hierarchy shifts from section to section</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Typography</span><span class="tag">Consistency</span></div>
+      <p>Most sections use an eyebrow plus a large <code>t-h2</code> display heading. A handful drop to the smaller, heavier <code>t-h3</code> serif with no eyebrow, so they look like a different site:</p>
+      <ul>
+        <li>Home: “Three ways to stay…”</li>
+        <li>Surf: “Surf questions”</li>
+        <li>Yoga: “Not staying with us? Join a class.”</li>
+        <li>Packages: “Private Double, Shared Twin or Quadruple.”</li>
+        <li>Retreat: “Twelve metres of cool water…”</li>
+        <li>No eyebrow: Retreat “Around the retreat”, Green season “And the rain?”, the 404 eyebrow (missing the dash rule)</li>
+      </ul>
+      <p>On inner-page heroes, the right-hand intro paragraph is top-aligned with the eyebrow on Surf, Yoga and Retreat, but vertically centred against the H1 on Packages, Team, FAQs and Partners.</p>
+      <div class="fix"><strong>Fix:</strong> Define three heading roles (page H1, section H2 with eyebrow, sub-section H3) and use them strictly. Pick one hero-intro alignment; aligning the paragraph's top to the H1's cap height reads best.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M6</span><h3>Closing CTA bands use muddy, cropped background photos</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">All pages</span></div>
+      <p>Every page ends on a dark band with a heavily tinted photo behind the text. The subjects are cropped badly or fight the copy: a surfer's back and shoulder (Home, Surf), legs walking (Location), yoga faces half-hidden behind the heading (Yoga), diners' faces (Packages), and a stone statue's face looming behind the buttons (Partners). At ~20% visibility they register as dirt, not atmosphere.</p>
+      <figure><img src="img/surf-quote.jpg" alt="Surf quote and the top of the dark CTA band with a barely visible photo" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Either use a clean solid ocean band, or use one strong landscape image (empty line-up at sunrise, the pool at dusk) with a left-to-right gradient so the text side is solid and the photo is clearly visible on the right.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L1</span><h3>Small text is used for meaningful labels</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Typography</span><span class="tag">Accessibility</span></div>
+      <p>The logo sub-line “CANGGU · BALI” is 10px. The length-of-stay selector's “nights” is 11px (<code>src/components/packages/PackageExplorer.tsx:29</code>). Every eyebrow, the EUR conversions under prices, the footer legal line and the schedule day headers are 12px uppercase with wide tracking. The euro conversions are information people decide on, not decoration.</p>
+      <div class="fix"><strong>Fix:</strong> Use a 13px minimum for uppercase labels and 14px for prices and conversions. Drop the “nights” sub-label and write “7 nights” at 15px.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L2</span><h3>Arrows, prices and copy are inconsistent</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Consistency</span></div>
+      <ul>
+        <li>Package names and the active surf level use a text glyph “→” in a lighter colour, while every button and link uses the Lucide arrow icon.</li>
+        <li>Package card prices are bold sans, but Extras prices are regular serif. Massages show EUR only (“€30”), while everything else shows IDR first with ≈EUR.</li>
+        <li>Home says “Transfers to and from the <em>beach</em>”; Surf says “to and from the <em>camp</em>”.</li>
+        <li>On the Location stats, “surf spots” is lowercase next to “Batu Bolong beach” and “Ngurah Rai airport”, and the labels sit <em>above</em> the numbers (the reverse of the Home hero stats).</li>
+      </ul>
+      <div class="fix"><strong>Fix:</strong> Use one arrow component, one price style (IDR primary, EUR secondary) everywhere, and one stat pattern (number, then label).</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L3</span><h3>Inline contact links are under the 24px tap-target minimum</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Accessibility</span><span class="tag">Footer · Contact · Location</span></div>
+      <p>The footer's WhatsApp number (115×21), email (173×21) and address (153×21) links, Contact's “booking system” link (102×20) and Location's “Message us on WhatsApp” link (204×22) are all below WCAG 2.2's 24px target size. On a phone these are the most-tapped links on the site.</p>
+      <div class="fix"><strong>Fix:</strong> Add <code>py-1</code> or <code>inline-block min-h-6</code> to the footer contact links; give the rows a 44px tap area on mobile.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ HOME ============================ -->
+<section id="home">
+  <h2>Home</h2>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H1</span><h3>The Quadruple room is shown as a towel close-up, and its real photos are unused</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">Home · Packages · Retreat</span></div>
+      <p>Everywhere a room is shown, Private Double and Shared Twin get real room photos, but Quadruple gets <code>room-towel-frangipani</code>: a blurred towel with flowers. A family or group of friends choosing the 4-bed room can't see it anywhere on the site. <code>src/content/images.ts:80-81</code> already defines <code>roomQuad</code> and <code>roomQuadAlt</code> (2000×1333) and <code>public/images/room-quadruple*.jpg</code> exist, but nothing references them.</p>
+      <figure class="pair"><img src="img/home-rooms.jpg" alt="Home rooms row where Quadruple is a towel close-up" loading="lazy"><img src="img/packages-room.jpg" alt="Packages your-room section with a towel photo as the third room" loading="lazy"></figure>
+      <p class="meta">Source: <code>src/app/page.tsx:239</code>, <code>src/app/packages/page.tsx:138</code>, <code>src/app/retreat/page.tsx:42</code>.</p>
+      <div class="fix"><strong>Fix:</strong> Use <code>images.roomQuad</code> in all three places and <code>roomQuadAlt</code> as Retreat's secondary photo. Keep the towel as a small detail shot at most.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H3</span><h3>Hero: the inset photo collides with the stats, and the stats fall below the fold</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Alignment</span><span class="tag">Composition</span><span class="tag">1440×900</span></div>
+      <p>The aerial pool photo is absolutely positioned at <code>lg:-left-14 lg:-bottom-14</code>. It crosses the column gutter into the text column, sits on top of the hairline above the stats, and covers the third stat's edge. At 1440×900 the H1 is so tall (four lines at 116px) that the CTAs sit at the bottom edge and the “7 / 10 min / 3–13” stats are cut off. On first view the hero looks unfinished.</p>
+      <figure><img src="img/home-hero.jpg" alt="Home hero at 1440 by 900 with the pool inset overlapping and stats cut off at the bottom" loading="lazy" width="1200" height="750"></figure>
+      <p class="meta">Source: <code>src/app/page.tsx:83</code>.</p>
+      <div class="fix"><strong>Fix:</strong> Reduce <code>.t-display</code> max to ~6rem so the headline sets in three lines. Keep the inset inside the photo column (<code>right-6 -bottom-10</code>) so it never crosses the gutter. Size the hero to <code>min-h-[calc(100svh-var(--header-h))]</code> so the stats are always visible.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M7</span><h3>Retreat band: the text card covers the subject and leaves an empty corner</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Composition</span></div>
+      <p>The dark “Statues, fountains and a pond” card overlaps the bottom-left of the full-bleed photo, exactly where the woman in the frame is. It also hangs ~300px below the photo, leaving the area to its right empty. The photo is the same one used as the Retreat page hero (H2).</p>
+      <figure><img src="img/home-retreat-card.jpg" alt="Home retreat card hanging below the photo with empty space to its right" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use a different garden photo, anchor the card bottom-right where the image is mostly foliage, and keep it inside the photo's bounds (or overlap by at most 48px).</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M8</span><h3>Location and team teasers: unbalanced collages and off-topic photos</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">Spacing</span></div>
+      <p><strong>Location:</strong> a dull dusk beach photo next to a smaller motion-blurred scooter shot, with ~160px of empty space under the small image. The images' top edge sits ~60px above the eyebrow on the right. <strong>People:</strong> the team section ends with three photos of a toast, a gazebo and avocado toast, which is food rather than people. The toast photo is mostly foreground blur.</p>
+      <figure class="pair"><img src="img/home-location.jpg" alt="Home location collage with dead space under the small image" loading="lazy"><img src="img/home-team-row.jpg" alt="Home people section with food photos in the bottom row" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Location: use one strong rice-field or Batu Bolong image at full column height and top-align it with the eyebrow. People: use Priyal, Atre and Id Yani portraits (which link to the Team page) instead of food.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L4</span><h3>Packages teaser: an empty left column and a quote orphan above it</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Spacing</span><span class="tag">Typography</span></div>
+      <p>The dark packages block has a tall empty area under “Current offers” (see M2). Just above it, the Bhagavad Gita quote breaks so that “self.” sits alone on the second line at desktop, followed by ~150px of empty padding.</p>
+      <figure><img src="img/home-packages.jpg" alt="Home packages section with empty left column" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Put the “Compare all packages” button in the left column under the offers. Set <code>max-width: 30ch</code> on the quote so it breaks into balanced lines.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ SURF ============================ -->
+<section id="surf">
+  <h2>Surf</h2>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M9</span><h3>Level finder: the bullet grid's dividers don't line up and the intro floats</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Alignment</span></div>
+      <p>“What we focus on” is a two-column list where each item has its own bottom border. When one item wraps (“How to protect yourself, your board and others in the water”), its border drops and the two columns' dividers stop lining up. The intro “Not sure where you fit?” sits mid-height on the right, aligned to neither the H2's top nor its baseline. The section also ends with ~150px of empty dark teal under the shorter list.</p>
+      <figure><img src="img/surf-levels.jpg" alt="Surf levels section with misaligned divider rows" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Render the focus list as a CSS grid with <code>grid-auto-rows: 1fr</code>, or drop the per-item borders and use a single column. Align the intro paragraph to the H2's baseline (<code>self-end</code>).</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M10</span><h3>Hero and video photos are weaker than what's available</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span></div>
+      <p>The full-width hero (<code>surf-coaching-whitewater</code>) has an out-of-focus water drop right in the centre and the guest's face is green with zinc. It's a fun candid, but a weak hero at 1344px, and it's already used on Home. The video-analysis section's balance-board photo is the same one used on Home.</p>
+      <div class="fix"><strong>Fix:</strong> Lead with a sharp, landscape riding shot that reads at full width. The existing candidates (<code>surf-first-wave</code>, <code>surf-beach-popup-lesson</code>) are already used elsewhere, so this is a priority for the shoot list. For video analysis, use a photo of a coach reviewing footage on a laptop or phone; it's a quick capture on site and illustrates the claim.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L5</span><h3>The closing quote is attributed to Paul Walker</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Content</span><span class="tag">Brand</span></div>
+      <p>A 4-line italic quote from the late actor sits just before the booking CTA (<code>src/app/surf/page.tsx:224</code>). It adds 400px of scroll and borrows a celebrity's voice where a guest review would build trust.</p>
+      <div class="fix"><strong>Fix:</strong> Replace it with a short guest testimonial, with first name and country, plus a review-platform rating if one exists.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ YOGA ============================ -->
+<section id="yoga">
+  <h2>Yoga</h2>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M11</span><h3>Restorative full-bleed photo is cropped to the floor</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">Crop</span></div>
+      <p>The 1440-wide band between the schedule and drop-ins shows mostly bamboo floor and mat, a stranger's arm across the top, and the subject's face at the very bottom edge. The source is a portrait 1334×2000 upscaled to 1613px wide, so it is also soft.</p>
+      <figure><img src="img/yoga-dropin.jpg" alt="Yoga full-bleed crop showing floor with the face at the bottom edge" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use a landscape-native photo (<code>yoga-shala-group-seated</code> or <code>yoga-shala-triangle-pose</code>) or set <code>position</code> to focus on the face (~50% 80%). Full-bleed bands should only use images at least 2400px wide.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L6</span><h3>The styles section is a wall of words, and the gallery repeats Home</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Density</span><span class="tag">Typography</span></div>
+      <p>Twenty-five class and workshop names are set as two long columns of 24px serif. Classes are upright and workshops are italic, with nothing to explain the difference, and the column bottoms don't match (13 vs 12 items). The workshop photos below are dark and blurry (the oracle-cards shot is mostly out of focus), and the mala photo duplicates Home. The Bhagavad Gita quote also repeats from Home.</p>
+      <figure><img src="img/yoga-styles.jpg" alt="Yoga styles lists and dark staggered workshop photos" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Show classes and workshops as compact chips or a 3-column list at body size, with a one-line description for the five most popular. Pick one sharp workshop photo per row. Use a different quote here or drop it.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L7</span><h3>The schedule legend relies on colour alone</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Accessibility</span></div>
+      <p>“Workshop” and “Extra workshop” differ only by a 6px green or clay dot. For colour-blind visitors the two look the same. The schedule also lists “Bar hopping” and “Movie night” under a yoga heading, which is fine, but the legend says “Other sessions are yoga and meditation classes”.</p>
+      <div class="fix"><strong>Fix:</strong> Add a shape or text difference (a filled vs hollow dot, or a small “extra” suffix). Rename the legend to “Social” for evening activities.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ PACKAGES ============================ -->
+<section id="packages">
+  <h2>Packages</h2>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L8</span><h3>The stay selector's label is far from the control</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Alignment</span></div>
+      <p>The segmented control sits at the left and its result, “7 nights / 8 days”, is pushed ~850px to the far right, where it reads as unrelated. The 11px “nights” sub-labels are hard to read (L1). The Surf and Yogi cards have 100–150px of empty space above their Book buttons because their included lists are shorter. That's acceptable, but a “Most chosen” tag on Balance would make the dark card's emphasis intentional.</p>
+      <figure><img src="img/packages-top.jpg" alt="Packages selector and three package cards" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Put “7 nights / 8 days” directly to the right of the control. Add a small badge to Balance explaining why it is highlighted.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ RETREAT ============================ -->
+<section id="retreat">
+  <h2>The Retreat</h2>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H5</span><h3>The “Around the retreat” gallery has large holes</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Layout bug</span><span class="tag">Desktop</span></div>
+      <p>The gallery mixes tall portrait and short landscape tiles in fixed rows. In rows 2 and 4, the left and right tiles are ~300px shorter than the middle one, leaving two ~430×300px empty cells per row. It looks broken, not intentional.</p>
+      <figure><img src="img/retreat-gallery.jpg" alt="Retreat gallery with empty cells beside a tall middle image" loading="lazy"></figure>
+      <p class="meta">Source: <code>src/components/media/Gallery.tsx</code>.</p>
+      <div class="fix"><strong>Fix:</strong> Use a true masonry layout (<code>columns: 3</code> with <code>break-inside: avoid</code>), or force a uniform ratio per row (<code>aspect-ratio: 4/3</code> with <code>object-cover</code>). Remove the duplicate <code>pool-aerial-board</code> entry.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M12</span><h3>Room rows: secondary thumbnails are too small to read</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Image sizing</span><span class="tag">Alignment</span></div>
+      <p>Each room has a 616px main photo and a 142px thumbnail floating at its bottom corner. At that size the bathroom and detail shots can't be read and look like stray elements. The text column starts ~60–70px below the photo's top edge. As covered in H1, the Quadruple's main image is the towel and its thumbnail is the pool-deck shot reused from the Pool section.</p>
+      <figure><img src="img/retreat-rooms.jpg" alt="Retreat rooms with tiny secondary thumbnails" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Show two equal photos per room (main plus bathroom) at ~60/40 width, or a 2-up carousel. Top-align the text with the photo.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M13</span><h3>“The shala” is illustrated with umbrellas and a dark hut</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span></div>
+      <p>The copy sells “60 m² of bamboo with a lounge upstairs”. The photo (<code>shala-lounge-umbrellas</code>) shows patio umbrellas and the roof of a black A-frame hut, backlit and dark. The bamboo shala interior, the room's actual selling point, appears on Yoga but not here. The Pool sub-section uses a smaller heading style (M5), and the left column ends ~400px early (M2).</p>
+      <figure><img src="img/retreat-shala.jpg" alt="Retreat shala section with umbrella photo and pool sunbed photo" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use <code>yoga-shala-standing-flow</code> or the empty shala at golden hour. Give Shala and Pool equal weight as two matching cards.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ LOCATION ============================ -->
+<section id="location">
+  <h2>Location</h2>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H6</span><h3>“Explore nature” shows a shop window and a blurred scooter</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span></div>
+      <p>The copy says “typical Balinese rice fields everywhere… watch the local farmers at work”. The images are a motion-blurred green scooter passing a clothing shop's mannequins, and a Ganesha shrine almost hidden behind out-of-focus leaves. Neither shows nature or rice fields, and the scooter photo already appears on Home.</p>
+      <figure><img src="img/location-explore.jpg" alt="Location explore nature section with a blurred scooter and shop window" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use a rice-field photo near the gate, ideally with a farmer; this is the one shot the site is missing most. Until then, use the garden temple shrine sharp, without the foreground blur.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M14</span><h3>The hero photo is dull and upscaled 2×</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">Image quality</span></div>
+      <p><code>beach-sunset-canggu.jpg</code> is 801×1200 (portrait). It is cropped to a 1344×512 strip, a ~2× upscale, so it is visibly soft. The subject is a row of shuttered beach shacks under a flat dusk sky, a weak opener for “Home isn't a place, it's a feeling.” The same file is also the Green-season CTA background (upscaled to 1613px) and the Home location image.</p>
+      <figure><img src="img/location-hero.jpg" alt="Location hero beach shacks at dusk, soft and low contrast" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use a landscape original at least 2400px wide: Batu Bolong at sunset with surfers, or the retreat entrance. The three beaches section is text-only and would benefit from one photo per beach.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ TEAM ============================ -->
+<section id="team">
+  <h2>Team</h2>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M15</span><h3>The kitchen-team band crops off heads, and the portraits are upscaled</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Crop</span><span class="tag">Image quality</span></div>
+      <p>The full-bleed group photo of Wayan, Kadek, Tiny and Rindho cuts the two men off at the eyes and forehead. These are the people the section celebrates. <code>team-priyal.jpg</code> and <code>team-id-yani.jpg</code> are 400×400 squares shown at ~421×527 in a 4:5 frame, so they are upscaled and cropped, and soft next to the sharp Atre portrait. The portraits are also indented off the grid (M4).</p>
+      <figure><img src="img/team-crop.jpg" alt="Team band with heads cropped at the top" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use the group photo at its natural ratio inside the container (as on Home), or set <code>object-position: 50% 20%</code>. Source portraits at least 1000px wide.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section id="contact">
+  <h2>Contact</h2>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H4</span><h3>The “Send message” button wraps onto two lines on desktop</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Layout bug</span><span class="tag">Primary action</span></div>
+      <p>At <code>sm:</code> and up, the submit button and the helper note share a flex row. The note takes the space and the button is squeezed until its label breaks into “Send / message” in a 159px box. The primary action on the page looks broken.</p>
+      <figure><img src="img/contact.jpg" alt="Send message button with its label wrapped over two lines" loading="lazy"></figure>
+      <p class="meta">Source: <code>src/components/contact/ContactForm.tsx:201</code>.</p>
+      <div class="fix"><strong>Fix:</strong> Add <code>shrink-0 whitespace-nowrap</code> to the button.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M16</span><h3>The package select has no dropdown chevron</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Form</span><span class="tag">Affordance</span></div>
+      <p>The select uses <code>appearance-none</code> and draws its chevron with an inline-SVG Tailwind arbitrary value. The SVG markup contains spaces, so the class is split and the background never applies. “Select a package” looks like a plain text field. The label also lacks an “(optional)” marker, unlike its siblings.</p>
+      <figure><img src="img/contact-full.jpg" alt="Contact page with a select field that has no dropdown arrow" loading="lazy"></figure>
+      <p class="meta">Source: <code>src/components/contact/ContactForm.tsx:165</code>.</p>
+      <div class="fix"><strong>Fix:</strong> Move the chevron into a CSS class in <code>globals.css</code> (<code>background-image: url("data:image/svg+xml,…")</code>), or render a Lucide <code>ChevronDown</code> absolutely inside a wrapper. Add “(optional)”.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ OTHER ============================ -->
+<section id="other">
+  <h2>Partners, Green season, Terms, 404</h2>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M17</span><h3>Terms: the table of contents highlights the last item at the top of the page</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Interaction</span><span class="tag">Consistency</span></div>
+      <p>On load, the sidebar marks “Cancellation refunds” (the final section) as active while the visitor is reading the introduction, so the scroll-spy is wrong. TOC labels mix Title Case (“Obligations Of The Traveler”) and sentence case (“Cancellation refunds”). Body headings mix “DEFINITIONS” (no number) with “2. THE BOOKING”. “1.1 “Activities” :” has a stray space before the colon and mixed quote marks.</p>
+      <figure><img src="img/terms-toc.jpg" alt="Terms page with the last TOC item highlighted while at the top" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Initialise the active item to the first section (or none) and compute it from <code>IntersectionObserver</code> with a top-biased <code>rootMargin</code>. Normalise headings to “1. Definitions”, “2. The booking”, and so on.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L9</span><h3>Partners: an off-topic photo and a placeholder line</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span><span class="tag">Content</span></div>
+      <p>The only image on the page is a guest in a headstand at the retreat's own shala, not any of the three partners. “More partners coming soon.” is placeholder copy on a live page.</p>
+      <figure><img src="img/partners.jpg" alt="Partners page with a headstand photo unrelated to partners" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use partner logos or a photo of each partner venue beside its entry. Remove the “coming soon” line.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L10</span><h3>Green season uses the site's only stock photo</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Unsuited image</span></div>
+      <p>The hero is an Unsplash Galungan procession with a photographer credit. It's a good image, but it's the only stock photo on a site that otherwise uses its own photography, and the caption draws attention to that. The left column has ~300px of empty space under the intro.</p>
+      <figure><img src="img/green-hero.jpg" alt="Green season hero with stock procession photo" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Use your own rainy-season line-up or rice-field shot, and move the four reasons up beside the intro to fill the column.</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ MOBILE ============================ -->
+<section id="mobile">
+  <h2>Mobile (390×844, production build)</h2>
+
+  <article class="issue" data-sev="high">
+    <div class="issue-h"><span class="id">H7</span><h3>Surf level tabs are clipped, with no sign they scroll</h3><span class="sev high">High</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Mobile</span><span class="tag">Overflow</span><span class="tag">Accessibility</span></div>
+      <p>On phones the five levels become a horizontal scroller. Only “1.1 Total beginner” fits; the second tab is cut mid-word (“Tried surfing befor”) at the screen edge, with no fade, arrow or peek to show that more levels exist. Three of the five levels are effectively hidden. The tablist also keeps <code>aria-orientation="vertical"</code> while laid out horizontally, so arrow-key behaviour is announced wrongly.</p>
+      <figure class="narrow"><img src="img/m-surf-levels.jpg" alt="Mobile surf levels with the second tab clipped at the edge" loading="lazy"></figure>
+      <p class="meta">Source: <code>src/components/surf/LevelFinder.tsx:28</code>.</p>
+      <div class="fix"><strong>Fix:</strong> On mobile, use a vertical list (as on desktop) or a 2-column grid of compact tabs. If it stays horizontal, add <code>scroll-snap</code>, a right-edge fade mask and <code>scroll-padding</code>, and set <code>aria-orientation</code> per breakpoint.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="medium">
+    <div class="issue-h"><span class="id">M18</span><h3>Thumbnails and the comparison table are too small on phones</h3><span class="sev medium">Medium</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Mobile</span><span class="tag">Image sizing</span></div>
+      <p>Three-up thumbnail rows stay three-up at 390px, so each image is ~108–110px wide: Home team/food strip, Yoga workshops (still staggered), and Packages “Your room”. They are too small to show anything. The Packages comparison table squeezes four columns into 358px, so row labels wrap to two or three lines (“Surf lessons, / equipment and board / insurance”).</p>
+      <figure class="pair"><img src="img/m-yoga-thumbs.jpg" alt="Mobile yoga workshop thumbnails at about 108px wide" loading="lazy"><img src="img/m-packages-table.jpg" alt="Mobile packages comparison table with wrapped labels" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Below 640px, show one large image and make the others a swipeable row at ~75vw, or 2-up. For the table, use per-package stacked lists on mobile, or a sticky first column with horizontal scroll.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L11</span><h3>FAQ questions break early</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Mobile</span><span class="tag">Typography</span></div>
+      <p>The global <code>h1–h4 { text-wrap: balance }</code> rule also applies to accordion questions (they sit in an <code>h3</code>). Short questions are forced into two equal halves (“What does a typical / surf session look like?”, “What is the instructor / to student ratio?”), leaving a third of the row empty and making rows uneven.</p>
+      <figure class="narrow"><img src="img/m-surf-faq.jpg" alt="Mobile FAQ rows with questions broken into two short lines" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> Add <code>text-wrap: pretty</code> to the question span in <code>src/components/ui/Accordion.tsx:45</code>.</div>
+    </div>
+  </article>
+
+  <article class="issue" data-sev="low">
+    <div class="issue-h"><span class="id">L12</span><h3>The home hero shows no photo on the first screen</h3><span class="sev low">Low</span></div>
+    <div class="issue-b">
+      <div class="tags"><span class="tag">Mobile</span><span class="tag">First impression</span></div>
+      <p>On a 390×844 screen, the first view is eyebrow, headline, paragraph, buttons and stats, all text. The hero photo starts at ~740px, so a visitor to a surf and yoga retreat sees no surf or yoga before scrolling. The stat labels are 12px and wrap into two lines (“rooms, kept / intimate”).</p>
+      <figure class="narrow"><img src="img/m-home-hero.jpg" alt="Mobile home hero with the photo starting below the fold" loading="lazy"></figure>
+      <div class="fix"><strong>Fix:</strong> On mobile, put the photo first (a ~45svh crop) with the headline below, or overlay the headline on a gradient. Shorten the stat labels (“7 rooms”, “10 min to surf”, “3–13 nights”).</div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================ IMAGE REVIEW ============================ -->
+<section id="images">
+  <h2>Image suitability review</h2>
+  <p class="meta">Each placement is checked against the copy it illustrates. “Replace” means a better asset already exists in <code>public/images</code> or is a quick shoot.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Page · section</th><th>Current photo</th><th>Problem</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Home · Rooms, Packages · Room, Retreat · Quadruple</td><td><code>room-towel-frangipani</code></td><td>Doesn't show the room; real photos are unused</td><td><strong>Replace</strong> with <code>room-quadruple</code></td></tr>
+      <tr><td>Home · Intro</td><td><code>room-towel-frangipani</code></td><td>Generic spa detail for “escape the noise… find your people”</td><td><strong>Replace</strong> with a guests-at-the-table or pool photo</td></tr>
+      <tr><td>Home · People strip</td><td>toast, gazebo, avocado toast</td><td>Food in the people section</td><td><strong>Replace</strong> with team portraits</td></tr>
+      <tr><td>Surf · Hero</td><td><code>surf-coaching-whitewater</code></td><td>Water drop in the centre, green face, duplicate of Home</td><td>Replace</td></tr>
+      <tr><td>Yoga · Band</td><td><code>yoga-restorative-twist</code></td><td>Portrait cropped to the floor, upscaled</td><td>Replace or reposition</td></tr>
+      <tr><td>Yoga · Workshops</td><td><code>workshop-oracle-cards</code></td><td>Mostly out of focus, dark</td><td>Replace</td></tr>
+      <tr><td>Retreat · Shala</td><td><code>shala-lounge-umbrellas</code></td><td>Shows umbrellas, not the bamboo shala</td><td><strong>Replace</strong></td></tr>
+      <tr><td>Retreat · Gallery</td><td>several leaf-blur shots</td><td>4 of 12 tiles are mostly foreground blur; yoga back shot is motion-blurred</td><td>Curate to 8 sharp images</td></tr>
+      <tr><td>Location · Hero</td><td><code>beach-sunset-canggu</code></td><td>Dull, 2× upscaled, used 3 times</td><td><strong>Replace</strong></td></tr>
+      <tr><td>Location · Explore nature</td><td><code>street-scooter-canggu</code>, <code>garden-ganesha-shrine</code></td><td>Shop window and blurred scooter for “rice fields”</td><td><strong>Replace</strong> (shoot rice fields)</td></tr>
+      <tr><td>Team · Kitchen band</td><td><code>team-kitchen-housekeeping</code></td><td>Heads cropped</td><td>Re-crop</td></tr>
+      <tr><td>Team · Priyal, Id Yani</td><td>400×400 sources</td><td>Upscaled, soft</td><td>Get larger originals</td></tr>
+      <tr><td>Partners</td><td><code>yoga-headstand-assist</code></td><td>Not a partner</td><td>Replace with partner imagery</td></tr>
+      <tr><td>Green season</td><td>Unsplash procession</td><td>Only stock image, credit caption</td><td>Replace when possible</td></tr>
+      <tr><td>CTA bands (all)</td><td>Various at ~20% visibility</td><td>Muddy, headless crops</td><td>Solid band or one gradient image</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============================ PLAN ============================ -->
+<section id="plan">
+  <h2>Suggested fix order</h2>
+  <ol class="plan">
+    <li><strong>Quick code fixes (½ day):</strong> H4 button nowrap, M16 select chevron, L11 FAQ wrap, M17 Terms scroll-spy, L3 tap targets, H5 gallery masonry, H1 swap in <code>roomQuad</code>.</li>
+    <li><strong>Mobile (½ day):</strong> H7 level tabs, M18 thumbnails and comparison table, L12 hero order.</li>
+    <li><strong>Layout system (1–2 days):</strong> M3 section rhythm, M4 single left edge, M1 remove most staggers, M2 balance two-column sections, M5 heading roles, H3 home hero.</li>
+    <li><strong>Image pass (1 day plus a short shoot):</strong> H2 de-duplicate, H6, M10, M11, M13, M14, M15, M6 CTA bands, L9, L10. The shoot list: Quadruple room, shala interior, rice fields at the gate, each beach, coach reviewing video, guest testimonial portraits.</li>
+    <li><strong>Polish:</strong> L1 type minimums, L2 arrows, prices and copy, L4–L8.</li>
+  </ol>
+  <p class="meta">Re-run the audit after step 3. Most remaining spacing complaints should disappear once the shared layout is fixed.</p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  Audit of the local build at commit <code>e04549d</code>, 12 October 2026. Tools: Vercel Labs agent-browser 0.38.2 (Chrome via CDP), DOM measurement scripts, production <code>next build</code> for the mobile pass. Screenshots: <code>docs/ui-ux-audit/img/</code> (cropped evidence) and <code>dogfood-output/screenshots/</code> (raw).
+</footer>
+
+<script>
+(function(){
+  var issues=[].slice.call(document.querySelectorAll('.issue'));
+  function count(s){return issues.filter(function(i){return s==='all'||i.dataset.sev===s}).length}
+  ['all','high','medium','low'].forEach(function(s){var el=document.getElementById('n-'+s);if(el)el.textContent=count(s)});
+  var btns=[].slice.call(document.querySelectorAll('.filters button'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f;btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    issues.forEach(function(i){i.classList.toggle('hide',f!=='all'&&i.dataset.sev!==f)});
+  })});
+})();
+</script>
+</body>
+</html>

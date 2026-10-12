@@ -40,11 +40,11 @@ export default function YogaPage() {
 
       {/* The shala: calm, wide spacing, text-led */}
       <section className="section-y" aria-labelledby="shala">
-        <div className="container-x grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-5 md:col-start-2">
-            <Photo image={images.crowPose} ratio="4/5" sizes="(min-width: 768px) 36vw, 100vw" effect="clip" caption="Practice in the 60 m² bamboo shala." />
+        <div className="container-x grid gap-14 md:grid-cols-12 md:items-center">
+          <div className="md:col-span-6">
+            <Photo image={images.crowPose} ratio="4/5" sizes="(min-width: 768px) 46vw, 100vw" effect="clip" caption="Practice in the 60 m² bamboo shala." />
           </div>
-          <div className="md:col-span-5 md:col-start-8 md:self-center">
+          <div className="md:col-span-5 md:col-start-8">
             <Eyebrow>The outdoor shala</Eyebrow>
             <h2 id="shala" className="t-h2 mt-5 text-ocean" data-reveal>
               Natural materials, a green tree view, and the wind in the palms.
@@ -78,29 +78,36 @@ export default function YogaPage() {
               the afternoons.
             </p>
           </div>
-          <div className="grid gap-12 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-            <div data-reveal>
-              <h3 className="t-eyebrow text-jungle">Classes</h3>
-              <ul className="mt-4 font-serif text-[1.5rem] leading-[1.45] text-ocean [font-variation-settings:'opsz'_36]">
-                {styles.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal>
-              <h3 className="t-eyebrow text-jungle">Workshops</h3>
-              <ul className="mt-4 font-serif text-[1.5rem] italic leading-[1.45] text-ink-soft [font-variation-settings:'opsz'_36]">
-                {workshops.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="space-y-10 lg:col-span-7 lg:col-start-6">
+            {[
+              { title: "Morning and evening classes", items: styles },
+              { title: "Afternoon workshops", items: workshops },
+            ].map((group) => (
+              <div key={group.title} data-reveal>
+                <h3 className="t-eyebrow text-jungle">{group.title}</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {group.items.map((s) => (
+                    <li key={s} className="rounded-full border border-ocean/20 bg-paper/70 px-4 py-1.5 text-[0.9375rem] text-ocean">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-        <div className="container-x mt-16 grid grid-cols-3 gap-4 md:mt-24 md:gap-6">
-          <Photo image={images.journaling} ratio="3/4" sizes="33vw" effect="clip" />
-          <Photo image={images.oracleCards} ratio="3/4" sizes="33vw" effect="clip" className="mt-10 md:mt-20" />
-          <Photo image={images.malaMaking} ratio="3/4" sizes="33vw" effect="clip" />
+        <div className="container-x mt-16 md:mt-20">
+          <ul className="swipe-row">
+            {[
+              { img: images.journaling, label: "Journaling" },
+              { img: images.headstand, label: "Headstand workshop" },
+              { img: images.workshopCircle, label: "Afternoon circle" },
+            ].map((w) => (
+              <li key={w.label}>
+                <Photo image={w.img} ratio="4/5" sizes="(min-width: 640px) 30vw, 72vw" effect="clip" caption={w.label} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -124,14 +131,14 @@ export default function YogaPage() {
       </section>
 
       {/* Full-bleed calm moment */}
-      <Photo image={images.restorative} ratio="21/9" sizes="100vw" effect="parallax" className="[&>div]:max-md:!aspect-[4/5]" position="50% 55%" />
+      <Photo image={images.shalaTriangle} ratio="21/9" sizes="100vw" effect="parallax" className="[&>div]:max-md:!aspect-[4/3]" position="50% 50%" />
 
       {/* Teacher + passes */}
       <section className="section-y" aria-labelledby="passes">
-        <div className="container-x grid gap-16 lg:grid-cols-12">
-          <div className="grid grid-cols-5 items-end gap-6 lg:col-span-6">
-            <Photo image={images.idYani} ratio="1/1" sizes="(min-width: 1024px) 20vw, 40vw" className="col-span-2" />
-            <div className="col-span-3">
+        <div className="container-x grid gap-16 lg:grid-cols-12 lg:items-start">
+          <div className="grid items-start gap-6 sm:grid-cols-2 lg:col-span-6 lg:grid-cols-1 xl:grid-cols-2">
+            <Photo image={images.idYani} ratio="1/1" sizes="(min-width: 1024px) 25vw, 50vw" className="max-w-[25rem]" />
+            <div>
               <Eyebrow>Main yoga teacher</Eyebrow>
               <h2 className="t-h3 mt-4 text-ocean">Id Yani</h2>
               <p className="mt-3 text-[0.9375rem] text-ink-soft">
@@ -144,7 +151,7 @@ export default function YogaPage() {
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <Eyebrow>Drop-in classes &amp; passes</Eyebrow>
-            <h2 id="passes" className="t-h3 mt-4 text-ocean">
+            <h2 id="passes" className="t-h2 mt-5 text-ocean">
               Not staying with us? Join a class.
             </h2>
             <table className="mt-6 w-full border-collapse text-left">
@@ -182,14 +189,7 @@ export default function YogaPage() {
         </div>
       </section>
 
-      <figure className="container-x pb-[var(--section-y)] text-center" data-reveal>
-        <blockquote className="t-h3 mx-auto max-w-3xl italic text-ocean [font-variation-settings:'opsz'_72]">
-          “Yoga is the journey of the self, through the self, to the self.”
-        </blockquote>
-        <figcaption className="t-meta mt-4">The Bhagavad Gita</figcaption>
-      </figure>
-
-      <ClosingCta image={images.morningClass} title="Make space for yourself this season." />
+      <ClosingCta image={images.bowPose} title="Make space for yourself this season." />
       <MotionController />
     </>
   );

@@ -16,26 +16,26 @@ export async function SiteFooter() {
               about ten minutes from the beach.
             </p>
             <dl className="mt-8 space-y-3 text-[0.9375rem]">
-              <div className="flex flex-wrap gap-x-3">
+              <div className="flex flex-wrap items-baseline gap-x-3">
                 <dt className="w-24 text-ivory/70">WhatsApp</dt>
                 <dd>
-                  <a href={site.whatsappHref} target="_blank" rel="noopener" className="link-underline">
+                  <a href={site.whatsappHref} target="_blank" rel="noopener" className="link-underline inline-block py-1">
                     {site.phoneDisplay}
                   </a>
                 </dd>
               </div>
-              <div className="flex flex-wrap gap-x-3">
+              <div className="flex flex-wrap items-baseline gap-x-3">
                 <dt className="w-24 text-ivory/70">Email</dt>
                 <dd>
-                  <a href={`mailto:${site.email}`} className="link-underline">
+                  <a href={`mailto:${site.email}`} className="link-underline inline-block py-1">
                     {site.email}
                   </a>
                 </dd>
               </div>
-              <div className="flex flex-wrap gap-x-3">
+              <div className="flex flex-wrap items-baseline gap-x-3">
                 <dt className="w-24 text-ivory/70">Find us</dt>
                 <dd>
-                  <a href={site.mapsHref} target="_blank" rel="noopener" className="link-underline">
+                  <a href={site.mapsHref} target="_blank" rel="noopener" className="link-underline inline-block py-1">
                     {site.locality}, {site.region}
                   </a>
                 </dd>
@@ -113,7 +113,7 @@ export async function SiteFooter() {
           </ul>
         </div>
 
-        <p className="mt-10 flex flex-wrap justify-between gap-4 text-xs text-ivory/70">
+        <p className="mt-10 flex flex-wrap justify-between gap-4 text-sm text-ivory/70">
           <span>
             © {year} {site.name}
           </span>

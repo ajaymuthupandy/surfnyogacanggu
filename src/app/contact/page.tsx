@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { MotionController } from "@/components/motion/MotionController";
-import { Photo } from "@/components/media/Photo";
 import { Eyebrow } from "@/components/ui/Blocks";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { images } from "@/content/images";
 import { booking, site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -51,13 +49,11 @@ export default function ContactPage() {
 
             <p className="t-meta mt-8">
               Ready to book? Choose dates and rooms directly in our{" "}
-              <a href={booking.home} target="_blank" rel="noopener" className="link-underline text-ocean">
+              <a href={booking.home} target="_blank" rel="noopener" className="link-underline inline-block py-1 text-ocean">
                 booking system<span className="sr-only"> (opens in a new tab)</span>
               </a>
               .
             </p>
-
-            <Photo image={images.gardenTable} ratio="4/3" sizes="(min-width: 1024px) 36vw, 100vw" className="mt-12 hidden lg:block" effect="clip" />
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">

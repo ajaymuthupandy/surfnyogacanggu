@@ -22,6 +22,14 @@ const slug = (s: string) =>
  * The source marks section titles inconsistently (some as list items in ALL CAPS), so
  * an ALL-CAPS short item is treated as a section heading. Text is reproduced verbatim.
  */
+/** "2. THE BOOKING" → "2. The booking", keeping the brand name capitalised. */
+const sentenceCase = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[a-z]/, (c) => c.toUpperCase())
+    .replace(/surf & yoga/gi, "Surf & Yoga")
+    .replace(/\bcovid\b/gi, "Covid");
+
 function isSection(b: Block) {
   if (b.type === "table" || b.type === "h") return false;
   const t = b.text.trim();
@@ -47,12 +55,12 @@ export default function TermsPage() {
               {sections.map((s) => (
                 <li key={s}>
                   <a href={`#${slug(s)}`} className="inline-flex min-h-9 items-center text-ink-soft hover:text-ocean">
-                    {s.replace(/^[0-9. ]+/, "").toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())}
+                    {sentenceCase(s.replace(/^[0-9. ]+/, ""))}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#cancellation" className="inline-flex min-h-9 items-center font-semibold text-ocean">
+                <a href="#cancellation" className="inline-flex min-h-9 items-center text-ink-soft hover:text-ocean">
                   Cancellation refunds
                 </a>
               </li>
@@ -79,7 +87,7 @@ export default function TermsPage() {
               if (isSection(b))
                 return (
                   <h2 key={i} id={slug(b.text)} className="t-h4 mb-3 mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-ocean first:mt-0">
-                    {b.text}
+                    {sentenceCase(b.text)}
                   </h2>
                 );
               if (b.text.startsWith("Cancellation in days before arrival"))

@@ -29,7 +29,7 @@ export function Logo({ tone = "ink", className = "" }: Props) {
         <span className="font-serif text-[1.3rem] font-[450] tracking-[-0.01em] [font-variation-settings:'opsz'_36]">
           Surf &amp; Yoga
         </span>
-        <span className="mt-1 text-[0.625rem] font-semibold uppercase tracking-[0.32em] opacity-75">
+        <span className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.3em] opacity-75">
           Canggu · Bali
         </span>
       </span>

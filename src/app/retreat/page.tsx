@@ -23,7 +23,7 @@ const roomList: Room[] = [
     name: "Private Double",
     count: "3 rooms",
     body: "A peaceful double room for you alone or with a companion, with a queen-size bed and an en-suite bathroom with an open-air shower.",
-    images: [images.roomDouble, images.roomDoubleDetail],
+    images: [images.roomDouble, images.roomDoubleAlt],
     details: ["Queen-size bed", "En-suite, open-air shower", "Single occupancy: +20% on package price"],
   },
   {
@@ -39,24 +39,19 @@ const roomList: Room[] = [
     name: "Quadruple",
     count: "1 room",
     body: "Our spacious friends-and-family room, with one bunk bed and two single beds, opening straight onto the pool deck. The block sits slightly apart from the main retreat, looking across to the shala.",
-    images: [images.towel, images.poolDeck],
+    images: [images.roomQuad, images.roomQuadAlt],
     details: ["One bunk bed + two singles", "Opens onto the pool deck", "Views of the shala"],
   },
 ];
 
+// Photos not used elsewhere on this page (or as another page's hero), cropped to one ratio in a uniform grid.
 const gallery: Img[] = [
-  images.poolAerial,
-  images.diningSet,
-  images.gazebo,
-  images.loungeStatues,
   images.readingWall,
   images.ganesha,
-  images.gardenTable,
+  images.roomTwinAlt,
   images.stoneStatue,
-  images.positivity,
-  images.dinnerCheers,
-  images.shalaStanding,
   images.diningDetail,
+  images.roomDoubleDetail,
 ];
 
 export default function RetreatPage() {
@@ -77,7 +72,7 @@ export default function RetreatPage() {
 
       {/* Story */}
       <section className="section-y" aria-labelledby="story">
-        <div className="container-x grid gap-14 md:grid-cols-12">
+        <div className="container-x grid gap-14 md:grid-cols-12 md:items-center">
           <div className="md:col-span-6">
             <Eyebrow>The Holy Camp</Eyebrow>
             <h2 id="story" className="t-h2 mt-5 text-ocean" data-reveal>
@@ -97,7 +92,7 @@ export default function RetreatPage() {
           </div>
           <div className="grid grid-cols-2 gap-4 md:col-span-5 md:col-start-8">
             <Photo image={images.templeShrine} ratio="2/3" sizes="(min-width: 768px) 20vw, 50vw" effect="clip" />
-            <Photo image={images.buddhaPool} ratio="2/3" sizes="(min-width: 768px) 20vw, 50vw" effect="clip" className="mt-16" />
+            <Photo image={images.buddhaPool} ratio="2/3" sizes="(min-width: 768px) 20vw, 50vw" effect="clip" />
           </div>
         </div>
       </section>
@@ -120,11 +115,12 @@ export default function RetreatPage() {
           <div className="mt-16 space-y-20 md:space-y-28">
             {roomList.map((room, i) => (
               <article key={room.id} id={room.id} className="grid scroll-mt-[calc(var(--header-h)+2rem)] gap-8 md:grid-cols-12 md:gap-6" aria-labelledby={`${room.id}-h`}>
-                <div className={`grid grid-cols-5 gap-4 md:col-span-7 ${i % 2 ? "md:order-2 md:col-start-6" : ""}`}>
-                  <Photo image={room.images[0]} ratio="4/3" sizes="(min-width: 768px) 40vw, 100vw" className="col-span-5 md:col-span-4" effect="clip" zoom />
-                  <Photo image={room.images[1]} ratio="3/4" sizes="(min-width: 768px) 12vw, 30vw" className="hidden md:col-span-1 md:mt-auto md:block md:translate-y-10" effect="clip" />
+                {/* Two equal-height photos (room + bathroom/second angle), large enough to read. */}
+                <div className={`grid grid-cols-5 gap-4 self-start md:col-span-7 ${i % 2 ? "md:order-2 md:col-start-6" : ""}`}>
+                  <Photo image={room.images[0]} ratio="4/3" sizes="(min-width: 768px) 34vw, 100vw" className="col-span-5 sm:col-span-3" effect="clip" zoom />
+                  <Photo image={room.images[1]} ratio="auto" sizes="(min-width: 768px) 22vw, 40vw" className="hidden sm:col-span-2 sm:block [&>div]:h-full" effect="clip" />
                 </div>
-                <div className={`md:col-span-4 md:self-center ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-9"}`}>
+                <div className={`md:col-span-4 md:self-start ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-9"}`}>
                   <p className="font-serif text-sm italic text-jungle">{room.count}</p>
                   <h3 id={`${room.id}-h`} className="t-h3 mt-2 text-ocean">
                     {room.name}
@@ -146,40 +142,50 @@ export default function RetreatPage() {
 
       {/* Shala + pool: dark band */}
       <section className="on-dark bg-ocean-deep text-ivory" aria-labelledby="shala-pool">
-        <div className="container-x section-y grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow tone="lagoon">The shala</Eyebrow>
-            <h2 id="shala-pool" className="t-h2 mt-5" data-reveal>
-              60 m² of bamboo, with a lounge upstairs.
-            </h2>
-            <p className="mt-6 text-ivory/80" data-reveal>
-              The shala has room for your daily practice and workshops, built from natural materials with a green tree
-              view. On the first floor is a lounging area: relax on a sunbed by the pool, read in the shade, meet your new
-              family, or listen to the wind in the palms.
-            </p>
-            <Photo image={images.shalaLounge} ratio="4/5" sizes="(min-width: 1024px) 34vw, 100vw" className="mt-10" effect="clip" />
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7 lg:pt-40">
-            <Photo image={images.poolDeck} ratio="4/5" sizes="(min-width: 1024px) 40vw, 100vw" effect="clip" />
-            <p className="t-eyebrow mt-10 text-lagoon">The pool</p>
-            <h3 className="t-h3 mt-3" data-reveal>
-              Twelve metres of cool water after an intense class.
-            </h3>
-            <p className="mt-4 text-ivory/80" data-reveal>
-              Who wouldn’t want a dip after yoga? You’ll enjoy everything about the pool, including its view across the
-              garden.
-            </p>
+        <div className="container-x section-y">
+          <h2 id="shala-pool" className="sr-only">
+            The shala and the pool
+          </h2>
+          {/* Two matching cards, equal weight, aligned to the same top edge. */}
+          <div className="grid gap-14 md:grid-cols-2 md:gap-10 lg:gap-16">
+            <div>
+              <Photo image={images.shalaStanding} ratio="4/3" sizes="(min-width: 768px) 46vw, 100vw" effect="clip" />
+              <Eyebrow tone="lagoon" className="mt-8">
+                The shala
+              </Eyebrow>
+              <h3 className="t-h2 mt-4" data-reveal>
+                60 m² of bamboo, with a lounge upstairs.
+              </h3>
+              <p className="mt-5 text-ivory/80" data-reveal>
+                The shala has room for your daily practice and workshops, built from natural materials with a green tree
+                view. On the first floor is a lounging area: relax on a sunbed by the pool, read in the shade, meet your
+                new family, or listen to the wind in the palms.
+              </p>
+            </div>
+            <div>
+              <Photo image={images.poolDeck} ratio="4/3" sizes="(min-width: 768px) 46vw, 100vw" effect="clip" position="50% 60%" />
+              <Eyebrow tone="lagoon" className="mt-8">
+                The pool
+              </Eyebrow>
+              <h3 className="t-h2 mt-4" data-reveal>
+                Twelve metres of cool water after class.
+              </h3>
+              <p className="mt-5 text-ivory/80" data-reveal>
+                Who wouldn’t want a dip after yoga? You’ll enjoy everything about the pool, including its view across the
+                garden.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Food */}
       <section className="section-y" aria-labelledby="food">
-        <div className="container-x grid gap-12 md:grid-cols-12">
+        <div className="container-x grid gap-12 md:grid-cols-12 md:items-center">
           <div className="md:col-span-7">
-            <Photo image={images.diningShared} ratio="3/2" sizes="(min-width: 768px) 56vw, 100vw" effect="clip" />
+            <Photo image={images.diningSet} ratio="3/2" sizes="(min-width: 768px) 56vw, 100vw" effect="clip" />
           </div>
-          <div className="md:col-span-4 md:col-start-9 md:self-end">
+          <div className="md:col-span-4 md:col-start-9">
             <Eyebrow>The food</Eyebrow>
             <h2 id="food" className="t-h2 mt-5 text-ocean" data-reveal>
               Cooked here, with a lot of love.
@@ -194,19 +200,22 @@ export default function RetreatPage() {
       </section>
 
       {/* Gallery */}
-      <section className="section-y border-t border-line pt-16" aria-labelledby="gallery">
+      <section className="section-y border-t border-line" aria-labelledby="gallery">
         <div className="container-x">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="gallery" className="t-h2 text-ocean">
-              Around the retreat
-            </h2>
+            <div>
+              <Eyebrow>Gallery</Eyebrow>
+              <h2 id="gallery" className="t-h2 mt-5 text-ocean">
+                Around the retreat
+              </h2>
+            </div>
             <p className="t-meta">Select a photo to enlarge it.</p>
           </div>
           <Gallery items={gallery} />
         </div>
       </section>
 
-      <ClosingCta image={images.poolAerial} title="Come and stay a while." />
+      <ClosingCta image={images.shalaLounge} title="Come and stay a while." />
       <MotionController />
     </>
   );

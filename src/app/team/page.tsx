@@ -35,10 +35,17 @@ export default function TeamPage() {
         <div className="container-x space-y-20 md:space-y-28">
           {team.map((m, i) => (
             <article key={m.name} className="grid gap-8 md:grid-cols-12 md:gap-10" aria-labelledby={`m-${i}`}>
-              <div className={`md:col-span-4 ${i % 2 ? "md:order-2 md:col-start-8" : "md:col-start-2"}`}>
-                <Photo image={m.image} ratio="4/5" sizes="(min-width: 768px) 30vw, 80vw" effect="clip" className="max-md:w-4/5" />
+              {/* Square sources (400px) are shown square and no wider than their pixels, so they stay sharp. */}
+              <div className={`md:col-span-5 ${i % 2 ? "md:order-2 md:col-start-8" : "md:col-start-1"}`}>
+                <Photo
+                  image={m.image}
+                  ratio={m.image.width === m.image.height ? "1/1" : "4/5"}
+                  sizes="(min-width: 768px) 30vw, 80vw"
+                  effect="clip"
+                  className={`${m.image.width === m.image.height ? "max-w-[25rem]" : "max-w-[30rem]"} ${i % 2 ? "md:ml-auto" : ""}`}
+                />
               </div>
-              <div className={`md:col-span-5 md:self-center ${i % 2 ? "md:order-1 md:col-start-2" : "md:col-start-7"}`}>
+              <div className={`md:col-span-5 md:self-center ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-7"}`}>
                 <p className="t-eyebrow text-jungle">{m.role}</p>
                 <h2 id={`m-${i}`} className="t-h2 mt-3 text-ocean">
                   {m.name}
@@ -55,7 +62,7 @@ export default function TeamPage() {
       </section>
 
       <section className="on-dark bg-ocean text-ivory" aria-labelledby="house">
-        <Photo image={houseTeam.image} ratio="21/9" sizes="100vw" className="[&>div]:max-md:!aspect-[4/3]" effect="parallax" />
+        <Photo image={houseTeam.image} ratio="2/1" sizes="100vw" className="[&>div]:max-md:!aspect-[4/3]" position="50% 25%" />
         <div className="container-x section-y grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="t-eyebrow text-lagoon">{houseTeam.role}</p>
@@ -69,7 +76,7 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <ClosingCta image={images.dinnerCheers} title="Together we create the best time of your life." />
+      <ClosingCta image={images.gazebo} title="Together we create the best time of your life." />
       <MotionController />
     </>
   );

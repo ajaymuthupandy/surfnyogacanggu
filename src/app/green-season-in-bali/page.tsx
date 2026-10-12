@@ -36,7 +36,7 @@ export default function GreenSeasonPage() {
     <>
       <article>
         <header className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-          <div className="container-x grid gap-10 md:grid-cols-12">
+          <div className="container-x grid gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <Eyebrow>November to February</Eyebrow>
               <h1 className="t-h1 mt-5 text-ocean">
@@ -47,7 +47,7 @@ export default function GreenSeasonPage() {
               </p>
             </div>
             <div className="md:col-span-4 md:col-start-9">
-              <Photo image={images.penjor} ratio="3/4" sizes="(min-width: 768px) 30vw, 100vw" priority caption="Penjor bamboo arches line the streets for Galungan. Photo: Ruben Hutabarat / Unsplash." />
+              <Photo image={images.sunset} ratio="4/5" sizes="(min-width: 768px) 30vw, 100vw" priority caption="Sunset over the beach in Canggu." />
             </div>
           </div>
         </header>
@@ -68,7 +68,10 @@ export default function GreenSeasonPage() {
 
         <section className="on-dark bg-ocean text-ivory">
           <div className="container-x section-y grid gap-10 md:grid-cols-12">
-            <h2 className="t-h2 md:col-span-6">And the rain?</h2>
+            <div className="md:col-span-6">
+              <Eyebrow tone="lagoon">The weather</Eyebrow>
+              <h2 className="t-h2 mt-5">And the rain?</h2>
+            </div>
             <div className="md:col-span-5 md:col-start-8">
               <p className="text-ivory/80">
                 Mostly short, warm tropical showers. Everything stays green and fresh, and sunsets are often even more
@@ -85,7 +88,7 @@ export default function GreenSeasonPage() {
         </section>
       </article>
 
-      <ClosingCta image={images.sunset} title="Trade the grey for a week of surf and yoga." />
+      <ClosingCta image={images.poolAerial} title="Trade the grey for a week of surf and yoga." />
       <MotionController />
     </>
   );

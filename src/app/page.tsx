@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { MotionController } from "@/components/motion/MotionController";
 import { Photo } from "@/components/media/Photo";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
@@ -9,6 +10,7 @@ import { images } from "@/content/images";
 import { featuredFaqs } from "@/content/faqs";
 import { packages, idr, eur } from "@/content/packages";
 import { site } from "@/content/site";
+import { team } from "@/content/team";
 import { getActiveOffers } from "@/lib/cached";
 
 export const metadata: Metadata = {
@@ -34,54 +36,55 @@ export default async function Home() {
     <>
       {/* A. Hero ------------------------------------------------------------ */}
       <section className="relative pt-[var(--header-h)]">
-        <div className="container-x grid gap-10 pb-14 pt-10 lg:grid-cols-12 lg:gap-0 lg:pb-20 lg:pt-16">
-          <div className="relative z-10 flex flex-col lg:col-span-6 lg:pr-10 xl:col-span-6">
+        <div className="container-x grid gap-10 pb-14 pt-8 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-12 lg:gap-0 lg:pb-12 lg:pt-10">
+          <div className="relative z-10 flex flex-col lg:col-span-6 lg:pr-12 xl:col-span-6">
             <p className="t-eyebrow hero-in text-jungle [animation-delay:60ms]">Surf camp &amp; yoga retreat · Padonan, Canggu</p>
             <h1 className="t-display hero-in mt-6 text-ocean [animation-delay:140ms]">
               Surf in the morning.
               <span className="block italic text-jungle [font-variation-settings:'opsz'_144]">Slow down</span>
               by evening.
             </h1>
-            <p className="t-lead hero-in measure mt-8 [animation-delay:260ms]">
+            <p className="t-lead hero-in measure mt-6 [animation-delay:260ms]">
               Seven rooms tucked between rice fields and family homes, ten minutes from the beaches of Canggu. Surf
               coaching with video analysis, yoga twice a day, and breakfast and dinner at one long table.
             </p>
-            <div className="hero-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 [animation-delay:340ms]">
+            <div className="hero-in mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 [animation-delay:340ms]">
               <ButtonLink href="/packages">Explore packages</ButtonLink>
               <TextLink href="/retreat" className="text-ocean">
                 See the retreat
               </TextLink>
             </div>
 
-            <dl className="hero-in mt-auto grid grid-cols-3 gap-4 border-t border-line pt-6 [animation-delay:420ms] max-lg:mt-12">
+            <dl className="hero-in mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6 [animation-delay:420ms] lg:mt-auto">
               {[
-                ["7", "rooms, kept intimate"],
-                ["10 min", "to the nearest breaks"],
-                ["3–13", "night packages"],
+                ["7", "rooms"],
+                ["10 min", "to the surf"],
+                ["3–13", "nights"],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="sr-only">{l}</dt>
                   <dd>
                     <span className="block font-serif text-[1.75rem] leading-none text-ocean [font-variation-settings:'opsz'_48]">{n}</span>
-                    <span className="mt-2 block text-[0.8125rem] leading-snug text-ink-soft">{l}</span>
+                    <span className="mt-2 block text-[0.875rem] leading-snug text-ink-soft">{l}</span>
                   </dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="relative lg:col-span-6 lg:-mr-[var(--gutter)] lg:-mt-16">
+          {/* Phones see the photo first; the inset stays inside the photo column so it never crosses the gutter. */}
+          <div className="relative max-lg:order-first lg:col-span-6 lg:-mr-[var(--gutter)] lg:-mt-10">
             <div className="hero-photo relative">
               <Photo
                 image={images.surfWalk}
                 ratio="4/5"
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 priority
-                className="lg:[&>div]:!aspect-auto lg:[&>div]:h-[calc(100svh-var(--header-h))] lg:[&>div]:max-h-[60rem] lg:[&>div]:min-h-[36rem]"
+                className="max-lg:[&>div]:!aspect-[4/3] lg:[&>div]:!aspect-auto lg:[&>div]:h-[calc(100svh-var(--header-h))] lg:[&>div]:max-h-[56rem] lg:[&>div]:min-h-[34rem]"
               />
             </div>
-            <div className="absolute -bottom-10 -left-3 hidden w-[42%] shadow-[0_24px_60px_-20px_rgb(15_42_51/0.45)] sm:block lg:-bottom-14 lg:-left-14 lg:w-[38%]">
-              <Photo image={images.poolAerial} ratio="4/3" sizes="(min-width: 1024px) 22vw, 44vw" position="40% 50%" />
+            <div className="absolute bottom-6 left-6 hidden w-[36%] shadow-[0_24px_60px_-20px_rgb(15_42_51/0.55)] ring-4 ring-ivory sm:block lg:bottom-10 lg:left-10 lg:w-[34%]">
+              <Photo image={images.poolAerial} ratio="4/3" sizes="(min-width: 1024px) 18vw, 36vw" position="40% 50%" />
             </div>
           </div>
         </div>
@@ -97,15 +100,15 @@ export default async function Home() {
               anyone looking for their people.
             </p>
           </div>
-          <div className="grid gap-10 md:col-span-12 md:grid-cols-12">
+          <div className="grid gap-10 md:col-span-12 md:grid-cols-12 md:items-center">
             <Photo
-              image={images.towel}
-              ratio="4/5"
-              sizes="(min-width: 768px) 25vw, 60vw"
-              className="max-md:w-3/5 md:col-span-3"
+              image={images.diningShared}
+              ratio="3/2"
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="md:col-span-6"
               effect="clip"
             />
-            <div className="prose-body measure text-ink-soft md:col-span-5 md:col-start-7 md:self-end" data-reveal>
+            <div className="prose-body measure text-ink-soft md:col-span-5 md:col-start-8" data-reveal>
               <p>
                 We keep it to seven rooms (private, shared twin and a quadruple) so the camp stays soulful and relaxed.
                 Days start in the bamboo shala or in the water, and end around the pool or the dinner table.
@@ -126,10 +129,10 @@ export default async function Home() {
       <section className="section-y border-t border-line bg-paper" aria-labelledby="home-surf">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <Photo image={images.surfPopup} ratio="3/2" sizes="(min-width: 1024px) 56vw, 100vw" effect="clip" zoom caption="Pop-up practice on the sand before the first paddle out." />
+            <Photo image={images.surfWhitewater} ratio="3/2" sizes="(min-width: 1024px) 56vw, 100vw" effect="clip" zoom caption="Into the whitewater, with your coach right beside you." />
             <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6">
-              <Photo image={images.surfWhitewater} ratio="4/3" sizes="(min-width: 1024px) 28vw, 50vw" effect="clip" />
               <Photo image={images.balanceBoard} ratio="4/3" sizes="(min-width: 1024px) 28vw, 50vw" effect="clip" />
+              <Photo image={images.surfRack} ratio="4/3" sizes="(min-width: 1024px) 28vw, 50vw" effect="clip" position="50% 40%" />
             </div>
           </div>
           <div className="lg:col-span-4 lg:col-start-9 lg:pt-6">
@@ -193,7 +196,7 @@ export default async function Home() {
           </div>
 
           <figure className="mx-auto mt-20 max-w-3xl text-center md:mt-28" data-reveal>
-            <blockquote className="t-h3 italic text-ocean [font-variation-settings:'opsz'_72]">
+            <blockquote className="t-h3 quote-balance mx-auto max-w-[30ch] italic text-ocean [font-variation-settings:'opsz'_72]">
               “Yoga is the journey of the self, through the self, to the self.”
             </blockquote>
             <figcaption className="t-meta mt-4">The Bhagavad Gita</figcaption>
@@ -202,10 +205,11 @@ export default async function Home() {
       </section>
 
       {/* E. The retreat: full-bleed moment ----------------------------------- */}
+      {/* The card sits inside the photo on large screens (no overhang, no empty corner beside it). */}
       <section aria-labelledby="home-retreat" className="relative">
-        <Photo image={images.poolBuddha} ratio="21/9" sizes="100vw" effect="parallax" className="[&>div]:max-md:!aspect-[4/5]" position="50% 40%" />
-        <div className="container-x relative -mt-24 md:-mt-40">
-          <div className="on-dark max-w-xl bg-ocean p-8 text-ivory md:p-12" data-reveal>
+        <Photo image={images.loungeStatues} ratio="21/9" sizes="100vw" effect="parallax" className="[&>div]:max-lg:!aspect-[4/3]" position="35% 50%" />
+        <div className="container-x relative -mt-20 lg:absolute lg:inset-x-0 lg:bottom-12 lg:mt-0">
+          <div className="on-dark max-w-xl bg-ocean p-8 text-ivory md:p-12 lg:ml-auto" data-reveal>
             <Eyebrow tone="lagoon">The retreat</Eyebrow>
             <h2 id="home-retreat" className="t-h2 mt-5">Statues, fountains and a pond with happy fish.</h2>
             <p className="mt-5 text-ivory/80">
@@ -225,9 +229,12 @@ export default async function Home() {
       <section className="section-y" aria-labelledby="home-rooms">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="home-rooms" className="t-h3 max-w-md text-ocean">
-              Three ways to stay, each with an en-suite and an open-air shower.
-            </h2>
+            <div className="max-w-2xl">
+              <Eyebrow>Rooms</Eyebrow>
+              <h2 id="home-rooms" className="t-h2 mt-5 text-ocean">
+                Three ways to stay, each with an open-air shower.
+              </h2>
+            </div>
             <TextLink href="/retreat#rooms" className="text-ocean">
               Compare rooms
             </TextLink>
@@ -236,9 +243,9 @@ export default async function Home() {
             {[
               { img: images.roomDouble, name: "Private Double", meta: "Queen bed · 3 rooms", ratio: "4/5" },
               { img: images.roomTwin, name: "Shared Twin", meta: "Two single beds · 3 rooms", ratio: "4/5" },
-              { img: images.towel, name: "Quadruple", meta: "Bunk + two singles · 1 room", ratio: "4/5" },
-            ].map((r, i) => (
-              <li key={r.name} className={`group ${i === 1 ? "md:mt-16" : ""}`}>
+              { img: images.roomQuad, name: "Quadruple", meta: "Bunk + two singles · 1 room", ratio: "4/5" },
+            ].map((r) => (
+              <li key={r.name} className="group">
                 <Link href="/retreat#rooms" className="block">
                   <Photo image={r.img} ratio={r.ratio} sizes="(min-width: 768px) 31vw, 100vw" zoom effect="clip" className="max-md:[&_div[style]]:!aspect-[4/3]" />
                   <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
@@ -276,6 +283,11 @@ export default async function Home() {
                 </ul>
               </div>
             )}
+            <div className="mt-10 max-lg:hidden">
+              <ButtonLink href="/packages" variant="light">
+                Compare all packages
+              </ButtonLink>
+            </div>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <ul className="border-t border-line-dark">
@@ -286,22 +298,20 @@ export default async function Home() {
                       <p className="font-serif text-sm italic text-lagoon">{p.tagline}</p>
                       <h3 className="mt-2 font-serif text-[2.25rem] leading-none [font-variation-settings:'opsz'_72]">
                         {p.name}
-                        <span aria-hidden className="ml-3 inline-block translate-y-[-0.15em] text-lg text-ivory/40 transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-lagoon">
-                          →
-                        </span>
+                        <ArrowRight aria-hidden strokeWidth={1.5} className="ml-3 inline-block size-5 translate-y-[-0.1em] text-ivory/50 transition-transform duration-500 group-hover:translate-x-1.5 group-hover:text-lagoon" />
                       </h3>
                       <p className="mt-3 max-w-md text-[0.9375rem] text-ivory/75">{p.summary}</p>
                     </div>
                     <p className="md:text-right">
-                      <span className="block text-xs uppercase tracking-[0.14em] text-ivory/70">7 nights from</span>
+                      <span className="block text-[0.8125rem] uppercase tracking-[0.14em] text-ivory/70">7 nights from</span>
                       <span className="mt-1 block text-xl font-semibold">{idr(p.from.idr)}</span>
-                      <span className="block text-sm text-ivory/60">{eur(p.from.eur)} · quadruple room</span>
+                      <span className="block text-sm text-ivory/70">{eur(p.from.eur)} · quadruple room</span>
                     </p>
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3 lg:hidden">
               <ButtonLink href="/packages" variant="light">
                 Compare all packages
               </ButtonLink>
@@ -312,12 +322,9 @@ export default async function Home() {
 
       {/* H. Location -------------------------------------------------------- */}
       <section className="section-y" aria-labelledby="home-location">
-        <div className="container-x grid gap-12 md:grid-cols-12">
-          <div className="grid grid-cols-5 gap-4 md:col-span-6">
-            <Photo image={images.sunset} ratio="2/3" sizes="(min-width: 768px) 30vw, 60vw" className="col-span-3" effect="clip" />
-            <Photo image={images.scooter} ratio="3/4" sizes="(min-width: 768px) 20vw, 40vw" className="col-span-2 mt-20" effect="clip" position="30% 50%" />
-          </div>
-          <div className="md:col-span-5 md:col-start-8 md:self-center">
+        <div className="container-x grid gap-12 md:grid-cols-12 md:items-center">
+          <Photo image={images.sunset} ratio="4/5" sizes="(min-width: 768px) 42vw, 100vw" className="md:col-span-5" effect="clip" position="50% 55%" />
+          <div className="md:col-span-6 md:col-start-7">
             <Eyebrow>Location</Eyebrow>
             <h2 id="home-location" className="t-h2 mt-5 text-ocean" data-reveal>
               A quiet corner of Canggu.
@@ -369,11 +376,17 @@ export default async function Home() {
           <div className="lg:col-span-8">
             <Photo image={images.kitchenTeam} ratio="16/10" sizes="(min-width: 1024px) 64vw, 100vw" effect="clip" caption="The kitchen and housekeeping team." />
           </div>
-          <div className="grid grid-cols-3 gap-4 md:gap-6 lg:col-span-12">
-            <Photo image={images.dinnerCheers} ratio="4/3" sizes="33vw" effect="clip" />
-            <Photo image={images.gazebo} ratio="4/3" sizes="33vw" effect="clip" />
-            <Photo image={images.breakfast} ratio="4/3" sizes="33vw" effect="clip" />
-          </div>
+          <ul className="swipe-row lg:col-span-12">
+            {team.map((m) => (
+              <li key={m.name}>
+                <Link href="/team" className="group block">
+                  <Photo image={m.image} ratio="1/1" sizes="(min-width: 640px) 30vw, 72vw" zoom effect="clip" />
+                  <p className="mt-4 font-serif text-xl text-ocean">{m.name}</p>
+                  <p className="t-meta">{m.role}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -395,7 +408,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <ClosingCta image={images.surfShaka} />
+      <ClosingCta image={images.dinnerCheers} />
       <MotionController />
     </>
   );

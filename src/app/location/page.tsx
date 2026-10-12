@@ -31,8 +31,8 @@ export default function LocationPage() {
           </>
         }
         intro="Fancy stepping into the secluded retreat life while keeping your city comforts? Padonan gives you both."
-        image={images.sunset}
-        imageRatio="21/8"
+        image={images.scooter}
+        imageRatio="21/9"
       >
         <ButtonLink href={site.mapsHref} variant="secondary">
           Padonan on Google Maps
@@ -73,15 +73,15 @@ export default function LocationPage() {
           <dl className="grid gap-px overflow-hidden bg-line-dark sm:grid-cols-3 lg:col-span-8">
             {[
               ["10 min", "Batu Bolong beach", "by car or scooter"],
-              ["10+", "surf spots", "within easy reach of the camp"],
+              ["10+", "Surf spots", "within easy reach of the camp"],
               ["45–60 min", "Ngurah Rai airport", "by private car"],
             ].map(([n, label, note]) => (
-              <div key={label} className="bg-ocean p-6 md:p-8" data-reveal>
-                <dt className="text-[0.9375rem] font-semibold">{label}</dt>
-                <dd className="mt-6">
-                  <span className="block font-serif text-[2.75rem] leading-none text-lagoon [font-variation-settings:'opsz'_96]">{n}</span>
-                  <span className="mt-2 block text-sm text-ivory/65">{note}</span>
-                </dd>
+              <div key={label} className="flex flex-col-reverse justify-end bg-ocean p-6 md:p-8" data-reveal>
+                <dt className="mt-4">
+                  <span className="block text-[0.9375rem] font-semibold">{label}</span>
+                  <span className="mt-1 block text-sm text-ivory/75">{note}</span>
+                </dt>
+                <dd className="font-serif text-[2.75rem] leading-none text-lagoon [font-variation-settings:'opsz'_96]">{n}</dd>
               </div>
             ))}
           </dl>
@@ -89,12 +89,16 @@ export default function LocationPage() {
       </section>
 
       <section className="section-y" aria-labelledby="nature">
-        <div className="container-x grid gap-14 md:grid-cols-12">
-          <div className="grid grid-cols-5 gap-4 md:col-span-6">
-            <Photo image={images.scooter} ratio="3/4" sizes="(min-width: 768px) 28vw, 60vw" className="col-span-3" effect="clip" position="35% 50%" />
-            <Photo image={images.ganesha} ratio="2/3" sizes="(min-width: 768px) 18vw, 40vw" className="col-span-2 mt-20" effect="clip" />
-          </div>
-          <div className="md:col-span-5 md:col-start-8 md:self-center">
+        <div className="container-x grid gap-14 md:grid-cols-12 md:items-center">
+          <Photo
+            image={images.penjor}
+            ratio="4/5"
+            sizes="(min-width: 768px) 42vw, 100vw"
+            className="md:col-span-5"
+            effect="clip"
+            caption="A Balinese village street dressed for a ceremony. Photo: Ruben Hutabarat / Unsplash."
+          />
+          <div className="md:col-span-6 md:col-start-7">
             <Eyebrow>Explore nature</Eyebrow>
             <h2 id="nature" className="t-h2 mt-5 text-ocean" data-reveal>
               Rent a scooter, or just walk out of the gate.
@@ -136,6 +140,10 @@ export default function LocationPage() {
             <h2 id="getting-here" className="t-h2 mt-5 text-ocean">
               We’ll meet you at the airport.
             </h2>
+            <p className="mt-6 text-ink-soft">Transfers, visas and directions, in one place.</p>
+            <TextLink href="/faqs" className="mt-6 text-ocean">
+              More travel questions
+            </TextLink>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <dl className="divide-y divide-line border-y border-line">
@@ -159,21 +167,18 @@ export default function LocationPage() {
               <div className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr]">
                 <dt className="font-semibold">Exact directions</dt>
                 <dd className="text-ink-soft">
-                  <a href={site.whatsappHref} target="_blank" rel="noopener" className="link-underline text-ocean">
+                  <a href={site.whatsappHref} target="_blank" rel="noopener" className="link-underline inline-block py-1 text-ocean">
                     Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
                   </a>{" "}
                   for a map pin before you travel.
                 </dd>
               </div>
             </dl>
-            <TextLink href="/faqs" className="mt-6 text-ocean">
-              More travel questions
-            </TextLink>
           </div>
         </div>
       </section>
 
-      <ClosingCta image={images.surfWalk} title="All together, a place to kick back and live as you like." />
+      <ClosingCta image={images.positivity} title="All together, a place to kick back and live as you like." />
       <MotionController />
     </>
   );
