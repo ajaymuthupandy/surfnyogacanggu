@@ -7,7 +7,11 @@ export async function SiteFooter() {
   const year = await getCurrentYear();
   return (
     <footer className="on-dark bg-ocean-deep text-ivory">
-      <div className="container-x pb-10 pt-20 md:pt-24">
+      {/* Most pages end on the dark closing CTA; the hairline marks where the footer begins. */}
+      <div className="container-x" aria-hidden>
+        <div className="border-t border-line-dark" />
+      </div>
+      <div className="container-x pb-10 pt-14 md:pt-20">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo tone="light" />

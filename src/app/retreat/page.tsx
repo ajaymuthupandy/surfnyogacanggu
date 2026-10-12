@@ -72,13 +72,13 @@ export default function RetreatPage() {
 
       {/* Story */}
       <section className="section-y" aria-labelledby="story">
-        <div className="container-x grid gap-14 md:grid-cols-12 md:items-center">
-          <div className="md:col-span-6">
+        <div className="container-x grid gap-14 md:grid-cols-12 md:items-center md:gap-6">
+          <div className="md:col-span-6 lg:col-span-5">
             <Eyebrow>The Holy Camp</Eyebrow>
             <h2 id="story" className="t-h2 mt-5 text-ocean" data-reveal>
               Still a secret spot in Bali.
             </h2>
-            <div className="prose-body mt-6 text-ink-soft md:pr-8" data-reveal>
+            <div className="prose-body mt-6 text-ink-soft" data-reveal>
               <p>
                 The owner was a sacred healer who created this space for yoga retreats. Everywhere you’ll find spiritual
                 statues, water fountains, tall trees, colourful flowers and a pond with happy fish.
@@ -90,9 +90,10 @@ export default function RetreatPage() {
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:col-span-5 md:col-start-8">
-            <Photo image={images.templeShrine} ratio="2/3" sizes="(min-width: 768px) 20vw, 50vw" effect="clip" />
-            <Photo image={images.buddhaPool} ratio="2/3" sizes="(min-width: 768px) 20vw, 50vw" effect="clip" />
+          {/* Overlapping pair: the shrine leads, the Buddha by the pool crosses its lower corner. */}
+          <div className="photo-overlap md:col-span-6 lg:col-span-5 lg:col-start-8" data-clip-group>
+            <Photo image={images.templeShrine} ratio="4/5" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 38vw, 75vw" effect="clip" />
+            <Photo image={images.buddhaPool} ratio="4/5" sizes="(min-width: 1024px) 20vw, (min-width: 768px) 25vw, 50vw" effect="clip" />
           </div>
         </div>
       </section>
@@ -114,13 +115,14 @@ export default function RetreatPage() {
 
           <div className="mt-16 space-y-20 md:space-y-28">
             {roomList.map((room, i) => (
-              <article key={room.id} id={room.id} className="grid scroll-mt-[calc(var(--header-h)+2rem)] gap-8 md:grid-cols-12 md:gap-6" aria-labelledby={`${room.id}-h`}>
-                {/* Two equal-height photos (room + bathroom/second angle), large enough to read. */}
-                <div className={`grid grid-cols-5 gap-4 self-start md:col-span-7 ${i % 2 ? "md:order-2 md:col-start-6" : ""}`}>
-                  <Photo image={room.images[0]} ratio="4/3" sizes="(min-width: 768px) 34vw, 100vw" className="col-span-5 sm:col-span-3" effect="clip" zoom />
-                  <Photo image={room.images[1]} ratio="auto" sizes="(min-width: 768px) 22vw, 40vw" className="hidden sm:col-span-2 sm:block [&>div]:h-full" effect="clip" />
+              <article key={room.id} id={room.id} className="grid scroll-mt-[calc(var(--header-h)+2rem)] gap-8 lg:grid-cols-12 lg:gap-6" aria-labelledby={`${room.id}-h`}>
+                {/* Two equal-height photos (room + bathroom/second angle), large enough to read.
+                    Photos and copy sit side by side from lg; on tablets the photos run full width above. */}
+                <div className={`frame-gap grid grid-cols-5 self-start lg:col-span-7 ${i % 2 ? "lg:order-2 lg:col-start-6" : ""}`} data-clip-group>
+                  <Photo image={room.images[0]} ratio="4/3" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 60vw, 100vw" className="col-span-5 sm:col-span-3" effect="clip" zoom />
+                  <Photo image={room.images[1]} ratio="auto" sizes="(min-width: 1024px) 22vw, 40vw" className="hidden sm:col-span-2 sm:block" frameClassName="h-full" effect="clip" />
                 </div>
-                <div className={`md:col-span-4 md:self-start ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-9"}`}>
+                <div className={`max-w-2xl lg:col-span-4 lg:self-start ${i % 2 ? "lg:order-1 lg:col-start-1" : "lg:col-start-9"}`}>
                   <p className="font-serif text-sm italic text-jungle">{room.count}</p>
                   <h3 id={`${room.id}-h`} className="t-h3 mt-2 text-ocean">
                     {room.name}
@@ -181,20 +183,23 @@ export default function RetreatPage() {
 
       {/* Food */}
       <section className="section-y" aria-labelledby="food">
-        <div className="container-x grid gap-12 md:grid-cols-12 md:items-center">
-          <div className="md:col-span-7">
-            <Photo image={images.diningSet} ratio="3/2" sizes="(min-width: 768px) 56vw, 100vw" effect="clip" />
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6">
+          <div className="lg:col-span-7">
+            <Photo image={images.diningSet} ratio="3/2" sizes="(min-width: 1024px) 56vw, 100vw" effect="clip" />
           </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <Eyebrow>The food</Eyebrow>
-            <h2 id="food" className="t-h2 mt-5 text-ocean" data-reveal>
-              Cooked here, with a lot of love.
-            </h2>
-            <p className="mt-6 text-ink-soft" data-reveal>
-              Expect many different veggie menus, freshly cooked in our kitchen. Breakfast and dinner are included in
-              every package, and drinking water is free all day.
-            </p>
-            <Photo image={images.breakfast} ratio="4/3" sizes="(min-width: 768px) 30vw, 100vw" className="mt-8" effect="clip" />
+          {/* Tablet: copy and the breakfast detail share a row under the table photo. */}
+          <div className="grid gap-8 md:grid-cols-2 md:items-end md:gap-6 lg:col-span-4 lg:col-start-9 lg:block">
+            <div>
+              <Eyebrow>The food</Eyebrow>
+              <h2 id="food" className="t-h2 mt-5 text-ocean" data-reveal>
+                Cooked here, with a lot of love.
+              </h2>
+              <p className="mt-6 text-ink-soft" data-reveal>
+                Expect many different veggie menus, freshly cooked in our kitchen. Breakfast and dinner are included in
+                every package, and drinking water is free all day.
+              </p>
+            </div>
+            <Photo image={images.breakfast} ratio="4/3" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw" className="lg:mt-8" effect="clip" />
           </div>
         </div>
       </section>

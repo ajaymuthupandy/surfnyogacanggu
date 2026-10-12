@@ -97,7 +97,7 @@ export default function YogaPage() {
           </div>
         </div>
         <div className="container-x mt-16 md:mt-20">
-          <ul className="swipe-row">
+          <ul className="swipe-row" data-clip-group>
             {[
               { img: images.journaling, label: "Journaling" },
               { img: images.headstand, label: "Headstand workshop" },
@@ -131,7 +131,7 @@ export default function YogaPage() {
       </section>
 
       {/* Full-bleed calm moment */}
-      <Photo image={images.shalaTriangle} ratio="21/9" sizes="100vw" effect="parallax" className="[&>div]:max-md:!aspect-[4/3]" position="50% 50%" />
+      <Photo image={images.shalaTriangle} ratio={{ base: "4/3", md: "21/9" }} sizes="100vw" effect="parallax" position="50% 50%" />
 
       {/* Teacher + passes */}
       <section className="section-y" aria-labelledby="passes">

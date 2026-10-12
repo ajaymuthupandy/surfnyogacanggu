@@ -75,7 +75,8 @@ export default function SurfPage() {
       {/* Surf check: full-bleed editorial strip */}
       <section className="on-dark bg-ocean-deep text-ivory" aria-labelledby="surf-check">
         <div className="grid lg:grid-cols-2">
-          <Photo image={images.surfFirstWave} ratio="4/5" sizes="(min-width: 1024px) 50vw, 100vw" effect="parallax" position="50% 35%" className="lg:[&>div]:h-full lg:[&>div]:!aspect-auto" />
+          {/* Below lg a 4/5 portrait filled a whole tablet screen; a landscape crop keeps the copy in reach. */}
+          <Photo image={images.surfFirstWave} ratio={{ base: "3/2", lg: "auto" }} sizes="(min-width: 1024px) 50vw, 100vw" effect="parallax" position="50% 30%" frameClassName="lg:h-full lg:min-h-[36rem]" />
           <div className="container-x flex flex-col justify-center py-20 lg:max-w-[44rem] lg:px-16 xl:px-20">
             <Eyebrow tone="lagoon">Location &amp; surf check</Eyebrow>
             <h2 id="surf-check" className="t-h2 mt-5" data-reveal>
@@ -111,7 +112,7 @@ export default function SurfPage() {
             </p>
           </div>
 
-          <ol className="mt-16 grid gap-10 md:grid-cols-3 md:gap-6">
+          <ol className="mt-[var(--stack-y)] grid gap-10 md:grid-cols-3 md:gap-6" data-clip-group>
             {[
               {
                 img: images.surfDryLand,
@@ -142,8 +143,8 @@ export default function SurfPage() {
 
       {/* Video analysis */}
       <section className="section-y border-y border-line bg-paper" aria-labelledby="video">
-        <div className="container-x grid gap-12 md:grid-cols-12 md:items-center">
-          <div className="md:col-span-5">
+        <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-6">
+          <div className="max-w-2xl lg:col-span-5">
             <Eyebrow>Video analysis &amp; surf theory</Eyebrow>
             <h2 id="video" className="t-h2 mt-5 text-ocean" data-reveal>
               The difference between practising and progressing.
@@ -156,9 +157,10 @@ export default function SurfPage() {
               Video analysis runs day after day, except Saturdays.
             </p>
           </div>
-          <div className="grid grid-cols-5 gap-4 md:col-span-6 md:col-start-7">
-            <Photo image={images.balanceBoard} ratio="4/5" sizes="(min-width: 768px) 28vw, 60vw" className="col-span-3" effect="clip" position="40% 40%" />
-            <Photo image={images.surfRack} ratio="auto" sizes="(min-width: 768px) 18vw, 40vw" className="col-span-2 [&>div]:h-full" effect="clip" />
+          {/* Equal-height pair: the rack photo fills the height set by the training photo. */}
+          <div className="frame-gap grid grid-cols-5 lg:col-span-6 lg:col-start-7" data-clip-group>
+            <Photo image={images.balanceBoard} ratio="4/5" sizes="(min-width: 1024px) 28vw, 60vw" className="col-span-3" effect="clip" position="40% 40%" />
+            <Photo image={images.surfRack} ratio="auto" sizes="(min-width: 1024px) 18vw, 40vw" className="col-span-2" frameClassName="h-full" effect="clip" />
           </div>
         </div>
       </section>

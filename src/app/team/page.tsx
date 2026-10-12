@@ -62,7 +62,7 @@ export default function TeamPage() {
       </section>
 
       <section className="on-dark bg-ocean text-ivory" aria-labelledby="house">
-        <Photo image={houseTeam.image} ratio="2/1" sizes="100vw" className="[&>div]:max-md:!aspect-[4/3]" position="50% 25%" />
+        <Photo image={houseTeam.image} ratio={{ base: "4/3", md: "2/1" }} sizes="100vw" position="50% 25%" />
         <div className="container-x section-y grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="t-eyebrow text-lagoon">{houseTeam.role}</p>

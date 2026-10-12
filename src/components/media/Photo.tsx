@@ -1,13 +1,19 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { Img } from "@/content/images";
 
+/** A crop ratio such as "4/5", or one per breakpoint (md ≥ 768px, lg ≥ 1024px). "auto" lets the frame take its height from the layout. */
+export type Ratio = string | { base: string; md?: string; lg?: string };
+
 type Props = {
   image: Img;
-  /** CSS aspect-ratio for the crop, e.g. "4/5". Defaults to the photo's own ratio. */
-  ratio?: string;
+  /** Crop ratio. Defaults to the photo's own ratio. */
+  ratio?: Ratio;
   sizes: string;
   caption?: string;
   className?: string;
+  /** Classes for the crop frame itself, e.g. a fixed height where the ratio is "auto". */
+  frameClassName?: string;
   imgClassName?: string;
   /** Above-the-fold hero image: load eagerly with high priority. */
   priority?: boolean;
@@ -23,17 +29,20 @@ export function Photo({
   sizes,
   caption,
   className = "",
+  frameClassName = "",
   imgClassName = "",
   priority = false,
   effect = "none",
   zoom = false,
   position,
 }: Props) {
-  const aspect = ratio ?? `${image.width}/${image.height}`;
+  const r = typeof ratio === "object" ? ratio : { base: ratio ?? `${image.width}/${image.height}` };
+  // All three are always set so a frame never inherits another frame's ratio.
+  const vars = { "--ar": r.base, "--ar-md": r.md ?? r.base, "--ar-lg": r.lg ?? r.md ?? r.base } as CSSProperties;
   const frame = (
     <div
-      className={`relative overflow-hidden bg-sand-soft ${zoom ? "img-zoom" : ""}`}
-      style={{ aspectRatio: aspect }}
+      className={`photo-frame relative overflow-hidden bg-sand-soft ${zoom ? "img-zoom" : ""} ${frameClassName}`}
+      style={vars}
       data-clip={effect === "clip" ? "" : undefined}
     >
       <div className="absolute inset-0" data-parallax={effect === "parallax" ? "" : undefined}>

@@ -118,13 +118,15 @@ test.describe("interactions", () => {
 
   test("gallery lightbox opens, pages and closes", async ({ page }) => {
     await page.goto("/retreat");
-    const first = page.getByRole("button", { name: /Open photo/ }).first();
+    const thumbs = page.getByRole("button", { name: /Open photo/ });
+    const total = await thumbs.count();
+    const first = thumbs.first();
     await first.click();
     const viewer = page.getByRole("dialog", { name: "Photo viewer" });
     await expect(viewer).toBeVisible();
-    await expect(viewer).toContainText("1 / 12");
+    await expect(viewer).toContainText(`1 / ${total}`);
     await page.keyboard.press("ArrowRight");
-    await expect(viewer).toContainText("2 / 12");
+    await expect(viewer).toContainText(`2 / ${total}`);
     await page.keyboard.press("Escape");
     await expect(viewer).toBeHidden();
     await expect(first).toBeFocused();

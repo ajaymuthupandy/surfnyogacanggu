@@ -77,10 +77,10 @@ export default async function Home() {
             <div className="hero-photo relative">
               <Photo
                 image={images.surfWalk}
-                ratio="4/5"
+                ratio={{ base: "4/3", lg: "auto" }}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 priority
-                className="max-lg:[&>div]:!aspect-[4/3] lg:[&>div]:!aspect-auto lg:[&>div]:h-[calc(100svh-var(--header-h))] lg:[&>div]:max-h-[56rem] lg:[&>div]:min-h-[34rem]"
+                frameClassName="lg:h-[calc(100svh-var(--header-h))] lg:max-h-[56rem] lg:min-h-[34rem]"
               />
             </div>
             <div className="absolute bottom-6 left-6 hidden w-[36%] shadow-[0_24px_60px_-20px_rgb(15_42_51/0.55)] ring-4 ring-ivory sm:block lg:bottom-10 lg:left-10 lg:w-[34%]">
@@ -92,23 +92,25 @@ export default async function Home() {
 
       {/* B. Introduction ---------------------------------------------------- */}
       <section className="section-y">
-        <div className="container-x grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-8" data-reveal>
+        <div className="container-x">
+          <div className="max-w-[54rem]" data-reveal>
             <Eyebrow>All-inclusive, all year</Eyebrow>
             <p className="t-h2 mt-6 text-ocean">
               Escape the noise without missing the vibe. A tropical home for mindful travellers, surf lovers and
               anyone looking for their people.
             </p>
           </div>
-          <div className="grid gap-10 md:col-span-12 md:grid-cols-12 md:items-center">
+          {/* Side by side only from lg: at tablet width a half-column photo left a void beside the copy.
+              The copy sits on the photo's bottom edge, a shared baseline instead of a floating block. */}
+          <div className="mt-[var(--stack-y)] grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
             <Photo
               image={images.diningShared}
               ratio="3/2"
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="md:col-span-6"
+              sizes="(min-width: 1024px) 56vw, 100vw"
+              className="lg:col-span-7"
               effect="clip"
             />
-            <div className="prose-body measure text-ink-soft md:col-span-5 md:col-start-8" data-reveal>
+            <div className="prose-body measure text-ink-soft lg:col-span-4 lg:col-start-9" data-reveal>
               <p>
                 We keep it to seven rooms (private, shared twin and a quadruple) so the camp stays soulful and relaxed.
                 Days start in the bamboo shala or in the water, and end around the pool or the dinner table.
@@ -130,7 +132,7 @@ export default async function Home() {
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <Photo image={images.surfWhitewater} ratio="3/2" sizes="(min-width: 1024px) 56vw, 100vw" effect="clip" zoom caption="Into the whitewater, with your coach right beside you." />
-            <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6">
+            <div className="frame-gap mt-10 grid grid-cols-2" data-clip-group>
               <Photo image={images.balanceBoard} ratio="4/3" sizes="(min-width: 1024px) 28vw, 50vw" effect="clip" />
               <Photo image={images.surfRack} ratio="4/3" sizes="(min-width: 1024px) 28vw, 50vw" effect="clip" position="50% 40%" />
             </div>
@@ -185,15 +187,17 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-12 gap-4 md:mt-20 md:gap-6">
-            <Photo image={images.morningClass} ratio="16/10" sizes="(min-width: 768px) 58vw, 100vw" className="col-span-12 md:col-span-7" effect="clip" />
-            <div className="col-span-6 md:col-span-3 md:mt-24">
-              <Photo image={images.crowPose} ratio="3/4" sizes="(min-width: 768px) 25vw, 50vw" effect="clip" />
+          {/* Editorial cluster: one wide class photo and two portraits, all sharing a bottom edge.
+              From lg the portraits step down in size, so the tops form a deliberate staircase;
+              below lg the class photo leads and the portraits pair up at equal height. */}
+          <figure className="mt-[var(--stack-y)]" data-clip-group>
+            <div className="frame-gap grid grid-cols-2 lg:grid-cols-12 lg:items-end">
+              <Photo image={images.morningClass} ratio="16/10" sizes="(min-width: 1024px) 56vw, 100vw" className="col-span-2 lg:col-span-7" effect="clip" />
+              <Photo image={images.crowPose} ratio={{ base: "4/5", lg: "3/4" }} sizes="(min-width: 1024px) 24vw, 50vw" className="lg:col-span-3" effect="clip" />
+              <Photo image={images.malaMaking} ratio={{ base: "4/5", lg: "3/4" }} sizes="(min-width: 1024px) 16vw, 50vw" className="lg:col-span-2" effect="clip" />
             </div>
-            <div className="col-span-6 md:col-span-2 md:mt-48">
-              <Photo image={images.malaMaking} ratio="2/3" sizes="(min-width: 768px) 17vw, 50vw" effect="clip" caption="Mala making, Monday 5pm." />
-            </div>
-          </div>
+            <figcaption className="t-caption mt-3 text-right">Mala making, Monday 5pm.</figcaption>
+          </figure>
 
           <figure className="mx-auto mt-20 max-w-3xl text-center md:mt-28" data-reveal>
             <blockquote className="t-h3 quote-balance mx-auto max-w-[30ch] italic text-ocean [font-variation-settings:'opsz'_72]">
@@ -207,7 +211,7 @@ export default async function Home() {
       {/* E. The retreat: full-bleed moment ----------------------------------- */}
       {/* The card sits inside the photo on large screens (no overhang, no empty corner beside it). */}
       <section aria-labelledby="home-retreat" className="relative">
-        <Photo image={images.loungeStatues} ratio="21/9" sizes="100vw" effect="parallax" className="[&>div]:max-lg:!aspect-[4/3]" position="35% 50%" />
+        <Photo image={images.loungeStatues} ratio={{ base: "4/3", lg: "21/9" }} sizes="100vw" effect="parallax" position="35% 50%" />
         <div className="container-x relative -mt-20 lg:absolute lg:inset-x-0 lg:bottom-12 lg:mt-0">
           <div className="on-dark max-w-xl bg-ocean p-8 text-ivory md:p-12 lg:ml-auto" data-reveal>
             <Eyebrow tone="lagoon">The retreat</Eyebrow>
@@ -239,7 +243,8 @@ export default async function Home() {
               Compare rooms
             </TextLink>
           </div>
-          <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+          {/* Swipe row on phones (three full-height room photos stacked made a very long scroll). */}
+          <ul className="swipe-row mt-[var(--stack-y)]" data-clip-group>
             {[
               { img: images.roomDouble, name: "Private Double", meta: "Queen bed · 3 rooms", ratio: "4/5" },
               { img: images.roomTwin, name: "Shared Twin", meta: "Two single beds · 3 rooms", ratio: "4/5" },
@@ -247,10 +252,11 @@ export default async function Home() {
             ].map((r) => (
               <li key={r.name} className="group">
                 <Link href="/retreat#rooms" className="block">
-                  <Photo image={r.img} ratio={r.ratio} sizes="(min-width: 768px) 31vw, 100vw" zoom effect="clip" className="max-md:[&_div[style]]:!aspect-[4/3]" />
-                  <div className="mt-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
+                  <Photo image={r.img} ratio={r.ratio} sizes="(min-width: 640px) 31vw, 72vw" zoom effect="clip" />
+                  {/* Name and details stack until there is room for one line, so all three cards match. */}
+                  <div className="mt-4 border-b border-line pb-3 xl:flex xl:items-baseline xl:justify-between xl:gap-4">
                     <h3 className="t-h4 group-hover:text-ocean">{r.name}</h3>
-                    <p className="t-meta">{r.meta}</p>
+                    <p className="t-meta mt-0.5 xl:mt-0">{r.meta}</p>
                   </div>
                 </Link>
               </li>
@@ -323,7 +329,7 @@ export default async function Home() {
       {/* H. Location -------------------------------------------------------- */}
       <section className="section-y" aria-labelledby="home-location">
         <div className="container-x grid gap-12 md:grid-cols-12 md:items-center">
-          <Photo image={images.sunset} ratio="4/5" sizes="(min-width: 768px) 42vw, 100vw" className="md:col-span-5" effect="clip" position="50% 55%" />
+          <Photo image={images.sunset} ratio={{ base: "3/2", md: "4/5" }} sizes="(min-width: 768px) 42vw, 100vw" className="md:col-span-5" effect="clip" position="50% 45%" />
           <div className="md:col-span-6 md:col-start-7">
             <Eyebrow>Location</Eyebrow>
             <h2 id="home-location" className="t-h2 mt-5 text-ocean" data-reveal>
@@ -376,7 +382,7 @@ export default async function Home() {
           <div className="lg:col-span-8">
             <Photo image={images.kitchenTeam} ratio="16/10" sizes="(min-width: 1024px) 64vw, 100vw" effect="clip" caption="The kitchen and housekeeping team." />
           </div>
-          <ul className="swipe-row lg:col-span-12">
+          <ul className="swipe-row lg:col-span-12" data-clip-group>
             {team.map((m) => (
               <li key={m.name}>
                 <Link href="/team" className="group block">

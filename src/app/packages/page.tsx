@@ -149,7 +149,7 @@ export default async function PackagesPage() {
       {/* Rooms reminder */}
       <section className="section-y" aria-labelledby="rooms-note">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:items-center">
-          <ul className="swipe-row lg:col-span-7 lg:!gap-5">
+          <ul className="swipe-row lg:col-span-7" data-clip-group>
             {[
               { img: images.roomDouble, name: "Private Double" },
               { img: images.roomTwin, name: "Shared Twin" },

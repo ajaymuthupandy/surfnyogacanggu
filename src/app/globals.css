@@ -39,6 +39,12 @@
   --gutter: clamp(1rem, 4vw, 3rem);
   --header-h: 4.25rem;
   --section-y: clamp(4rem, 8vw, 6.5rem);
+  /* Space between a section's heading block and its image composition */
+  --stack-y: clamp(2.5rem, 5vw, 4.5rem);
+  /* Gap inside image groups (pairs, clusters, rows) */
+  --frame-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  /* Motion: mirrored in MotionController (seconds there) */
+  --dur-reveal: 0.9s;
   color-scheme: light;
 }
 
@@ -230,6 +236,50 @@
 
   .hairline {
     border-color: var(--color-line);
+  }
+
+  /* Image frames: the ratio is reserved before the photo loads, so nothing shifts. Set per breakpoint by <Photo>. */
+  .photo-frame {
+    aspect-ratio: var(--ar);
+  }
+  @media (min-width: 48rem) {
+    .photo-frame {
+      aspect-ratio: var(--ar-md);
+    }
+  }
+  @media (min-width: 64rem) {
+    .photo-frame {
+      aspect-ratio: var(--ar-lg);
+    }
+  }
+
+  .frame-gap {
+    gap: var(--frame-gap);
+  }
+
+  /* Two photos that overlap on a shared grid: the lead image top-right, the detail image
+     crossing its lower-left corner. Grid placement (not absolute positioning) keeps the
+     composition's full height in the layout. */
+  .photo-overlap {
+    --drop: clamp(2rem, 6vw, 4.5rem);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-bottom: var(--drop);
+  }
+  .photo-overlap > * {
+    grid-row: 1;
+  }
+  .photo-overlap > :first-child {
+    grid-column: 4 / -1;
+  }
+  .photo-overlap > :last-child {
+    grid-column: 1 / 7;
+    align-self: end;
+    /* Hangs below the lead photo by --drop; the container's padding reserves that space. */
+    margin-bottom: calc(var(--drop) * -1);
+    position: relative;
+    /* Ivory keyline separates the two photos where they meet */
+    outline: clamp(4px, 0.6vw, 8px) solid var(--color-ivory);
   }
 
   /* Native select with a drawn chevron (kept here: an inline SVG in a utility class breaks on its spaces) */

@@ -47,7 +47,7 @@ export function PageHero({
       </div>
       {image && (
         <div className="container-x mt-12 md:mt-16">
-          <Photo image={image} ratio={imageRatio} sizes="(min-width: 1440px) 1344px, 100vw" priority className="[&>div]:max-md:!aspect-[4/3]" />
+          <Photo image={image} ratio={{ base: "4/3", md: imageRatio }} sizes="(min-width: 1440px) 1344px, 100vw" priority />
         </div>
       )}
     </section>
@@ -71,10 +71,10 @@ export function ClosingCta({
       {/* Phones: the photo is a clear strip above the text. From md: it fills the right side, with the
           text side kept solid so the copy never sits on a busy image. */}
       <div className="relative aspect-[16/9] md:absolute md:inset-y-0 md:right-0 md:-z-10 md:aspect-auto md:w-[62%]" aria-hidden>
-        <Photo image={image} ratio="auto" sizes="(min-width: 768px) 62vw, 100vw" className="h-full [&>div]:h-full" />
+        <Photo image={image} ratio="auto" sizes="(min-width: 768px) 62vw, 100vw" className="h-full" frameClassName="h-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-ocean-deep via-transparent to-transparent md:bg-gradient-to-r md:from-ocean-deep md:via-ocean-deep/40 md:to-transparent" />
       </div>
-      <div className="container-x grid gap-10 pb-20 pt-8 md:grid-cols-12 md:py-28">
+      <div className="container-x grid gap-10 pb-14 pt-8 md:grid-cols-12 md:pb-24 md:pt-28">
         <div className="md:col-span-6 lg:col-span-5" data-reveal>
           <Eyebrow tone="lagoon">Book your stay</Eyebrow>
           <h2 className="t-h2 mt-5">{title}</h2>
