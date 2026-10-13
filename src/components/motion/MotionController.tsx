@@ -28,11 +28,14 @@ export function MotionController() {
     let cleanup: (() => void) | undefined;
     let cancelled = false;
     // GSAP is loaded after hydration so it never competes with first paint.
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
-      cleanup = init(gsap, ScrollTrigger);
-    });
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger"), import("lenis")]).then(
+      ([{ default: gsap }, { ScrollTrigger }, { default: Lenis }]) => {
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
+        smoothScroll(gsap, ScrollTrigger, Lenis);
+        cleanup = init(gsap, ScrollTrigger);
+      },
+    );
     return () => {
       cancelled = true;
       cleanup?.();
@@ -44,6 +47,24 @@ export function MotionController() {
 
 type Gsap = typeof import("gsap").default;
 type ST = typeof import("gsap/ScrollTrigger").ScrollTrigger;
+type LenisCtor = typeof import("lenis").default;
+
+/**
+ * Mouse wheels move the page in coarse notches, so every scrubbed effect stepped with them.
+ * Lenis eases wheel input into a continuous glide, driven by GSAP's own ticker so ScrollTrigger
+ * reads the same frame. Touch keeps native scrolling. Created once and kept across routes.
+ */
+let lenis: InstanceType<LenisCtor> | undefined;
+function smoothScroll(gsap: Gsap, ScrollTrigger: ST, Lenis: LenisCtor) {
+  if (lenis || !window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover)").matches) return;
+  // anchors: in-page links glide too (respecting scroll-padding-top); autoToggle: pauses while
+  // something sets overflow:hidden on <html>; allowNestedScroll: scrollable panels keep the wheel;
+  // stopInertiaOnNavigate: a route change never inherits a glide from the previous page.
+  lenis = new Lenis({ lerp: 0.1, anchors: true, autoToggle: true, allowNestedScroll: true, stopInertiaOnNavigate: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((time) => lenis?.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
 
 const DUR = 1.1;
 const from: Record<string, gsap.TweenVars> = {
@@ -109,10 +130,12 @@ function init(gsap: Gsap, ScrollTrigger: ST) {
           const imgs = el.querySelectorAll("img");
           const copy = kind === "curtain" ? el.querySelectorAll(".tile h3, .tile-rule, .tile p") : [];
           gsap.set(el, { opacity: 1, clipPath: clip });
+          // .tile img has a CSS transform transition for hover; it would lag every GSAP frame.
+          gsap.set(imgs, { transition: "none" });
           if (copy.length) gsap.set(copy, { opacity: 0, y: 24 });
           const tl = entrance(el, delay, "top 92%")
             .to(el, { clipPath: CLIP_FULL, duration: 1.25, ease: "expo.inOut", clearProps: "clipPath" })
-            .fromTo(imgs, { scale: 1.28 }, { scale: 1, duration: 1.7, ease: "power3.out", clearProps: "transform" }, 0);
+            .fromTo(imgs, { scale: 1.28 }, { scale: 1, duration: 1.7, ease: "power3.out", clearProps: "transform,transition" }, 0);
           if (copy.length) tl.to(copy, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, clearProps: "transform" }, 0.65);
           return;
         }
@@ -196,16 +219,16 @@ function init(gsap: Gsap, ScrollTrigger: ST) {
           gsap.fromTo(
             layer,
             { yPercent: -7 },
-            { yPercent: 7, ease: "none", scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: true } },
+            { yPercent: 7, ease: "none", scrollTrigger: { trigger: layer.parentElement, start: "top bottom", end: "bottom top", scrub: 0.3 } },
           );
         });
         visible("[data-parallax-hero]").forEach((layer) => {
           const hero = layer.parentElement;
-          gsap.to(layer, { yPercent: 18, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
+          gsap.to(layer, { yPercent: 18, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.3 } });
           // The headline lifts away and fades faster than the photo moves, for depth.
           const content = hero?.querySelectorAll("[data-hero-content], .scroll-cue");
           if (content?.length) {
-            gsap.to(content, { y: -90, opacity: 0, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom 15%", scrub: true } });
+            gsap.to(content, { y: -90, opacity: 0, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom 15%", scrub: 0.3 } });
           }
         });
       }
