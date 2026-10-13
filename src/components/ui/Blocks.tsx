@@ -340,7 +340,7 @@ export function Marquee({ words }: { words: string[] }) {
     </div>
   );
   return (
-    <div aria-hidden data-marquee className="overflow-hidden border-y border-line py-7 md:py-10">
+    <div aria-hidden data-marquee className="overflow-hidden border-y border-line bg-sand py-7 md:py-10">
       <div data-marquee-track className="flex w-max">{[0, 1].map(run)}</div>
     </div>
   );
