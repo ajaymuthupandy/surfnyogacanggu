@@ -124,14 +124,19 @@ export const pageTiles: Record<TileKey, Tile> = {
 /**
  * Offers from the live site's announcement bar (Oct 2026).
  * `until` hides an offer automatically after that date (pages revalidate daily).
+ * `kind` picks the icon on the home page; `badge` puts a short tag on the booking photo.
  */
-export const offers: { title: string; detail?: string; until?: string }[] = [
-  { title: "Free airport pickup", detail: "With stays of 7 nights or more." },
-  { title: "Free massage", detail: "With a minimum 9-night stay." },
+export type Offer = { title: string; detail?: string; until?: string; kind: "transfer" | "wellness" | "discount"; badge?: string };
+
+export const offers: Offer[] = [
+  { title: "Free airport pickup", detail: "With stays of 7 nights or more.", kind: "transfer" },
+  { title: "Free massage", detail: "With a minimum 9-night stay.", kind: "wellness" },
   {
     title: "October: 25% off stays this month",
     detail: "Use code BALIWAVES. Minimum booking amount IDR 10,500,000.",
     until: "2026-10-31",
+    kind: "discount",
+    badge: "October offer · 25% off",
   },
 ];
 

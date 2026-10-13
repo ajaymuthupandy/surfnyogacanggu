@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { AtSign, Mail, Phone } from "lucide-react";
+import { ArrowRight, AtSign, Flower2, Mail, Phone, Plane, Tag, type LucideIcon } from "lucide-react";
 import { MotionController } from "@/components/motion/MotionController";
 import { ButtonLink } from "@/components/ui/Button";
 import { InfoColumns, Intro, Marquee, PageHero, PhotoBand, SectionTitle, Tiles } from "@/components/ui/Blocks";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { images } from "@/content/images";
-import { pageTiles, site, socials } from "@/content/site";
+import { pageTiles, site, socials, type Offer } from "@/content/site";
 import { getActiveOffers } from "@/lib/cached";
 
 export const metadata: Metadata = {
@@ -16,10 +16,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const offerIcons: Record<Offer["kind"], LucideIcon> = { transfer: Plane, wellness: Flower2, discount: Tag };
+
 const instagram = [images.surfShaka, images.crowPose, images.poolDeck, images.surfFirstWave, images.malaMaking, images.buddhaPool];
 
 export default async function Home() {
   const offers = await getActiveOffers();
+  const badge = offers.find((o) => o.badge)?.badge;
   const instagramHref = socials.find((s) => s.label === "Instagram")!.href;
 
   return (
@@ -58,27 +61,57 @@ export default async function Home() {
 
       <Marquee words={["Surf", "Yoga", "Community", "Canggu", "Bali"]} />
 
-      <section className="section-y text-center" aria-labelledby="ready">
-        <div className="container-x" data-reveal="up">
-          <SectionTitle id="ready">
-            Ready to book
-            <br />
-            your surf camp &amp; yoga retreat?
-          </SectionTitle>
-          <Intro>
-            <p>Just click through our easy step-by-step booking system and make it happen.</p>
-          </Intro>
-          {offers.length > 0 && (
-            <ul className="mx-auto mt-6 max-w-[40rem] space-y-1 text-[0.9375rem]">
-              {offers.map((o) => (
-                <li key={o.title}>
-                  <strong className="font-semibold uppercase tracking-[0.04em] text-deep">{o.title}</strong> {o.detail}
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className="mt-8">
-            <ButtonLink href="/packages">See our packages</ButtonLink>
+      <section className="section-y" aria-labelledby="ready">
+        <div className="container-x grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+          <div data-reveal="up">
+            <p className="flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-sea-deep">
+              Book your experience
+              <span aria-hidden className="h-px w-8 bg-lagoon" />
+            </p>
+            <SectionTitle id="ready" align="left" className="mt-4">
+              Ready to book your surf camp &amp; yoga retreat?
+            </SectionTitle>
+            <p className="mt-6 max-w-[30rem]">Just click through our easy step-by-step booking system and make it happen.</p>
+            {offers.length > 0 && (
+              <ul className="mt-8 divide-y divide-line border-y border-line">
+                {offers.map((o) => {
+                  const Icon = offerIcons[o.kind];
+                  return (
+                    <li key={o.title} className="flex items-start gap-4 py-4">
+                      <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-foam text-deep">
+                        <Icon className="size-5" strokeWidth={1.6} />
+                      </span>
+                      <div>
+                        <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.06em] text-deep">{o.title}</p>
+                        {o.detail && <p className="mt-0.5 text-[0.875rem] leading-snug">{o.detail}</p>}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            <div className="mt-8">
+              <ButtonLink href="/packages">
+                See our packages
+                <ArrowRight aria-hidden className="size-4" strokeWidth={2} />
+              </ButtonLink>
+            </div>
+          </div>
+          <div data-reveal="wipe-right" className="relative aspect-[4/5] overflow-hidden bg-mist sm:aspect-[4/3] lg:aspect-[5/6]">
+            <Image
+              src={images.surfWalk.src}
+              alt={images.surfWalk.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+              style={{ objectPosition: images.surfWalk.position }}
+            />
+            {badge && (
+              <p className="absolute right-4 top-4 inline-flex items-center gap-2 bg-deep px-4 py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_6px_18px_rgb(0_0_0/0.18)]">
+                <Tag aria-hidden className="size-4" strokeWidth={1.8} />
+                {badge}
+              </p>
+            )}
           </div>
         </div>
       </section>
