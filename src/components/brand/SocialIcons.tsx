@@ -1,6 +1,6 @@
 import { socials } from "@/content/site";
 
-function Glyph({ label }: { label: string }) {
+export function SocialGlyph({ label }: { label: string }) {
   if (label === "Instagram")
     return (
       <svg aria-hidden viewBox="0 0 24 24" className="size-[0.95em]" fill="none" stroke="currentColor" strokeWidth="2">
@@ -34,7 +34,7 @@ export function SocialIcons({ className = "", circle = "bg-white text-deep hover
             rel="noopener"
             className={`inline-flex size-8 items-center justify-center rounded-full text-[0.95rem] transition-colors ${circle}`}
           >
-            <Glyph label={s.label} />
+            <SocialGlyph label={s.label} />
             <span className="sr-only">{s.label} (opens in a new tab)</span>
           </a>
         </li>

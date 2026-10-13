@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, AtSign, Flower2, Mail, Phone, Plane, Tag, type LucideIcon } from "lucide-react";
+import { PalmFrond } from "@/components/brand/PalmFrond";
+import { SocialGlyph } from "@/components/brand/SocialIcons";
 import { MotionController } from "@/components/motion/MotionController";
 import { ButtonLink } from "@/components/ui/Button";
 import { InfoColumns, Intro, Marquee, PageHero, PhotoBand, SectionTitle, Tiles } from "@/components/ui/Blocks";
@@ -18,7 +20,16 @@ export const metadata: Metadata = {
 
 const offerIcons: Record<Offer["kind"], LucideIcon> = { transfer: Plane, wellness: Flower2, discount: Tag };
 
-const instagram = [images.surfShaka, images.crowPose, images.poolDeck, images.surfFirstWave, images.malaMaking, images.buddhaPool];
+/** Strip photos with relative widths, mirroring the mockup's uneven rhythm (the seventh shows on desktop only). */
+const instagram = [
+  { img: images.surfShaka, grow: 245 },
+  { img: images.shalaSeated, grow: 255 },
+  { img: images.oracleCards, grow: 212 },
+  { img: images.sunset, grow: 237 },
+  { img: images.journaling, grow: 192 },
+  { img: images.crowPose, grow: 218 },
+  { img: images.towel, grow: 188 },
+];
 
 export default async function Home() {
   const offers = await getActiveOffers();
@@ -133,20 +144,23 @@ export default async function Home() {
         </div>
       </PhotoBand>
 
-      <section className="section-y" aria-labelledby="instagram">
-        <div className="container-x">
-          <div data-reveal="up">
-            <SectionTitle id="instagram">Find us on Instagram</SectionTitle>
-          </div>
-          <ul className="mt-10 grid grid-cols-3 gap-1.5 md:grid-cols-6">
-            {instagram.map((img, i) => (
-              <li key={img.src} data-reveal="zoom" data-delay={i * 0.08}>
-                <a href={instagramHref} target="_blank" rel="noopener" className="group relative block aspect-square overflow-hidden bg-mist">
+      <section className="bg-sand py-[clamp(3rem,7vw,6rem)]" aria-labelledby="instagram">
+        <div className="flex flex-col gap-[3px] bg-white lg:h-[clamp(22rem,26vw,28rem)] lg:flex-row">
+          <ul className="grid grid-cols-3 gap-[3px] lg:flex lg:flex-[1_1_76%]">
+            {instagram.map(({ img, grow }, i) => (
+              <li
+                key={img.src}
+                className={`relative aspect-[3/4] lg:aspect-auto ${i === instagram.length - 1 ? "hidden lg:block" : ""}`}
+                style={{ flex: `${grow} 1 0` }}
+                data-reveal="zoom"
+                data-delay={i * 0.06}
+              >
+                <a href={instagramHref} target="_blank" rel="noopener" className="group absolute inset-0 block overflow-hidden bg-mist">
                   <Image
                     src={img.src}
                     alt={img.alt}
                     fill
-                    sizes="(min-width: 768px) 16vw, 33vw"
+                    sizes="(min-width: 1024px) 13vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     style={{ objectPosition: img.position }}
                   />
@@ -156,10 +170,31 @@ export default async function Home() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 text-center">
-            <ButtonLink href={instagramHref} variant="outline">
-              Follow {site.instagramHandle}
-            </ButtonLink>
+          <div className="on-dark relative isolate flex flex-col justify-center overflow-hidden bg-slate px-[var(--gutter)] py-12 text-white lg:flex-[0_0_24%] lg:px-[clamp(1.75rem,2.6vw,3rem)] lg:py-0">
+            <PalmFrond className="pointer-events-none absolute -right-16 top-1/2 -z-10 w-64 -translate-y-1/2 rotate-[-75deg] text-white/10" />
+            <p className="flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-white/85" data-reveal="up">
+              Follow our journey
+              <span aria-hidden className="h-px w-10 bg-white/70" />
+            </p>
+            <h2 id="instagram" className="t-title mt-4 text-[clamp(1.5rem,1.1rem+1.2vw,2.1rem)] leading-[1.15] text-white" data-reveal="up">
+              Find us on Instagram
+            </h2>
+            <svg aria-hidden viewBox="0 0 40 10" className="mt-4 w-10 text-white/85" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M2 6c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0" />
+            </svg>
+            <a
+              href={instagramHref}
+              target="_blank"
+              rel="noopener"
+              className="group mt-7 inline-flex min-h-14 w-full max-w-[22rem] items-center gap-3 bg-white px-4 text-slate xl:px-5 transition-colors hover:bg-foam"
+            >
+              <span className="shrink-0 text-[1.35rem]">
+                <SocialGlyph label="Instagram" />
+              </span>
+              <span className="flex-1 text-[0.75rem] font-semibold uppercase tracking-[0.12em]">{site.instagramHandle}</span>
+              <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.8} />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </section>
