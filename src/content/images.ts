@@ -21,6 +21,8 @@ const img = (name: string, width: number, height: number, alt: string, position?
 });
 
 export const images = {
+  // Coast
+  oceanRocks: img("ocean-rocks-band", 1201, 145, "Turquoise water breaking white over dark rocks along the Bali coast", "50% 50%"),
   // Surf
   surfWalk: img("surf-walk-to-the-water", 800, 1200, "Two surfers carrying their boards across dark sand towards the ocean under a blue sky", "50% 60%"),
   surfWhitewater: img("surf-coaching-whitewater", 1500, 846, "A coach pushes a student into the whitewater on a blue soft-top board", "45% 55%"),

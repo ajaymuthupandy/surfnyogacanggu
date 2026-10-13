@@ -164,16 +164,24 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section-y border-t border-line bg-mist" aria-labelledby="get-in-touch">
+      <div aria-hidden className="relative h-[clamp(6.5rem,12vw,11rem)] overflow-hidden bg-mist" data-reveal="wipe-right">
+        <Image src={images.oceanRocks.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: images.oceanRocks.position }} />
+      </div>
+
+      <section className="bg-sand py-12 md:py-14" aria-labelledby="get-in-touch">
         <div className="container-x">
           <div data-reveal="up">
-            <SectionTitle id="get-in-touch">Get in touch</SectionTitle>
+            <SectionTitle id="get-in-touch" tone="slate">
+              Get in touch
+            </SectionTitle>
             <Intro>
               <p>Have any questions you would like to ask us? Get in touch!</p>
             </Intro>
           </div>
-          <div className="mt-12">
+          <div className="mx-auto mt-8 max-w-[62rem]">
             <InfoColumns
+              divided
+              tone="slate"
               items={[
                 { icon: Phone, label: "WhatsApp", value: site.phoneDisplay, href: site.whatsappHref },
                 { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },

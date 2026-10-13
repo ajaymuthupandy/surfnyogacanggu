@@ -37,10 +37,10 @@ export function SectionTitle({
   as?: "h1" | "h2" | "h3";
   align?: "center" | "left" | "right";
   size?: "section" | "row";
-  tone?: "teal" | "white";
+  tone?: "teal" | "white" | "slate";
   className?: string;
 }) {
-  const color = tone === "white" ? "text-white" : "text-teal";
+  const color = tone === "white" ? "text-white" : tone === "slate" ? "text-slate" : "text-teal";
   const alignCls = align === "center" ? "text-center items-center" : align === "right" ? "text-right items-end" : "text-left items-start";
   return (
     <div className={`flex flex-col ${alignCls} ${className}`}>
@@ -282,23 +282,32 @@ export function ReadyCta({
 /** Centred icon columns (phone, email, Instagram; getting here). */
 export function InfoColumns({
   items,
+  divided = false,
+  tone = "deep",
 }: {
   items: { icon: LucideIcon; label: string; value: ReactNode; href?: string; note?: string }[];
+  /** Thin vertical rules between columns (from sm up). */
+  divided?: boolean;
+  tone?: "deep" | "slate";
 }) {
+  const ink = tone === "slate" ? "text-slate" : "text-deep";
+  const iconInk = tone === "slate" ? "text-slate" : "text-teal";
   return (
-    <ul className={`grid gap-10 text-center ${items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+    <ul
+      className={`grid gap-10 text-center ${items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} ${divided ? "sm:gap-0 sm:[&>li+li]:border-l sm:[&>li+li]:border-[#cfd3d1] sm:[&>li]:px-6" : ""}`}
+    >
       {items.map(({ icon: Icon, label, value, href, note }, i) => {
         const external = href?.startsWith("http");
         return (
           <li key={label} data-reveal="up" data-delay={i * 0.12}>
-            <Icon aria-hidden className="mx-auto size-6 text-teal" strokeWidth={1.5} />
-            <h3 className="t-label mt-4 text-deep">{label}</h3>
+            <Icon aria-hidden className={`mx-auto size-6 ${iconInk}`} strokeWidth={1.5} />
+            <h3 className={`t-label mt-4 ${ink}`}>{label}</h3>
             <p className="mt-2 text-[0.9375rem]">
               {href ? (
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                  className="inline-flex min-h-11 items-center text-deep hover:underline"
+                  className={`inline-flex min-h-11 items-center ${ink} hover:underline`}
                 >
                   {value}
                   {external && <span className="sr-only"> (opens in a new tab)</span>}
