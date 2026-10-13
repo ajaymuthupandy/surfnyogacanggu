@@ -3,7 +3,8 @@ import Image from "next/image";
 import { AtSign, Mail, Phone } from "lucide-react";
 import { MotionController } from "@/components/motion/MotionController";
 import { ButtonLink } from "@/components/ui/Button";
-import { InfoColumns, Intro, PageHero, PhotoBand, SectionTitle, Tiles } from "@/components/ui/Blocks";
+import { InfoColumns, Intro, Marquee, PageHero, PhotoBand, SectionTitle, Tiles } from "@/components/ui/Blocks";
+import { SplitWords } from "@/components/motion/SplitWords";
 import { images } from "@/content/images";
 import { pageTiles, site, socials } from "@/content/site";
 import { getActiveOffers } from "@/lib/cached";
@@ -55,7 +56,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="pb-[var(--section-y)] text-center" aria-labelledby="ready">
+      <Marquee words={["Surf", "Yoga", "Community", "Canggu", "Bali"]} />
+
+      <section className="section-y text-center" aria-labelledby="ready">
         <div className="container-x" data-reveal="up">
           <SectionTitle id="ready">
             Ready to book
@@ -82,7 +85,9 @@ export default async function Home() {
 
       <PhotoBand image={images.kitchenTeam} position="50% 35%" label="Our team">
         <div className="mx-auto max-w-[44rem]" data-reveal="up">
-          <h2 className="t-title t-section text-white">Some of the friendly faces you will meet</h2>
+          <h2 data-split className="t-title t-section text-white">
+            <SplitWords>Some of the friendly faces you will meet</SplitWords>
+          </h2>
           <p className="mt-5 text-white/95">
             Our team is made up of different nationalities from many walks of life, which makes our camp vibe the most
             colourful one.
@@ -102,7 +107,7 @@ export default async function Home() {
           </div>
           <ul className="mt-10 grid grid-cols-3 gap-1.5 md:grid-cols-6">
             {instagram.map((img, i) => (
-              <li key={img.src} data-reveal="fade" data-delay={i * 0.08}>
+              <li key={img.src} data-reveal="zoom" data-delay={i * 0.08}>
                 <a href={instagramHref} target="_blank" rel="noopener" className="group relative block aspect-square overflow-hidden bg-mist">
                   <Image
                     src={img.src}

@@ -16,6 +16,7 @@ import { booking, primaryNav, secondaryNav, site } from "@/content/site";
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -24,8 +25,15 @@ export function SiteHeader() {
 
   useEffect(() => {
     let ticking = false;
+    let lastY = window.scrollY;
+    // Below the hero, the bar tucks away while reading down and returns on any scroll up.
     const update = () => {
-      setScrolled(window.scrollY > 40);
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      if (Math.abs(y - lastY) > 8) {
+        setTucked(y > lastY && y > 480);
+        lastY = y;
+      }
       ticking = false;
     };
     const onScroll = () => {
@@ -103,6 +111,7 @@ export function SiteHeader() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
   const solid = scrolled || open;
+  const hide = tucked && !open && !moreOpen;
   const moreActive = secondaryNav.some((i) => isActive(i.href));
   const link = `relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] font-medium transition-colors xl:px-3 ${
     solid ? "text-heading hover:text-deep aria-[current=page]:text-deep" : "text-white/90 hover:text-white aria-[current=page]:text-white aria-[current=page]:font-semibold"
@@ -110,9 +119,10 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+      onFocusCapture={() => setTucked(false)}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,translate] duration-500 ease-[var(--ease-out-soft)] ${
         solid ? "bg-white shadow-[0_2px_14px_rgb(0_0_0/0.08)]" : "bg-transparent"
-      }`}
+      } ${hide ? "-translate-y-full shadow-none" : ""}`}
     >
       {/* Social bar: only at the top of the page on large screens */}
       <div className={`hidden border-b border-white/40 lg:block ${solid ? "lg:hidden" : ""}`}>

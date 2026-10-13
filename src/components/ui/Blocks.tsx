@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Quote, type LucideIcon } from "lucide-react";
 import { ButtonLink } from "./Button";
 import { Photo } from "@/components/media/Photo";
+import { SplitWords } from "@/components/motion/SplitWords";
 import type { Img } from "@/content/images";
 import { pageTiles, type TileKey } from "@/content/site";
 
@@ -11,6 +12,7 @@ export function Wave({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 36 8" width="36" height="8" fill="none" className={className}>
       <path
+        pathLength={1}
         d="M1 4.5c2.8-3.2 5.2-3.2 8 0s5.2 3.2 8 0 5.2-3.2 8 0 5.2 3.2 8 0"
         stroke="currentColor"
         strokeWidth="1.6"
@@ -42,10 +44,10 @@ export function SectionTitle({
   const alignCls = align === "center" ? "text-center items-center" : align === "right" ? "text-right items-end" : "text-left items-start";
   return (
     <div className={`flex flex-col ${alignCls} ${className}`}>
-      <H id={id} className={`t-title ${size === "row" ? "t-row" : "t-section"} ${color}`}>
-        {children}
+      <H id={id} data-split className={`t-title ${size === "row" ? "t-row" : "t-section"} ${color}`}>
+        <SplitWords>{children}</SplitWords>
       </H>
-      <Wave className={`mt-3 ${tone === "white" ? "text-white" : "text-lagoon"}`} />
+      <Wave className={`wave-draw mt-3 ${tone === "white" ? "text-white" : "text-lagoon"}`} />
     </div>
   );
 }
@@ -79,12 +81,14 @@ export function PageHero({
         tall ? "min-h-[34rem] lg:min-h-[88svh]" : "min-h-[24rem] md:min-h-[30rem] lg:min-h-[34rem]"
       }`}
     >
-      <div className="absolute inset-0 -z-10" data-parallax-hero>
+      <div className="hero-settle absolute inset-0 -z-10" data-parallax-hero>
         <Photo image={image} ratio="auto" sizes="100vw" priority position={position} className="h-full" frameClassName="h-full" />
       </div>
       <div aria-hidden className="hero-wash absolute inset-0 -z-10" />
-      <div className="container-x pb-16 pt-[calc(var(--header-h)+3rem)] text-center lg:pt-[calc(var(--header-h)+5rem)]">
-        <h1 className="t-hero hero-down mx-auto max-w-[56rem]">{title}</h1>
+      <div className="container-x pb-16 pt-[calc(var(--header-h)+3rem)] text-center lg:pt-[calc(var(--header-h)+5rem)]" data-hero-content>
+        <h1 className="t-hero hero-words mx-auto max-w-[56rem]">
+          <SplitWords>{title}</SplitWords>
+        </h1>
         {intro && (
           <div
             className={`hero-up mx-auto mt-5 max-w-[48rem] text-white/95 ${
@@ -96,6 +100,11 @@ export function PageHero({
         )}
         {children && <div className="hero-up mt-8 flex flex-wrap justify-center gap-3">{children}</div>}
       </div>
+      {tall && (
+        <div aria-hidden className="scroll-cue absolute inset-x-0 bottom-6 hidden justify-center md:flex">
+          <span className="scroll-cue-line" />
+        </div>
+      )}
     </section>
   );
 }
@@ -138,7 +147,7 @@ export function SplitRow({
 }) {
   return (
     <div id={id} className="grid scroll-mt-[calc(var(--header-h)+1rem)] lg:grid-cols-2">
-      <div className={`overflow-hidden ${reverse ? "lg:order-2" : ""}`} data-reveal={reverse ? "right" : "left"}>
+      <div className={`overflow-hidden ${reverse ? "lg:order-2" : ""}`} data-reveal={reverse ? "wipe-right" : "wipe-left"}>
         <Photo
           image={image}
           ratio={{ base: "4/3", md: "16/9", lg: "auto" }}
@@ -183,7 +192,7 @@ export function Tiles({ tiles, size = "small", className = "" }: { tiles: Tile[]
   return (
     <ul className={`grid gap-2.5 ${cols} ${className}`}>
       {tiles.map((t, i) => (
-        <li key={t.href + t.title} data-reveal="up" data-delay={i * 0.12}>
+        <li key={t.href + t.title} data-reveal="curtain" data-delay={i * 0.12}>
           <Link
             href={t.href}
             className={`tile on-dark relative isolate flex h-full flex-col items-center overflow-hidden px-6 pb-9 text-center text-white ${
@@ -202,7 +211,7 @@ export function Tiles({ tiles, size = "small", className = "" }: { tiles: Tile[]
             </div>
             <div aria-hidden className="tile-wash absolute inset-0 -z-10" />
             <h3 className={`t-title text-white ${size === "large" ? "text-[1.5rem]" : "text-[1.3rem]"}`}>{t.title}</h3>
-            <span aria-hidden className="my-4 block h-0.5 w-10 bg-white" />
+            <span aria-hidden className="tile-rule my-4 block h-0.5 w-10 bg-white" />
             <p className="max-w-[26rem] text-[0.875rem] leading-relaxed text-white">{t.text}</p>
           </Link>
         </li>
@@ -223,7 +232,7 @@ export function RelatedTiles({ keys }: { keys: [TileKey, TileKey, TileKey] }) {
 /** Full-width photo band with a dark wash (quotes, the team invitation). */
 export function PhotoBand({ image, position, children, label }: { image: Img; position?: string; children: ReactNode; label?: string }) {
   return (
-    <section aria-label={label} className="on-dark relative isolate overflow-hidden bg-charcoal text-white">
+    <section aria-label={label} className="on-dark relative isolate overflow-hidden bg-charcoal text-white" data-band>
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <Photo image={image} ratio="auto" sizes="100vw" position={position} effect="parallax" className="h-full" frameClassName="h-full" />
       </div>
@@ -303,5 +312,27 @@ export function InfoColumns({
         );
       })}
     </ul>
+  );
+}
+
+/**
+ * A slow band of oversized words that drifts sideways and speeds up, or turns back, with the
+ * visitor's scroll. Purely decorative (hidden from assistive tech); still without motion.
+ */
+export function Marquee({ words }: { words: string[] }) {
+  const run = (k: number) => (
+    <div key={k} className="flex shrink-0 items-center">
+      {words.map((w, i) => (
+        <span key={w + i} className="flex items-center">
+          <span className={`t-title px-5 text-[clamp(2.25rem,1.4rem+4vw,5.25rem)] leading-none md:px-8 ${i % 2 ? "text-lagoon" : "text-teal"}`}>{w}</span>
+          <Wave className="h-auto w-10 text-lagoon md:w-14" />
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div aria-hidden data-marquee className="overflow-hidden border-y border-line py-7 md:py-10">
+      <div data-marquee-track className="flex w-max">{[0, 1].map(run)}</div>
+    </div>
   );
 }

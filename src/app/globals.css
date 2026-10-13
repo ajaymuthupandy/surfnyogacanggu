@@ -181,6 +181,13 @@
   .tile img {
     transition: transform 1.2s var(--ease-out-soft);
   }
+  .tile-rule {
+    transition: width 0.6s var(--ease-out-soft);
+  }
+  .tile:hover .tile-rule,
+  .tile:focus-visible .tile-rule {
+    width: 4.5rem;
+  }
   @media (hover: hover) {
     .tile:hover img {
       transform: scale(1.05);
@@ -202,10 +209,50 @@ html.js-motion [data-reveal] {
   opacity: 0;
 }
 
+/* Split titles: each word sits in a mask and rises into it (see SplitWords). */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.word-inner {
+  display: inline-block;
+}
+html.js-motion [data-split] .word-inner {
+  transform: translateY(105%);
+}
+/* The wave mark under a section title draws itself once the title has risen. */
+html.js-motion .wave-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Reading progress along the top edge, in the lagoon accent. Driven by the motion controller. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 55;
+  height: 3px;
+  background: var(--color-lagoon);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.js-motion [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+  html.js-motion [data-split] .word-inner,
+  html.js-motion .wave-draw path {
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .scroll-progress {
+    display: none;
   }
   *,
   *::before,
@@ -216,16 +263,6 @@ html.js-motion [data-reveal] {
 }
 
 /* Hero entrance: CSS-only so it starts at first paint. Large screens only, so the phone LCP isn't delayed. */
-@keyframes hero-down {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @keyframes hero-up {
   from {
     opacity: 0;
@@ -236,12 +273,60 @@ html.js-motion [data-reveal] {
     transform: none;
   }
 }
+@keyframes word-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+/* The hero photo settles from a slight zoom as the page opens (transform only, so it never delays paint). */
+@keyframes hero-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes cue-drop {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-settle img {
+    animation: hero-settle 2.6s cubic-bezier(0.25, 0.6, 0.3, 1) both;
+  }
+}
+.scroll-cue-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 3.5rem;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.3);
+}
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  transform: translateY(-100%);
+  animation: cue-drop 2.2s var(--ease-out-soft) 1.4s infinite;
+}
 @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
-  .hero-down {
-    animation: hero-down 1s var(--ease-out-soft) both;
+  .hero-words .word-inner {
+    animation: word-rise 1s var(--ease-out-soft) both;
+    animation-delay: calc(0.15s + var(--i) * 0.07s);
   }
   .hero-up {
-    animation: hero-up 1s var(--ease-out-soft) 0.25s both;
+    animation: hero-up 1s var(--ease-out-soft) 0.55s both;
   }
 }
 

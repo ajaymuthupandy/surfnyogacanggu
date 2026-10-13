@@ -74,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
+        <div aria-hidden className="scroll-progress" data-scroll-progress />
         <SiteHeader />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
