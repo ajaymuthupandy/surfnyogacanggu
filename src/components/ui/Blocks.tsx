@@ -267,7 +267,8 @@ export function ReadyCta({
   children?: ReactNode;
 }) {
   return (
-    <section className="section-y text-center">
+    // The section above already ends with section padding; only a full-bleed photo band needs space added on top.
+    <section className="pb-[var(--section-y)] text-center [[data-band]+&]:pt-[var(--section-y)]">
       <div className="container-x" data-reveal="up">
         <h2 className="text-[1.5rem] font-normal text-heading md:text-[1.875rem]">{title}</h2>
         {children && <div className="mx-auto mt-4 max-w-[40rem]">{children}</div>}
