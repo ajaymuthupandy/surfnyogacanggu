@@ -78,7 +78,7 @@ export function PageHero({
   return (
     <section
       className={`on-dark relative isolate flex items-center overflow-hidden bg-ink text-white ${
-        tall ? "min-h-[34rem] lg:min-h-[88svh]" : "min-h-[24rem] md:min-h-[30rem] lg:min-h-[34rem]"
+        tall ? "min-h-[40rem] md:min-h-[44rem] lg:min-h-[100svh]" : "min-h-[24rem] md:min-h-[30rem] lg:min-h-[34rem]"
       }`}
     >
       <div className="hero-settle absolute inset-0 -z-10" data-parallax-hero>
