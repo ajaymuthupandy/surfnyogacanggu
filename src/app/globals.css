@@ -41,6 +41,11 @@
     --gutter: 2rem;
   }
 }
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 5.75rem;
+  }
+}
 
 @layer base {
   html {

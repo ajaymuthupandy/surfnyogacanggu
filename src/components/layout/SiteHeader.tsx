@@ -113,7 +113,7 @@ export function SiteHeader() {
   const solid = scrolled || open;
   const hide = tucked && !open && !moreOpen;
   const moreActive = secondaryNav.some((i) => isActive(i.href));
-  const link = `relative inline-flex min-h-11 items-center px-2.5 text-[0.875rem] font-medium transition-colors xl:px-3 ${
+  const link = `relative inline-flex min-h-12 items-center px-2 text-[0.9375rem] font-medium tracking-[0.01em] transition-colors xl:px-3.5 xl:text-[1rem] ${
     solid ? "text-heading hover:text-deep aria-[current=page]:text-deep" : "text-white/90 hover:text-white aria-[current=page]:text-white aria-[current=page]:font-semibold"
   }`;
 
@@ -161,19 +161,19 @@ export function SiteHeader() {
                 className={`${link} gap-1 ${moreActive ? (solid ? "text-deep" : "font-semibold text-white") : ""}`}
               >
                 More Info
-                <ChevronDown aria-hidden className={`size-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`} strokeWidth={2} />
+                <ChevronDown aria-hidden className={`size-4 transition-transform ${moreOpen ? "rotate-180" : ""}`} strokeWidth={2} />
               </button>
               <ul
                 id="more-menu"
                 hidden={!moreOpen}
-                className="absolute left-0 top-full w-56 border-t-2 border-lagoon bg-white py-2 shadow-[0_8px_24px_rgb(0_0_0/0.12)]"
+                className="absolute left-0 top-full w-64 border-t-2 border-lagoon bg-white py-2 shadow-[0_8px_24px_rgb(0_0_0/0.12)]"
               >
                 {secondaryNav.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="flex min-h-10 items-center px-5 text-[0.875rem] text-heading hover:bg-mist hover:text-deep aria-[current=page]:text-deep"
+                      className="flex min-h-12 items-center px-6 text-[0.9375rem] text-heading hover:bg-mist hover:text-deep aria-[current=page]:text-deep"
                     >
                       {item.label}
                     </Link>
@@ -194,7 +194,7 @@ export function SiteHeader() {
             href={booking.home}
             target="_blank"
             rel="noopener"
-            className="hidden min-h-11 items-center bg-lagoon px-6 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-deep hover:text-white sm:inline-flex"
+            className="hidden min-h-11 items-center bg-lagoon px-6 text-[0.75rem] font-semibold lg:min-h-12 lg:px-7 lg:text-[0.8125rem] uppercase tracking-[0.14em] text-ink transition-colors hover:bg-deep hover:text-white sm:inline-flex"
           >
             Book now
             <span className="sr-only"> (opens the booking site in a new tab)</span>
@@ -233,7 +233,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className="flex min-h-14 items-center text-[1rem] font-medium text-heading aria-[current=page]:text-deep"
+                  className="flex min-h-14 items-center text-[1.125rem] font-medium text-heading aria-[current=page]:text-deep"
                 >
                   {item.label}
                 </Link>
@@ -247,7 +247,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="flex min-h-11 items-center pl-4 text-[0.9375rem] text-heading aria-[current=page]:text-deep"
+                      className="flex min-h-12 items-center pl-4 text-[1rem] text-heading aria-[current=page]:text-deep"
                     >
                       {item.label}
                     </Link>
@@ -259,7 +259,7 @@ export function SiteHeader() {
               <Link
                 href="/contact"
                 aria-current={isActive("/contact") ? "page" : undefined}
-                className="flex min-h-14 items-center text-[1rem] font-medium text-heading aria-[current=page]:text-deep"
+                className="flex min-h-14 items-center text-[1.125rem] font-medium text-heading aria-[current=page]:text-deep"
               >
                 Contact
               </Link>
