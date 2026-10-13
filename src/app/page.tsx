@@ -199,11 +199,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <div aria-hidden className="relative h-[clamp(6.5rem,12vw,11rem)] overflow-hidden bg-mist" data-reveal="wipe-right">
-        <Image src={images.oceanRocks.src} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: images.oceanRocks.position }} />
-      </div>
-
-      <section className="bg-sand py-12 md:py-14" aria-labelledby="get-in-touch">
+      <section className="bg-sand pb-12 md:pb-14" aria-labelledby="get-in-touch">
         <div className="container-x">
           <div data-reveal="up">
             <SectionTitle id="get-in-touch" tone="slate">
