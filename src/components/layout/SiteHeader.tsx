@@ -127,7 +127,7 @@ export function SiteHeader() {
       {/* Social bar: only at the top of the page on large screens */}
       <div className={`hidden border-b border-white/40 lg:block ${solid ? "lg:hidden" : ""}`}>
         <div className="container-x flex h-10 items-center justify-end gap-6">
-          <a href={site.whatsappHref} target="_blank" rel="noopener" className="text-[0.8125rem] text-white/90 hover:text-white">
+          <a href={site.whatsappHref} target="_blank" rel="noopener" className="text-[0.875rem] font-medium tracking-[0.01em] text-white/90 transition-colors hover:text-white">
             WhatsApp {site.phoneDisplay}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
