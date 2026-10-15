@@ -39,7 +39,7 @@ export default function TeamPage() {
               </div>
               <h2 className="t-title mt-6 text-[1.0625rem] text-heading">{m.name}</h2>
               <p className="mt-1 text-[0.875rem] italic text-deep">{m.role}</p>
-              <div className="prose-body mt-4 text-[0.875rem] leading-relaxed">
+              <div className="t-small prose-body mt-4">
                 {m.bio.map((p) => (
                   <p key={p.slice(0, 20)}>{p}</p>
                 ))}

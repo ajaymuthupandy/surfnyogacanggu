@@ -92,7 +92,7 @@ export function PageHero({
         {intro && (
           <div
             className={`hero-up mx-auto mt-5 max-w-[48rem] text-white/95 ${
-              introUpper ? "text-[0.875rem] font-medium uppercase leading-relaxed tracking-[0.04em] md:text-[0.9375rem]" : "text-[0.9375rem] leading-relaxed md:text-[1.0625rem]"
+              introUpper ? "text-[0.875rem] font-medium uppercase leading-relaxed tracking-[0.04em] md:text-[0.9375rem]" : "text-[1rem] leading-relaxed md:text-[1.125rem]"
             }`}
           >
             {intro}
@@ -212,7 +212,7 @@ export function Tiles({ tiles, size = "small", className = "" }: { tiles: Tile[]
             <div aria-hidden className="tile-wash absolute inset-0 -z-10" />
             <h3 className={`t-title text-white ${size === "large" ? "text-[1.5rem]" : "text-[1.3rem]"}`}>{t.title}</h3>
             <span aria-hidden className="tile-rule my-4 block h-0.5 w-10 bg-white" />
-            <p className="max-w-[26rem] text-[0.875rem] leading-relaxed text-white">{t.text}</p>
+            <p className="max-w-[26rem] text-[1rem] leading-relaxed text-white">{t.text}</p>
           </Link>
         </li>
       ))}

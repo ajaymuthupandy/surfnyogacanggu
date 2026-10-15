@@ -67,7 +67,7 @@
     background: var(--color-white);
     color: var(--color-body);
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -141,7 +141,7 @@
   }
 
   .t-small {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.8;
   }
 
